@@ -539,7 +539,7 @@ function home(){
   const p=STAGE==='p';
   const stBtn=(k,name,sub,svg)=>`<button class="stage" data-stage="${k}" aria-pressed="${STAGE===k}" style="--sc:${STG[k].c}">${svg}<span><b>${name}</b><span>${sub}</span></span></button>`;
   main.innerHTML=`<div class="welcome"><img src="img/robot.svg" alt="ควาร์ก หุ่นยนต์ประจำคลังความรู้"><div><b>${p?'สวัสดีน้อง ๆ! ฉันชื่อควาร์ก':'สวัสดี! ฉันชื่อควาร์ก'}</b>${p?'เลือกวิชา แล้วแตะชั้นที่เรียนอยู่ได้เลย เรียนไปเล่นไป สนุกได้ทุกบท':'เลือกวิชาที่อยากเรียนได้เลย ทุกบทมีเนื้อหา แล็บให้ลองเล่น และโจทย์ 20 ข้อตั้งแต่ง่ายจนถึงท้าทาย'}</div></div>
-  <a class="parentbox" style="margin:0 0 24px" href="#parents">${SVG_FAM}<span style="flex:1 1 300px"><b style="display:block">มุมผู้ปกครอง</b><span class="meta">วิธีใช้เว็บนี้กับลูก และวิธีช่วยสอนที่บ้าน</span></span><span style="color:var(--c);font-weight:600">เปิดอ่าน →</span></a>
+  ${p?`<a class="parentbox" style="margin:0 0 24px" href="#parents">${SVG_FAM}<span style="flex:1 1 300px"><b style="display:block">มุมผู้ปกครอง</b><span class="meta">วิธีใช้เว็บนี้กับลูก และวิธีช่วยสอนที่บ้าน</span></span><span style="color:var(--c);font-weight:600">เปิดอ่าน →</span></a>`:''}
   <h2 class="stq">เรียนอยู่ระดับไหน?</h2>
   <div class="stages" role="group" aria-label="เลือกระดับชั้น">${stBtn('p','ประถม','ป.1 – ป.6',SVG_STAR)}${stBtn('m','มัธยม','ม.1 – ม.6',SVG_CAP)}</div>
   <p class="stnote">เว็บจะจำระดับที่เลือกไว้ เปิดครั้งหน้าไม่ต้องเลือกใหม่</p>
