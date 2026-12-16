@@ -543,9 +543,8 @@ function home(){
   if((CAT.mocks||[]).length)needMock().then(()=>main.querySelectorAll('[data-best]').forEach(el=>{const b=MOCK.best(el.dataset.best);if(b)el.textContent=`ทำแล้ว ${b.n} รอบ · ดีที่สุด ${b.best}% · ล่าสุด ${b.last}%`})).catch(()=>{});
 }
 function homeP(){
-  return`<h1 class="title">เลือกวิชา</h1><p class="lead">แตะชั้นที่เรียนอยู่ได้เลย</p><div class="pcards">${subsOf('p').map(s=>{const L=LOOK[s.id]||{};
-    return`<div class="pcard" style="--c:${L.c};--cbg:${L.bg}"><div class="hd"><span class="ic">${icon(s.id)}</span><span style="flex:1"><h2>${esc(s.name)}</h2><span class="meta">${esc(s.desc||'')}</span></span>${s.soon?'<span class="soonb">เร็ว ๆ นี้</span>':''}</div>
-    <div class="chips">${s.levels.map(l=>s.soon?`<span class="chip">${esc(l.name)}</span>`:`<a class="chip" href="#${esc(gid(l))}" aria-label="${esc(s.name)} ${esc(l.name)}">${esc(l.name)}</a>`).join('')}</div></div>`}).join('')}</div>`;
+  return`<h1 class="title">เลือกวิชา</h1><div class="ribbon" aria-hidden="true">${subsOf('p').map(s=>`<i style="background:${LOOK[s.id]?.c}"></i>`).join('')}</div><div class="subjects">${subsOf('p').map(s=>{const ch=s.levels.flatMap(l=>l.chapters),k=ch.filter(c=>c.ready).length,L=LOOK[s.id]||{};
+    return`<a class="card" href="#${esc(s.id)}" style="--c:${L.c};--cbg:${L.bg}"><span class="ic">${icon(s.id)}</span><span style="flex:1"><h2>${esc(s.name)}</h2><span class="meta">${esc(s.levels[0].name)}–${esc(s.levels.at(-1).name)}${ch.length?` · ${ch.length} บท`:''}</span><span class="meta">${s.soon?'เร็ว ๆ นี้':ch.length?`พร้อมเรียน ${k} บท`:'กำลังจัดทำ'}</span><span class="bar"><i style="width:${ch.length?k/ch.length*100:0}%"></i></span></span></a>`}).join('')}</div>`;
 }
 function homeM(){
   const num=t=>+((String(t).match(/ม\.?\s*(\d)/)||[])[1]||0),S=subsOf('m');
