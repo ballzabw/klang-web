@@ -573,7 +573,7 @@ function mockSec(st){const M=(CAT.mocks||[]).filter(m=>!st||(m.stage||'m')===st)
 function subject(s,bd){
   topbar('','หน้าแรก');setColor(s.id);
   if(s.stage==='p'){main.innerHTML=`<div class="band"><span class="ic">${icon(s.id)}</span><div><div class="crumb">ประถมศึกษา</div><h1 class="title">${esc(s.name)}</h1><p class="lead">${esc(s.desc||'เลือกชั้นที่เรียนอยู่')}</p></div></div>
-    <div class="grades">${s.levels.map(l=>{const k=l.chapters.filter(c=>c.ready).length;return`<a class="grade" href="#${esc(gid(l))}"><b>${esc(l.name)}</b><span>${l.chapters.length?`${l.chapters.length} บท${k?` · พร้อมเรียน ${k}`:''}`:'กำลังจัดทำ'}</span></a>`}).join('')}</div>`;return}
+    <div class="grades">${s.levels.map(l=>{const k=l.chapters.filter(c=>c.ready).length;return`<a class="grade" href="#${esc(gid(l))}"><b>${esc(l.name)}</b><span>${l.chapters.length?`${l.chapters.length} บท${k?` · พร้อมเรียน ${k}`:''}`:'กำลังจัดทำ'}</span></a>`}).join('')}</div>${(s.exams||[]).length?`<h3 class="subh">แนวข้อสอบท้ายชั้น</h3><div class="exams">${s.exams.map(e=>`<a class="exam" href="#${esc(e.id)}"><span class="ei">✎</span><div><b>${esc(e.title)}</b><span>${e.n} ข้อ · มีเฉลยและวิธีทำ</span></div></a>`).join('')}</div>`:''}`;return}
   const num=t=>+((String(t).match(/ม\.?\s*(\d)/)||[])[1]||0);
   const card=l=>{const k=l.chapters.filter(c=>c.ready).length;return`<a class="grade" href="#${esc(gid(l))}"><b>${esc(l.name)}</b><span>${l.chapters.length} บท${k?`<i class="rd"> · พร้อมเรียน ${k}</i>`:''}</span></a>`};
   const ex=e=>`<a class="exam" href="#${esc(e.id)}"><span class="ei">✎</span><div><b>${esc(e.title)}</b><span>${e.n} ข้อ · มีเฉลยและวิธีทำ</span></div></a>`;

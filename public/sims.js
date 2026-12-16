@@ -1,6 +1,7 @@
 /* แล็บจำลองของคลังความรู้
    ใช้ในไฟล์บทเรียนด้วย  :::sim ชื่อแล็บ  ...  :::
    ชื่อที่มี: pendulum, motion1d, incline, seesaw, energy, collision, projectile, springshm, wave1d, ripple2, chase, vernier, friction, topple, springlaunch, impulse, circle, slits, polarizer, tube, doppler, efield, capacitor, wire, circuit, lens, snell, bforce, induction, heating, gas, buoyancy, bernoulli, emwave, spectrum, bohr, photoelectric, decay, chain, ghs, meniscus, econfig, periodic, ionic, vsepr, molemap, empirical, dilution, colligative, balance, limiting, gaslaw, effusion, ratelab, eaprofile, equilibrium, lechatelier, phscale, titration, galvanic, electrolysis, homolog, ester, polymerize, plasticsort, experiment, microscope, foodtest, enzyme, osmosis, mitosis, punnett, bloodtype, dnapair, protein, mutation, karyotype, pcr, gelelectro, natsel, hardyweinberg, stemsection, transpire, pigment, photorate, doublefert, germinate, tropism, photoperiod, digest, villi, breathing, cellresp, heartcycle, bloodflow, immuneresp, herd, nephron, adh, actionpot, reaction, sarcomere, armlever, thyroidfb, glucose, menstrual, cleavage, choicechamber, maze, dichokey, simpson, energypyramid, popgrowth, density, heatmix, seabreeze, humidity, distill, solubility, rockcycle, quake, elecbill, moonphase, seasons,
+   คณิตประถม: countgame, placevalue, tenframe, patterngame, measure, weigh, quickmath, pictograph, shapeface
    คณิต: numline, intmodel, construct, anglemeas, powgrow, scinot, fracbar, fracdec, solid3d, netfold, eqbalance, linegraph, percentbar, scalemap, coordplot, statsdata, histogram, pythag, sqrtapprox, volprism, transform, powlaws, algtiles, polyplot, congtri, parallel, anglesum, factorpair, ineqline, quadgraph, similar, shadow, boxplot, system2, circleangle, volcone, probsim, spinner, trigtri, clinometer */
 (function(){
 const SIMS={};
@@ -3380,6 +3381,164 @@ SIMS.normal=el=>{
     S.read.innerHTML=`z₁ = (${x1} − ${mu})/${sd} = ${f1(z1,3)} · z₂ = ${f1(z2,3)} · P(${x1} ≤ X ≤ ${x2}) ≈ <b>${f1(A,4)}</b> (${f1(A*100,3)}%) · กฎ 68-95-99.7 : ±1σ ≈ 68% ±2σ ≈ 95%`};
   S.draw();
 };
+
+/* ===== PRIM-SIMS-BEGIN : แล็บ/เกมคณิตประถม ===== */
+const TWD=['ศูนย์','หนึ่ง','สอง','สาม','สี่','ห้า','หก','เจ็ด','แปด','เก้า'];
+function thw(n){n=Math.round(n);if(n===0)return'ศูนย์';const U=['','สิบ','ร้อย','พัน','หมื่น','แสน'];const d=String(n).split('').reverse().map(Number);let s='';
+  for(let i=d.length-1;i>=0;i--){const x=d[i];if(!x)continue;if(i===1)s+=(x===1?'':x===2?'ยี่':TWD[x])+'สิบ';else if(i===0)s+=(x===1&&n>10?'เอ็ด':TWD[x]);else s+=TWD[x]+U[i]}return s}
+const thd=n=>String(n).replace(/\d/g,d=>'๐๑๒๓๔๕๖๗๘๙'[d]);
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function choices(ans,make){const s=new Set([ans]);let g=0;while(s.size<4&&g++<60){const c=make();if(c!==ans&&c!==undefined&&c!==null)s.add(c)}return shuf([...s])}
+/* ตัวช่วยเกม: แสดงปุ่มตัวเลือก + คะแนน */
+function game(S,onNew){let score=0,tries=0,streak=0,locked=false;
+  const box=document.createElement('div');box.className='acts pgame';box.style.cssText='display:flex;flex-wrap:wrap;gap:8px;margin-top:10px';S.extra.appendChild(box);
+  const set=(opts,ans,explain)=>{locked=false;box.innerHTML=opts.map(o=>`<button data-o="${String(o).replace(/"/g,'&quot;')}" style="min-width:64px;min-height:48px;font-size:18px;font-weight:600">${o}</button>`).join('');
+    box.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{if(locked)return;locked=true;tries++;const ok=b.dataset.o===String(ans);if(ok){score++;streak++}else streak=0;
+      b.style.background=ok?'#c8e6c9':'#ffcdd2';if(!ok)box.querySelector(`[data-o="${String(ans).replace(/"/g,'&quot;')}"]`).style.background='#c8e6c9';
+      S.read.innerHTML=(ok?'✅ <b>ถูกต้อง!</b> ':'❌ ยังไม่ถูก คำตอบคือ <b>'+ans+'</b> · ')+(explain||'')+` · ได้ <b>${score}</b>/${tries} ข้อ ${'⭐'.repeat(Math.min(streak,5))}`;
+      setTimeout(onNew,ok?900:1900)})};
+  return{set,reset:()=>{score=0;tries=0;streak=0}}}
+
+/* 1) เกมนับสิ่งของ */
+SIMS.countgame=el=>{
+  const S=shell(el,'เกมนับสิ่งของ','นับของในภาพ แล้วแตะคำตอบที่ถูก ตอบถูกติดกันได้ดาวเพิ่ม',`<label class="sl"><span>ระดับ</span><select data-k2="lv"><option value="10">ไม่เกิน 10</option><option value="20">ไม่เกิน 20</option></select></label><label class="sl"><span>แบบคำตอบ</span><select data-k2="ty"><option value="n">ตัวเลข</option><option value="t">ตัวเลขไทย</option><option value="w">ตัวหนังสือ</option></select></label>`,btn('nx','ข้อใหม่'),230);
+  const kinds=['🍎','⭐','🐟','🌸','⚽','🐤'];let q=null;
+  const G=game(S,()=>nq());
+  const nq=()=>{const mx=+S.el.querySelector('[data-k2="lv"]').value,ty=S.el.querySelector('[data-k2="ty"]').value,n=rnd(mx>10?8:3,mx),k=kinds[rnd(0,kinds.length-1)];
+    const pos=[];let g=0;while(pos.length<n&&g++<4000){const p=[rnd(30,S.W-30),rnd(30,S.H-30)];if(pos.every(r=>Math.hypot(r[0]-p[0],r[1]-p[1])>40))pos.push(p)}
+    q={n:pos.length,k,pos};const f=v=>ty==='t'?thd(v):ty==='w'?thw(v):String(v);
+    G.set(choices(q.n,()=>Math.max(1,q.n+rnd(-3,3))).map(f),f(q.n),'');S.read.innerHTML='นับให้ดี แล้วแตะคำตอบ';S.draw()};
+  S.draw=()=>{const{ctx,W,H,P}=S;ctx.clearRect(0,0,W,H);if(!q)return;ctx.font='30px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';q.pos.forEach(p=>ctx.fillText(q.k,p[0],p[1]));ctx.textAlign='left';ctx.textBaseline='alphabetic'};
+  S.btn('nx',nq);S.el.querySelectorAll('select').forEach(s=>s.addEventListener('change',nq));setTimeout(nq,30);
+};
+
+/* 2) หลักสิบ หลักหน่วย (และหลักร้อยเมื่อเลือก) */
+SIMS.placevalue=el=>{
+  const S=shell(el,'หลักและค่าของเลขโดด','เลื่อนเลือกจำนวน ดูแท่งสิบกับก้อนหน่วย หลัก ค่าของเลขโดด รูปกระจาย ตัวเลขไทย และคำอ่าน',
+    slider('n','จำนวน',0,100,1,37,'')+`<label class="sl"><span>ช่วง</span><select data-k2="mx"><option value="100">0 – 100</option><option value="1000">0 – 1,000</option></select></label>`,btn('m1','− 1')+btn('p1','+ 1')+btn('p10','+ 10'),250);
+  const inp=S.el.querySelector('[data-k="n"]'),out=S.el.querySelector('[data-out="n"]');
+  const setn=v=>{inp.value=Math.max(0,Math.min(+inp.max,v));out.textContent=inp.value;S.draw()};
+  S.btn('m1',()=>setn(S.v('n')-1));S.btn('p1',()=>setn(S.v('n')+1));S.btn('p10',()=>setn(S.v('n')+10));
+  S.el.querySelector('[data-k2="mx"]').addEventListener('change',e=>{inp.max=e.target.value;inp.step=1;setn(Math.min(S.v('n'),+inp.max))});mlive(S);
+  S.draw=()=>{const{ctx,W,H,P}=S,n=S.v('n'),h=Math.floor(n/100),t=Math.floor(n%100/10),o=n%10;ctx.clearRect(0,0,W,H);
+    const u=Math.min(12,(W-60)/40);let x=16;const y=20;
+    for(let k=0;k<h;k++){ctx.fillStyle='rgba(126,87,194,.85)';ctx.fillRect(x,y,10*u,10*u);ctx.strokeStyle='rgba(255,255,255,.5)';for(let j=1;j<10;j++){ctx.beginPath();ctx.moveTo(x+j*u,y);ctx.lineTo(x+j*u,y+10*u);ctx.moveTo(x,y+j*u);ctx.lineTo(x+10*u,y+j*u);ctx.stroke()}x+=10*u+8}
+    for(let k=0;k<t;k++){ctx.fillStyle='#1f63c6';ctx.fillRect(x,y,u,10*u);ctx.strokeStyle='rgba(255,255,255,.6)';for(let j=1;j<10;j++){ctx.beginPath();ctx.moveTo(x,y+j*u);ctx.lineTo(x+u,y+j*u);ctx.stroke()}x+=u+4}
+    x+=8;for(let k=0;k<o;k++){ctx.fillStyle='#fb8c00';ctx.fillRect(x+(k%2)*(u+3),y+10*u-(Math.floor(k/2)+1)*(u+3)+3,u,u)}
+    const cols=h?[['หลักร้อย',h,'rgba(126,87,194,1)'],['หลักสิบ',t,'#1f63c6'],['หลักหน่วย',o,'#fb8c00']]:[['หลักสิบ',t,'#1f63c6'],['หลักหน่วย',o,'#fb8c00']];
+    const cw=Math.min(110,(W-32)/cols.length),cx0=16,cy=y+10*u+22;cols.forEach(([nm,v,c],i)=>{ctx.strokeStyle=P.line;ctx.strokeRect(cx0+i*cw,cy,cw,56);mtxt(ctx,nm,cx0+i*cw+cw/2,cy+18,c,'600 12px system-ui','center');mtxt(ctx,v,cx0+i*cw+cw/2,cy+48,c,'700 26px system-ui','center')});
+    const parts=[[h,100],[t,10],[o,1]].filter(p=>p[0]).map(p=>p[0]*p[1]);
+    S.read.innerHTML=`<b style="font-size:20px">${n}</b> · ตัวเลขไทย <b>${thd(n)}</b> · อ่านว่า <b>${thw(n)}</b><br>${h?`${h} ร้อย `:''}${t} สิบ ${o} หน่วย · รูปกระจาย ${n} = ${parts.length?parts.join(' + '):'0'}`};
+  S.draw();
+};
+
+/* 3) กรอบสิบ บวก/ลบ */
+SIMS.tenframe=el=>{
+  const S=shell(el,'กรอบสิบ','ใส่ลูกแก้วลงกรอบสิบ ดูการเติมให้ครบสิบเมื่อบวก และการลบผ่านสิบเมื่อลบ',
+    `<label class="sl"><span>การดำเนินการ</span><select data-k2="op"><option value="+">บวก</option><option value="-">ลบ</option></select></label>`+slider('a','ตัวตั้ง',0,20,1,8,'')+slider('b','ตัวบวก / ตัวลบ',0,10,1,5,''),'',190);mlive(S);
+  S.draw=()=>{const{ctx,W,H,P}=S,op=S.el.querySelector('[data-k2="op"]').value;let a=S.v('a'),b=S.v('b');
+    if(op==='+'&&a>10){a=10;S.el.querySelector('[data-k="a"]').value=10;S.el.querySelector('[data-out="a"]').textContent=10}
+    if(op==='-'&&b>a){b=a;S.el.querySelector('[data-k="b"]').value=a;S.el.querySelector('[data-out="b"]').textContent=a}
+    ctx.clearRect(0,0,W,H);const c=Math.min(34,(W-60)/10.5),x0=16,y0=20,gap=c*5+22;
+    for(let f=0;f<2;f++)for(let r=0;r<2;r++)for(let k=0;k<5;k++){ctx.strokeStyle=P.ink;ctx.lineWidth=2;ctx.strokeRect(x0+f*gap+k*c,y0+r*c,c,c)}
+    const cell=i=>{const f=Math.floor(i/10),j=i%10;return[x0+f*gap+(j%5)*c+c/2,y0+Math.floor(j/5)*c+c/2]};
+    const tot=op==='+'?a+b:a;for(let i=0;i<tot;i++){const[x,y]=cell(i);ctx.fillStyle=op==='+'&&i>=a?'#1e88e5':'#e53935';ctx.beginPath();ctx.arc(x,y,c*.36,0,7);ctx.fill();
+      if(op==='-'&&i>=a-b){ctx.strokeStyle=P.ink;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x-c*.3,y-c*.3);ctx.lineTo(x+c*.3,y+c*.3);ctx.stroke()}}
+    let txt;if(op==='+'){const need=10-a;txt=`${a} + ${b} = <b>${a+b}</b>`;if(a<10&&a+b>10)txt+=` · เติม ${a} ให้ครบ 10 ใช้ ${need} เหลืออีก ${b-need} : ${a} + ${need} + ${b-need} = 10 + ${b-need} = ${a+b}`}
+    else{txt=`${a} − ${b} = <b>${a-b}</b>`;if(a>10&&b>a-10&&a-10>0)txt+=` · ลบ ${a-10} ให้เหลือ 10 ก่อน แล้วลบอีก ${b-(a-10)} : 10 − ${b-(a-10)} = ${a-b}`}
+    mtxt(ctx,op==='+'?'แดง = ตัวตั้ง · ฟ้า = ตัวบวก':'ขีดฆ่า = ตัวลบ (เอาออก)',x0,y0+2*c+28,P.mute,'13px system-ui');S.read.innerHTML=txt};
+  S.draw();
+};
+
+/* 4) เกมแบบรูป */
+SIMS.patterngame=el=>{
+  const S=shell(el,'เกมแบบรูป','หาสิ่งที่หายไปในแบบรูป แล้วแตะคำตอบ',`<label class="sl"><span>ชนิด</span><select data-k2="ty"><option value="s">รูปซ้ำ</option><option value="n">จำนวน</option><option value="mix">ผสม</option></select></label>`,btn('nx','ข้อใหม่'),150);
+  const SH=['🔴','🟦','🔺','⭐','🟢','💛'];let q=null;const G=game(S,()=>nq());
+  const nq=()=>{let ty=S.el.querySelector('[data-k2="ty"]').value;if(ty==='mix')ty=Math.random()<.5?'s':'n';let seq,ans,opts,why;
+    if(ty==='s'){const unit=[['A','B'],['A','A','B'],['A','B','B'],['A','B','C']][rnd(0,3)],pick=shuf(SH.slice()).slice(0,3),map={A:pick[0],B:pick[1],C:pick[2]};
+      seq=[];for(let i=0;i<8;i++)seq.push(map[unit[i%unit.length]]);const h=rnd(3,7);ans=seq[h];seq[h]='❓';opts=shuf([...new Set([ans,...pick])]).slice(0,4);if(!opts.includes(ans))opts[0]=ans;why='ชุดที่ซ้ำ : '+unit.map(u=>map[u]).join(' ')}
+    else{const st=[1,2,5,10,-1,-2,3][rnd(0,6)],a0=st>0?rnd(0,st>=5?20:10):rnd(15,30);seq=[];for(let i=0;i<6;i++)seq.push(a0+st*i);const h=rnd(1,5);ans=seq[h];seq[h]='❓';opts=choices(ans,()=>ans+[st,-st,1,-1,2*st][rnd(0,4)]);why=(st>0?'เพิ่มขึ้นทีละ ':'ลดลงทีละ ')+Math.abs(st)}
+    q={seq};G.set(opts,ans,why);S.read.innerHTML='อะไรอยู่ในช่อง ❓';S.draw()};
+  S.draw=()=>{const{ctx,W,H,P}=S;ctx.clearRect(0,0,W,H);if(!q)return;const n=q.seq.length,g=Math.min(64,(W-20)/n);ctx.textAlign='center';ctx.textBaseline='middle';
+    q.seq.forEach((v,i)=>{const x=10+g*i+g/2;ctx.strokeStyle=P.line;ctx.lineWidth=2;ctx.strokeRect(x-g/2+3,H/2-g/2+3,g-6,g-6);ctx.fillStyle=P.ink;ctx.font=(typeof v==='number'?'700 ':'')+Math.round(g*.45)+'px system-ui';ctx.fillText(v,x,H/2+2)});ctx.textAlign='left';ctx.textBaseline='alphabetic'};
+  S.btn('nx',nq);S.el.querySelector('select').addEventListener('change',nq);setTimeout(nq,30);
+};
+
+/* 5) วัดความยาวด้วยสิ่งของ */
+SIMS.measure=el=>{
+  const S=shell(el,'วัดความยาวด้วยสิ่งของ','เลือกของที่จะวัดและหน่วยที่ใช้วัด ดูว่าหน่วยเล็กนับได้มาก หน่วยใหญ่นับได้น้อย',
+    `<label class="sl"><span>ของที่วัด</span><select data-k2="obj"><option value="12">ดินสอ</option><option value="18">ไม้บรรทัด</option><option value="8">ยางลบยาว</option><option value="24">สมุด</option></select></label><label class="sl"><span>หน่วยที่ใช้วัด</span><select data-k2="u"><option value="2">คลิปหนีบกระดาษ</option><option value="1">ลูกบาศก์เล็ก</option><option value="3">ยางลบ</option><option value="6">ไม้ไอศกรีม</option></select></label>`+slider('n','วางหน่วยกี่ชิ้น',0,24,1,0,''),btn('auto','วางให้พอดี'),190);mlive(S);
+  S.btn('auto',()=>{const L=+S.el.querySelector('[data-k2="obj"]').value,u=+S.el.querySelector('[data-k2="u"]').value,n=Math.round(L/u);const i=S.el.querySelector('[data-k="n"]');i.value=n;S.el.querySelector('[data-out="n"]').textContent=n;S.draw()});
+  S.draw=()=>{const{ctx,W,H,P}=S,L=+S.el.querySelector('[data-k2="obj"]').value,u=+S.el.querySelector('[data-k2="u"]').value,n=S.v('n'),k=Math.min(16,(W-40)/26),x0=20;
+    const nm=S.el.querySelector('[data-k2="obj"]').selectedOptions[0].text,un=S.el.querySelector('[data-k2="u"]').selectedOptions[0].text;
+    ctx.clearRect(0,0,W,H);ctx.strokeStyle=P.mute;ctx.setLineDash([4,3]);ctx.beginPath();ctx.moveTo(x0,20);ctx.lineTo(x0,160);ctx.moveTo(x0+L*k,20);ctx.lineTo(x0+L*k,160);ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle='#fdd835';ctx.fillRect(x0,40,L*k,26);ctx.strokeStyle=P.ink;ctx.strokeRect(x0,40,L*k,26);mtxt(ctx,nm,x0+4,34,P.ink,'600 13px system-ui');
+    const cols={2:'#78909c',1:'#1e88e5',3:'#ec407a',6:'#a1887f'};for(let i=0;i<n;i++){ctx.fillStyle=cols[u];ctx.globalAlpha=.85;ctx.fillRect(x0+i*u*k+1,90,u*k-2,22);ctx.globalAlpha=1;mtxt(ctx,i+1,x0+i*u*k+u*k/2,130,P.mute,'11px system-ui','center')}
+    const fit=Math.round(L/u),exact=L%u===0;S.read.innerHTML=n===0?'เลื่อนแถบ "วางหน่วยกี่ชิ้น" หรือกด "วางให้พอดี"':n*u<L?`วาง ${n} ${un} ยังไม่ถึงปลาย`:n*u-L>=u?`วาง ${n} ${un} เกินปลายไปแล้ว`:`${nm} ยาว${exact?'':'ประมาณ'} <b>${fit}</b> ${un}`};
+  S.draw();
+};
+
+/* 6) ตาชั่งสองแขน */
+SIMS.weigh=el=>{
+  const items={'🍎 แอปเปิล':6,'🍊 ส้ม':5,'🍌 กล้วย':4,'🍉 แตงโม':20,'🥚 ไข่':3,'📕 หนังสือ':12,'🧸 ตุ๊กตา':8,'🎈 ลูกโป่ง':1};
+  const opt=Object.keys(items).map(k=>`<option>${k}</option>`).join('');
+  const S=shell(el,'ตาชั่งสองแขน','วางของไว้ข้างซ้ายและข้างขวา ดูว่าข้างไหนหนักกว่า หรือเลือกชั่งกับลูกแก้วเพื่อนับน้ำหนัก',
+    `<label class="sl"><span>ข้างซ้าย</span><select data-k2="L">${opt}</select></label><label class="sl"><span>ข้างขวา</span><select data-k2="R"><option value="m">⚪ ลูกแก้ว</option>${opt}</select></label>`+slider('m','จำนวนลูกแก้ว',0,20,1,3,''),'',230);mlive(S);let ang=0;
+  const st=()=>{const L=items[S.el.querySelector('[data-k2="L"]').value],r=S.el.querySelector('[data-k2="R"]').value,R=r==='m'?S.v('m'):items[r];return{L,R,r}};
+  S.draw=()=>{const{ctx,W,H,P}=S,{L,R,r}=st(),cx=W/2,top=60,arm=Math.min(170,W/2-50);ctx.clearRect(0,0,W,H);
+    ctx.fillStyle='#b0bec5';ctx.beginPath();ctx.moveTo(cx,top);ctx.lineTo(cx-30,H-20);ctx.lineTo(cx+30,H-20);ctx.fill();
+    const d=Math.sin(ang)*arm;ctx.strokeStyle=P.ink;ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(cx-arm,top+d);ctx.lineTo(cx+arm,top-d);ctx.stroke();
+    const pan=(px,py,lab,n)=>{ctx.strokeStyle=P.mute;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(px-50,py+60);ctx.moveTo(px,py);ctx.lineTo(px+50,py+60);ctx.stroke();ctx.fillStyle='#cfd8dc';ctx.fillRect(px-60,py+60,120,10);
+      ctx.font='30px system-ui';ctx.textAlign='center';if(n===undefined)ctx.fillText(lab.split(' ')[0],px,py+52);else{ctx.font='16px system-ui';for(let i=0;i<n;i++)ctx.fillText('⚪',px-48+(i%7)*16,py+54-Math.floor(i/7)*16)}ctx.textAlign='left'};
+    pan(cx-arm+10,top+d*(arm-10)/arm,S.el.querySelector('[data-k2="L"]').value);r==='m'?pan(cx+arm-10,top-d*(arm-10)/arm,'',R):pan(cx+arm-10,top-d*(arm-10)/arm,r);
+    const res=L===R?'<b>สมดุล</b> หนักเท่ากัน':L>R?'<b>ข้างซ้ายหนักกว่า</b> (ข้างซ้ายลง)':'<b>ข้างขวาหนักกว่า</b> (ข้างขวาลง)';
+    S.read.innerHTML=res+(r==='m'&&L===R?` · ของข้างซ้ายหนักเท่ากับลูกแก้ว <b>${R}</b> ลูก`:r==='m'?' · ลองปรับจำนวนลูกแก้วจนตาชั่งสมดุล':'')};
+  S.loop(dt=>{const{L,R}=st(),target=L===R?0:L>R?0.22:-0.22;ang+=(target-ang)*Math.min(1,dt*5);S.draw()});
+};
+
+/* 7) เกมคิดเร็ว บวก ลบ */
+SIMS.quickmath=el=>{
+  const S=shell(el,'เกมคิดเลขเร็ว','เลือกระดับ แล้วตอบให้ถูกมากที่สุด ตอบถูกติดกันได้ดาว',`<label class="sl"><span>ระดับ</span><select data-k2="lv"><option value="10">บวกลบไม่เกิน 10</option><option value="20" selected>บวกลบไม่เกิน 20</option><option value="100n">ไม่เกิน 100 ไม่มีทด/กระจาย</option><option value="100">ไม่เกิน 100</option><option value="mix">บวก ลบระคน</option></select></label>`,btn('nx','ข้อใหม่'),120);
+  let q='';const G=game(S,()=>nq());
+  const nq=()=>{const lv=S.el.querySelector('[data-k2="lv"]').value;let a,b,c,ans,op=Math.random()<.5?'+':'−';
+    if(lv==='mix'){a=rnd(5,20);b=rnd(1,a);c=rnd(1,15);ans=a-b+c;q=`${a} − ${b} + ${c}`}
+    else{const mx=parseInt(lv);if(op==='+'){a=rnd(0,mx);b=rnd(0,mx-a);if(lv==='100n'){a=rnd(1,8)*10+rnd(0,5);b=rnd(1,9-Math.floor(a/10))*10+rnd(0,9-a%10)}ans=a+b}else{a=rnd(1,mx);b=rnd(0,a);if(lv==='100n'){a=rnd(2,9)*10+rnd(5,9);b=rnd(1,Math.floor(a/10)-1)*10+rnd(0,a%10)}ans=a-b}q=`${a} ${op} ${b}`}
+    G.set(choices(ans,()=>Math.max(0,ans+[1,-1,2,-2,10,-10][rnd(0,5)])),ans,`${q} = ${ans}`);S.read.innerHTML='เลือกคำตอบที่ถูก';S.draw()};
+  S.draw=()=>{const{ctx,W,H,P}=S;ctx.clearRect(0,0,W,H);mtxt(ctx,q+' = ?',W/2,H/2+14,P.ink,'700 40px system-ui','center')};
+  S.btn('nx',nq);S.el.querySelector('select').addEventListener('change',nq);setTimeout(nq,30);
+};
+
+/* 8) แผนภูมิรูปภาพ */
+SIMS.pictograph=el=>{
+  const S=shell(el,'สร้างแผนภูมิรูปภาพ','ปรับจำนวนสัตว์เลี้ยงแต่ละชนิด ดูแผนภูมิเปลี่ยนตาม และอ่านว่าแบบใดมากที่สุด น้อยที่สุด',
+    slider('a','🐱 แมว',0,12,1,5,'')+slider('b','🐶 สุนัข',0,12,1,8,'')+slider('c','🐟 ปลา',0,12,1,3,'')+slider('d','🐰 กระต่าย',0,12,1,4,'')+`<label class="sl"><span>1 รูปแทน</span><select data-k2="k"><option value="1">1 ตัว</option><option value="2">2 ตัว</option></select></label>`,'',230);mlive(S);
+  S.draw=()=>{const{ctx,W,H,P}=S,k=+S.el.querySelector('[data-k2="k"]').value,rows=[['แมว','🐱',S.v('a')],['สุนัข','🐶',S.v('b')],['ปลา','🐟',S.v('c')],['กระต่าย','🐰',S.v('d')]];ctx.clearRect(0,0,W,H);
+    const lw=70,g=Math.min(28,(W-lw-30)/12);rows.forEach(([nm,ic,v],i)=>{const y=14+i*48;ctx.strokeStyle=P.line;ctx.strokeRect(10,y,W-20,42);mtxt(ctx,nm,16,y+27,P.ink,'600 14px system-ui');ctx.font='22px system-ui';
+      const full=Math.floor(v/k),half=v%k;for(let j=0;j<full;j++)ctx.fillText(ic,lw+10+j*g,y+30);if(half){ctx.save();ctx.beginPath();ctx.rect(lw+10+full*g,y,g/2,42);ctx.clip();ctx.fillText(ic,lw+10+full*g,y+30);ctx.restore()}});
+    mtxt(ctx,`1 รูป แทน ${k} ตัว${k===2?' · ครึ่งรูป แทน 1 ตัว':''}`,12,H-8,P.mute,'12px system-ui');
+    const v=rows.map(r=>r[2]),mx=Math.max(...v),mn=Math.min(...v),tot=v.reduce((a,b)=>a+b,0);
+    S.read.innerHTML=`มากที่สุด : <b>${rows.filter(r=>r[2]===mx).map(r=>r[0]).join(', ')}</b> (${mx}) · น้อยที่สุด : <b>${rows.filter(r=>r[2]===mn).map(r=>r[0]).join(', ')}</b> (${mn}) · รวม <b>${tot}</b> ตัว · สุนัขมากกว่าปลา ${v[1]-v[2]} ตัว`};
+  S.draw();
+};
+
+/* 9) รูปสามมิติกับรอยที่ได้ */
+SIMS.shapeface=el=>{
+  const S=shell(el,'รูปสามมิติกับรอยที่ได้','เลือกรูปสามมิติ ดูชื่อ สิ่งของที่มีรูปร่างคล้ายกัน และรอยที่ได้จากการกดหน้าที่แบนบนดินน้ำมัน',
+    `<label class="sl"><span>รูปสามมิติ</span><select data-k2="s"><option value="box">ทรงสี่เหลี่ยมมุมฉาก</option><option value="cyl">ทรงกระบอก</option><option value="cone">กรวย</option><option value="sph">ทรงกลม</option></select></label>`,'',220);mlive(S);
+  const INFO={box:['กล่องนม ตู้เย็น กล่องดินสอ','รูปสี่เหลี่ยม (6 หน้า)','กลิ้งไม่ได้ ซ้อนกันได้'],cyl:['กระป๋อง แก้วน้ำ ท่อ','วงกลม (2 หน้า)','กลิ้งได้เมื่อวางนอน ตั้งได้'],cone:['หมวกวันเกิด กรวยจราจร','วงกลม (1 หน้า)','กลิ้งเป็นวง ตั้งได้'],sph:['ลูกบอล ส้ม ลูกแก้ว','ไม่มีหน้าที่แบน','กลิ้งได้ทุกทิศทาง']};
+  S.draw=()=>{const{ctx,W,H,P}=S,s=S.el.querySelector('[data-k2="s"]').value,cx=W*0.28,cy=H/2;ctx.clearRect(0,0,W,H);ctx.lineWidth=2.5;ctx.strokeStyle=P.ink;ctx.fillStyle='rgba(30,136,229,.25)';
+    if(s==='box'){ctx.beginPath();ctx.rect(cx-70,cy-30,110,80);ctx.fill();ctx.stroke();ctx.beginPath();ctx.moveTo(cx-70,cy-30);ctx.lineTo(cx-40,cy-60);ctx.lineTo(cx+70,cy-60);ctx.lineTo(cx+40,cy-30);ctx.closePath();ctx.fill();ctx.stroke();ctx.beginPath();ctx.moveTo(cx+70,cy-60);ctx.lineTo(cx+70,cy+20);ctx.lineTo(cx+40,cy+50);ctx.stroke()}
+    if(s==='cyl'){ctx.beginPath();ctx.ellipse(cx,cy+50,50,14,0,0,7);ctx.fill();ctx.stroke();ctx.fillRect(cx-50,cy-50,100,100);ctx.beginPath();ctx.moveTo(cx-50,cy-50);ctx.lineTo(cx-50,cy+50);ctx.moveTo(cx+50,cy-50);ctx.lineTo(cx+50,cy+50);ctx.stroke();ctx.beginPath();ctx.ellipse(cx,cy-50,50,14,0,0,7);ctx.fill();ctx.stroke()}
+    if(s==='cone'){ctx.beginPath();ctx.moveTo(cx,cy-80);ctx.lineTo(cx-55,cy+50);ctx.lineTo(cx+55,cy+50);ctx.closePath();ctx.fill();ctx.stroke();ctx.beginPath();ctx.ellipse(cx,cy+50,55,15,0,0,7);ctx.stroke()}
+    if(s==='sph'){ctx.beginPath();ctx.arc(cx,cy,62,0,7);ctx.fill();ctx.stroke();ctx.setLineDash([5,4]);ctx.beginPath();ctx.ellipse(cx,cy,62,16,0,0,7);ctx.stroke();ctx.setLineDash([])}
+    const fx=W*0.72;ctx.fillStyle='#ffe0b2';ctx.fillRect(fx-80,cy-60,160,120);mtxt(ctx,'รอยบนดินน้ำมัน',fx,cy+80,P.mute,'12px system-ui','center');ctx.strokeStyle='#e65100';ctx.lineWidth=3;
+    if(s==='box'){ctx.strokeRect(fx-50,cy-32,100,64)}else if(s==='cyl'||s==='cone'){ctx.beginPath();ctx.arc(fx,cy,38,0,7);ctx.stroke()}else mtxt(ctx,'กดแล้วได้แค่จุดเล็ก ๆ',fx,cy+5,'#e65100','600 13px system-ui','center');
+    const I=INFO[s];S.read.innerHTML=`สิ่งของ : <b>${I[0]}</b> · รอยจากหน้าที่แบน : <b>${I[1]}</b> · ${I[2]}`};
+  S.draw();
+};
+/* ===== PRIM-SIMS-END ===== */
+
 
 window.mountSims=root=>{root.querySelectorAll('.sim[data-sim]:not([data-on])').forEach(el=>{el.dataset.on=1;const f=SIMS[el.dataset.sim];if(f){try{f(el)}catch(e){el.textContent='แล็บนี้โหลดไม่สำเร็จ: '+e.message}}else el.textContent='ไม่พบแล็บชื่อ '+el.dataset.sim})};
 })();

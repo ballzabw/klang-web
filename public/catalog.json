@@ -1375,7 +1375,68 @@
     {
      "id": "pmath-p1",
      "name": "ป.1",
-     "chapters": []
+     "chapters": [
+      {
+       "id": "pmath-p1-01",
+       "title": "จำนวนนับ 1 ถึง 10 และ 0",
+       "ready": true
+      },
+      {
+       "id": "pmath-p1-02",
+       "title": "จำนวนนับ 11 ถึง 20",
+       "ready": true
+      },
+      {
+       "id": "pmath-p1-03",
+       "title": "การบวกจำนวนที่ผลบวกไม่เกิน 20",
+       "ready": true
+      },
+      {
+       "id": "pmath-p1-04",
+       "title": "การลบจำนวนที่ตัวตั้งไม่เกิน 20",
+       "ready": true
+      },
+      {
+       "id": "pmath-p1-05",
+       "title": "แบบรูป",
+       "ready": true
+      },
+      {
+       "id": "pmath-p1-06",
+       "title": "การวัดความยาว",
+       "ready": true
+      },
+      {
+       "id": "pmath-p1-07",
+       "title": "การชั่ง",
+       "ready": true
+      },
+      {
+       "id": "pmath-p1-08",
+       "title": "จำนวนนับ 21 ถึง 100",
+       "ready": true
+      },
+      {
+       "id": "pmath-p1-09",
+       "title": "การบวกและการลบจำนวนไม่เกิน 100",
+       "ready": true
+      },
+      {
+       "id": "pmath-p1-10",
+       "title": "รูปเรขาคณิต",
+       "ready": true
+      },
+      {
+       "id": "pmath-p1-11",
+       "title": "แผนภูมิรูปภาพ",
+       "ready": true
+      },
+      {
+       "id": "pmath-p1-12",
+       "title": "การบวก ลบระคน",
+       "ready": true
+      }
+     ]
     },
     {
      "id": "pmath-p2",
@@ -1403,7 +1464,14 @@
      "chapters": []
     }
    ],
-   "exams": [],
+   "exams": [
+    {
+     "id": "pmath-p1-exam",
+     "title": "แนวข้อสอบคณิตศาสตร์ ป.1",
+     "n": 40,
+     "level": "ป.1"
+    }
+   ],
    "refs": []
   },
   {
@@ -1529,7 +1597,7 @@
   }
  ],
  "v": {
-  "sims": "a346cf62",
+  "sims": "0ed080fb",
   "refs": "c1417643",
   "refel": "ebca06ae",
   "mock": "0a0edd2c",
@@ -1648,6 +1716,18 @@
    "phy-m6-04": "391e2d98",
    "phy-m6-05": "807f06d7",
    "phy-m6-06": "b86b7e13",
+   "pmath-p1-01": "9c51ad9c",
+   "pmath-p1-02": "33b2368a",
+   "pmath-p1-03": "c256df1d",
+   "pmath-p1-04": "8777f39b",
+   "pmath-p1-05": "577a2608",
+   "pmath-p1-06": "bb5af87f",
+   "pmath-p1-07": "75dc76b7",
+   "pmath-p1-08": "3110bbd0",
+   "pmath-p1-09": "18a3fa72",
+   "pmath-p1-10": "565fb77f",
+   "pmath-p1-11": "1aefc514",
+   "pmath-p1-12": "a7c5a07c",
    "sci-m1-01": "cfb1622d",
    "sci-m1-02": "e5098e07",
    "sci-m1-03": "ebd20e3e",
