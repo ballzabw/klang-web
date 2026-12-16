@@ -1573,17 +1573,200 @@
     {
      "id": "pmath-p4",
      "name": "ป.4",
-     "chapters": []
+     "chapters": [
+      {
+       "id": "pmath-p4-01",
+       "title": "จำนวนนับที่มากกว่า 100,000",
+       "ready": true
+      },
+      {
+       "id": "pmath-p4-02",
+       "title": "การบวกและการลบ",
+       "ready": true
+      },
+      {
+       "id": "pmath-p4-03",
+       "title": "การคูณ",
+       "ready": true
+      },
+      {
+       "id": "pmath-p4-04",
+       "title": "การหาร",
+       "ready": true
+      },
+      {
+       "id": "pmath-p4-05",
+       "title": "มุม",
+       "ready": true
+      },
+      {
+       "id": "pmath-p4-06",
+       "title": "รูปสี่เหลี่ยมมุมฉาก",
+       "ready": true
+      },
+      {
+       "id": "pmath-p4-07",
+       "title": "เศษส่วน",
+       "ready": true
+      },
+      {
+       "id": "pmath-p4-08",
+       "title": "การบวกและการลบเศษส่วน",
+       "ready": true
+      },
+      {
+       "id": "pmath-p4-09",
+       "title": "ทศนิยม",
+       "ready": true
+      },
+      {
+       "id": "pmath-p4-10",
+       "title": "เวลา",
+       "ready": true
+      },
+      {
+       "id": "pmath-p4-11",
+       "title": "แผนภูมิแท่งและตาราง",
+       "ready": true
+      },
+      {
+       "id": "pmath-p4-12",
+       "title": "การบวก ลบ คูณ หารระคน",
+       "ready": true
+      }
+     ]
     },
     {
      "id": "pmath-p5",
      "name": "ป.5",
-     "chapters": []
+     "chapters": [
+      {
+       "id": "pmath-p5-01",
+       "title": "การบวกและการลบเศษส่วน",
+       "ready": true
+      },
+      {
+       "id": "pmath-p5-02",
+       "title": "การคูณและการหารเศษส่วน",
+       "ready": true
+      },
+      {
+       "id": "pmath-p5-03",
+       "title": "เศษส่วนระคนและโจทย์ปัญหา",
+       "ready": true
+      },
+      {
+       "id": "pmath-p5-04",
+       "title": "ทศนิยม",
+       "ready": true
+      },
+      {
+       "id": "pmath-p5-05",
+       "title": "การคูณและการหารทศนิยม",
+       "ready": true
+      },
+      {
+       "id": "pmath-p5-06",
+       "title": "ร้อยละ",
+       "ready": true
+      },
+      {
+       "id": "pmath-p5-07",
+       "title": "เส้นขนาน",
+       "ready": true
+      },
+      {
+       "id": "pmath-p5-08",
+       "title": "รูปสี่เหลี่ยม",
+       "ready": true
+      },
+      {
+       "id": "pmath-p5-09",
+       "title": "ปริมาตรและความจุ",
+       "ready": true
+      },
+      {
+       "id": "pmath-p5-10",
+       "title": "การวัดและการเปลี่ยนหน่วย",
+       "ready": true
+      },
+      {
+       "id": "pmath-p5-11",
+       "title": "กราฟเส้น",
+       "ready": true
+      },
+      {
+       "id": "pmath-p5-12",
+       "title": "ร้อยละในชีวิตประจำวัน",
+       "ready": true
+      }
+     ]
     },
     {
      "id": "pmath-p6",
      "name": "ป.6",
-     "chapters": []
+     "chapters": [
+      {
+       "id": "pmath-p6-01",
+       "title": "ห.ร.ม. และ ค.ร.น.",
+       "ready": true
+      },
+      {
+       "id": "pmath-p6-02",
+       "title": "เศษส่วนและการบวก ลบ คูณ หารระคน",
+       "ready": true
+      },
+      {
+       "id": "pmath-p6-03",
+       "title": "ทศนิยม",
+       "ready": true
+      },
+      {
+       "id": "pmath-p6-04",
+       "title": "อัตราส่วน",
+       "ready": true
+      },
+      {
+       "id": "pmath-p6-05",
+       "title": "ร้อยละและการนำไปใช้",
+       "ready": true
+      },
+      {
+       "id": "pmath-p6-06",
+       "title": "มุมและรูปสามเหลี่ยม",
+       "ready": true
+      },
+      {
+       "id": "pmath-p6-07",
+       "title": "รูปหลายเหลี่ยม",
+       "ready": true
+      },
+      {
+       "id": "pmath-p6-08",
+       "title": "วงกลม",
+       "ready": true
+      },
+      {
+       "id": "pmath-p6-09",
+       "title": "รูปเรขาคณิตสามมิติและปริมาตร",
+       "ready": true
+      },
+      {
+       "id": "pmath-p6-10",
+       "title": "แผนภูมิรูปวงกลม",
+       "ready": true
+      },
+      {
+       "id": "pmath-p6-11",
+       "title": "สมการและการแก้สมการ",
+       "ready": true
+      },
+      {
+       "id": "pmath-p6-12",
+       "title": "แบบรูปและการแก้โจทย์ปัญหา",
+       "ready": true
+      }
+     ]
     }
    ],
    "exams": [
@@ -1604,6 +1787,24 @@
      "title": "แนวข้อสอบคณิตศาสตร์ ป.3",
      "n": 40,
      "level": "ป.3"
+    },
+    {
+     "id": "pmath-p4-exam",
+     "title": "แนวข้อสอบคณิตศาสตร์ ป.4",
+     "n": 40,
+     "level": "ป.4"
+    },
+    {
+     "id": "pmath-p5-exam",
+     "title": "แนวข้อสอบคณิตศาสตร์ ป.5",
+     "n": 40,
+     "level": "ป.5"
+    },
+    {
+     "id": "pmath-p6-exam",
+     "title": "แนวข้อสอบคณิตศาสตร์ ป.6",
+     "n": 40,
+     "level": "ป.6"
     }
    ],
    "refs": []
@@ -1731,16 +1932,17 @@
   }
  ],
  "v": {
-  "sims": "de8927bb",
+  "sims": "5476709a",
   "refs": "c1417643",
   "refel": "ebca06ae",
-  "mock": "add9862c",
+  "mock": "6488006b",
   "mk": {
    "alevel-bio": "3ea234f4",
    "alevel-chem": "e437a2ef",
    "alevel-eng": "2fc76105",
    "alevel-math1": "3b208e1e",
    "alevel-phy": "67bdac47",
+   "m1-entrance": "dd293193",
    "m4-entrance-eng": "9e7da549",
    "m4-entrance": "e45d5101",
    "nt-p3": "6406acfe",
@@ -1864,7 +2066,7 @@
    "pmath-p1-11": "1aefc514",
    "pmath-p1-12": "a7c5a07c",
    "pmath-p2-01": "1f70be1e",
-   "pmath-p2-02": "579ac5e8",
+   "pmath-p2-02": "370d15af",
    "pmath-p2-03": "18dbc14d",
    "pmath-p2-04": "83bc6616",
    "pmath-p2-05": "a0b1af51",
@@ -1876,17 +2078,53 @@
    "pmath-p2-11": "6b87d241",
    "pmath-p2-12": "eff31bdb",
    "pmath-p3-01": "a4aaab67",
-   "pmath-p3-02": "adfd7750",
+   "pmath-p3-02": "6d50447b",
    "pmath-p3-03": "2d09a74c",
    "pmath-p3-04": "6327afe8",
    "pmath-p3-05": "429b9d43",
-   "pmath-p3-06": "568435de",
+   "pmath-p3-06": "5b2b6ac4",
    "pmath-p3-07": "618260ad",
    "pmath-p3-08": "f0ce0ec5",
    "pmath-p3-09": "06e8bf5a",
    "pmath-p3-10": "ed779002",
    "pmath-p3-11": "55209ed2",
    "pmath-p3-12": "ee882d85",
+   "pmath-p4-01": "777498b6",
+   "pmath-p4-02": "c7ca397f",
+   "pmath-p4-03": "6516eefb",
+   "pmath-p4-04": "abf9ac84",
+   "pmath-p4-05": "607a4578",
+   "pmath-p4-06": "49e2d8fb",
+   "pmath-p4-07": "56ec7b20",
+   "pmath-p4-08": "b69fe45c",
+   "pmath-p4-09": "b09a8dc4",
+   "pmath-p4-10": "fa41b6a4",
+   "pmath-p4-11": "ba480e84",
+   "pmath-p4-12": "91852ad2",
+   "pmath-p5-01": "4de5fbaa",
+   "pmath-p5-02": "5a166698",
+   "pmath-p5-03": "36fd6571",
+   "pmath-p5-04": "7a35b210",
+   "pmath-p5-05": "a6b234e2",
+   "pmath-p5-06": "1cb551c4",
+   "pmath-p5-07": "ee00a3f1",
+   "pmath-p5-08": "711c9b81",
+   "pmath-p5-09": "2837acaa",
+   "pmath-p5-10": "8856caab",
+   "pmath-p5-11": "588ce6aa",
+   "pmath-p5-12": "00a3b23d",
+   "pmath-p6-01": "9cc2bc85",
+   "pmath-p6-02": "891c0282",
+   "pmath-p6-03": "bc477d8f",
+   "pmath-p6-04": "5a676388",
+   "pmath-p6-05": "1d239d2f",
+   "pmath-p6-06": "f9524e6d",
+   "pmath-p6-07": "a6be0d2f",
+   "pmath-p6-08": "7e2ca9c6",
+   "pmath-p6-09": "4bec9ec8",
+   "pmath-p6-10": "71d34dde",
+   "pmath-p6-11": "7f9e6685",
+   "pmath-p6-12": "2e2d7439",
    "sci-m1-01": "cfb1622d",
    "sci-m1-02": "e5098e07",
    "sci-m1-03": "ebd20e3e",
@@ -1908,6 +2146,20 @@
   }
  },
  "mocks": [
+  {
+   "id": "m1-entrance",
+   "title": "ฝึกสอบเข้า ม.1 (คณิตศาสตร์)",
+   "ic": "🎒",
+   "tags": [
+    "ป.4–ป.6",
+    "11 หัวข้อ",
+    "เลือกระดับได้"
+   ],
+   "n": 72,
+   "t": 14,
+   "desc": "ข้อสอบแนว ฝึกสอบเข้า ม.1 (คณิตศาสตร์) สุ่มจากคลัง 72 ข้อ และโจทย์ที่ระบบสร้างใหม่ทุกครั้ง (สุ่มตัวเลขและสถานการณ์ใหม่) อีก 14 แบบ · เลือกระดับได้ 3 แบบ: ผสมทุกระดับ พื้นฐาน–ปานกลาง หรือปานกลาง–ท้าทาย (แนวโรงเรียนที่มีการแข่งขันสูง)",
+   "stage": "p"
+  },
   {
    "id": "nt-p3",
    "title": "เตรียมสอบ NT ป.3 (คณิตศาสตร์)",
@@ -2027,17 +2279,6 @@
    "t": 5,
    "desc": "ข้อสอบแนว สอบเข้า ม.4 (ภาษาอังกฤษ) สุ่มจากคลัง 71 ข้อ และโจทย์ที่ระบบสร้างใหม่ทุกครั้ง (สุ่มคำ ประโยค และสถานการณ์ใหม่) อีก 5 แบบ · เลือกระดับได้ 3 แบบ: ผสมทุกระดับ พื้นฐาน–ปานกลาง หรือปานกลาง–ท้าทาย (แนวโรงเรียนที่มีการแข่งขันสูง)",
    "stage": "m"
-  },
-  {
-   "id": "m1-entrance",
-   "title": "สอบเข้า ม.1 (คณิต–วิทย์)",
-   "ic": "🎒",
-   "tags": [
-    "ป.4–ป.6",
-    "เลือกระดับได้"
-   ],
-   "soon": true,
-   "stage": "p"
   },
   {
    "id": "m1-entrance-eng",

@@ -1,7 +1,7 @@
 /* แล็บจำลองของคลังความรู้
    ใช้ในไฟล์บทเรียนด้วย  :::sim ชื่อแล็บ  ...  :::
    ชื่อที่มี: pendulum, motion1d, incline, seesaw, energy, collision, projectile, springshm, wave1d, ripple2, chase, vernier, friction, topple, springlaunch, impulse, circle, slits, polarizer, tube, doppler, efield, capacitor, wire, circuit, lens, snell, bforce, induction, heating, gas, buoyancy, bernoulli, emwave, spectrum, bohr, photoelectric, decay, chain, ghs, meniscus, econfig, periodic, ionic, vsepr, molemap, empirical, dilution, colligative, balance, limiting, gaslaw, effusion, ratelab, eaprofile, equilibrium, lechatelier, phscale, titration, galvanic, electrolysis, homolog, ester, polymerize, plasticsort, experiment, microscope, foodtest, enzyme, osmosis, mitosis, punnett, bloodtype, dnapair, protein, mutation, karyotype, pcr, gelelectro, natsel, hardyweinberg, stemsection, transpire, pigment, photorate, doublefert, germinate, tropism, photoperiod, digest, villi, breathing, cellresp, heartcycle, bloodflow, immuneresp, herd, nephron, adh, actionpot, reaction, sarcomere, armlever, thyroidfb, glucose, menstrual, cleavage, choicechamber, maze, dichokey, simpson, energypyramid, popgrowth, density, heatmix, seabreeze, humidity, distill, solubility, rockcycle, quake, elecbill, moonphase, seasons,
-   คณิตประถม: countgame, placevalue, tenframe, patterngame, measure, weigh, quickmath, pictograph, shapeface, clockset, arraymul, sharediv, moneycount, fracshape, symmetry
+   คณิตประถม: countgame, placevalue, tenframe, patterngame, measure, weigh, quickmath, pictograph, shapeface, clockset, arraymul, sharediv, moneycount, fracshape, symmetry, protractor, areagrid, decimalgrid, percent, plinegraph, circlepi, piechart, pbalance
    คณิต: numline, intmodel, construct, anglemeas, powgrow, scinot, fracbar, fracdec, solid3d, netfold, eqbalance, linegraph, percentbar, scalemap, coordplot, statsdata, histogram, pythag, sqrtapprox, volprism, transform, powlaws, algtiles, polyplot, congtri, parallel, anglesum, factorpair, ineqline, quadgraph, similar, shadow, boxplot, system2, circleangle, volcone, probsim, spinner, trigtri, clinometer */
 (function(){
 const SIMS={};
@@ -3621,6 +3621,133 @@ SIMS.symmetry=el=>{
     ctx.strokeStyle='#e53935';ctx.lineWidth=3;ctx.setLineDash([8,5]);ctx.beginPath();if(ax==='v'){ctx.moveTo(x0+N/2*g,y0);ctx.lineTo(x0+N/2*g,y0+N*g)}else{ctx.moveTo(x0,y0+N/2*g);ctx.lineTo(x0+N*g,y0+N/2*g)}ctx.stroke();ctx.setLineDash([]);ctx.lineWidth=1;
     S.read.innerHTML=`ระบายแล้ว ${on.size} ช่อง · ช่องสีอ่อนคือภาพสะท้อนที่ห่างจากแกนสมมาตร (เส้นประสีแดง) เท่ากัน`};
   S.draw();
+};
+/* 16) โปรแทรกเตอร์ : วัดมุม */
+SIMS.protractor=el=>{
+  const S=shell(el,'วัดมุมด้วยโปรแทรกเตอร์','เลื่อนแถบเพื่อเปลี่ยนขนาดมุม หรือเล่นเกมทายชนิด/ขนาดของมุม',slider('a','ขนาดมุม',0,360,1,55,'°')+`<label class="sl"><span>โหมด</span><select data-k2="md"><option value="l">สำรวจ</option><option value="g">เกมทายชนิดมุม</option><option value="m">เกมอ่านโปรแทรกเตอร์</option></select></label>`,btn('nx','ข้อใหม่'),260);
+  let q=null;const G=game(S,()=>nq());
+  const kind=a=>a===0?'มุมศูนย์':a<90?'มุมแหลม':a===90?'มุมฉาก':a<180?'มุมป้าน':a===180?'มุมตรง':a<360?'มุมกลับ':'หนึ่งรอบ';
+  const md=()=>S.el.querySelector('[data-k2="md"]').value;
+  const nq=()=>{const m=md();if(m==='l'){q=null;G.set([],'','');S.draw();return}
+    if(m==='g'){const pool=[rnd(10,85),90,rnd(95,175),180,rnd(185,350)];const a=pool[rnd(0,4)];q={a,show:false};G.set(['มุมแหลม','มุมฉาก','มุมป้าน','มุมตรง','มุมกลับ'],kind(a),'มุมนี้ขนาด '+a+'°')}
+    else{const a=rnd(2,17)*10;q={a,show:false};G.set(choices(a,()=>[180-a,a+10,a-10,a+20][rnd(0,3)]).map(v=>v+'°'),a+'°','อ่านสเกลที่เริ่มจาก 0 ตรงแขนด้านขวา')}
+    S.read.innerHTML='ดูมุมในภาพแล้วเลือกคำตอบ';S.draw()};
+  S.draw=()=>{const{ctx,W,H,P}=S;ctx.clearRect(0,0,W,H);const a=q?q.a:S.v('a');const cx=W/2,cy=H-40,r=Math.min(W/2-20,H-60);
+    if(!(q&&md()==='g')){ctx.fillStyle='rgba(255,224,130,.35)';ctx.beginPath();ctx.arc(cx,cy,r,Math.PI,2*Math.PI);ctx.fill();ctx.strokeStyle='#8d6e63';ctx.lineWidth=1.5;ctx.stroke();
+      for(let k=0;k<=180;k+=5){const t=Math.PI*k/180,L=k%10?7:13;ctx.beginPath();ctx.moveTo(cx+r*Math.cos(t),cy-r*Math.sin(t));ctx.lineTo(cx+(r-L)*Math.cos(t),cy-(r-L)*Math.sin(t));ctx.stroke();
+        if(k%20===0){mtxt(ctx,k,cx+(r-24)*Math.cos(t),cy-(r-24)*Math.sin(t)+4,'#5d4037','10px system-ui','center');mtxt(ctx,180-k,cx+(r-40)*Math.cos(t),cy-(r-40)*Math.sin(t)+4,'#a1887f','9px system-ui','center')}}}
+    const t=a*Math.PI/180,L=r*.92;ctx.strokeStyle='#1d2a33';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(cx+L,cy);ctx.lineTo(cx,cy);ctx.lineTo(cx+L*Math.cos(t),cy-L*Math.sin(t));ctx.stroke();
+    ctx.strokeStyle='#e53935';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(cx,cy,34,-t,0);ctx.stroke();ctx.fillStyle='#1d2a33';ctx.beginPath();ctx.arc(cx,cy,4,0,7);ctx.fill();
+    if(!q)S.read.innerHTML=`ขนาดมุม <b>${a}°</b> → <b>${kind(a)}</b>${a<=360&&a>0?` · มุมที่เหลืออีกด้านของหนึ่งรอบ = ${360-a}°`:''}`};
+  S.btn('nx',nq);S.el.querySelector('select').addEventListener('change',nq);S.el.querySelector('[data-k="a"]').addEventListener('input',()=>{if(md()==='l')S.draw()});S.draw();
+};
+
+/* 17) ตารางพื้นที่ */
+SIMS.areagrid=el=>{
+  const S=shell(el,'พื้นที่และความยาวรอบรูป','เปลี่ยนความกว้าง ความยาว หรือเลือกรูปอื่น ดูการนับตารางหน่วยและสูตร',`<label class="sl"><span>รูป</span><select data-k2="sh"><option value="r">สี่เหลี่ยมผืนผ้า</option><option value="p">สี่เหลี่ยมด้านขนาน</option><option value="t">สามเหลี่ยม</option><option value="z">สี่เหลี่ยมคางหมู</option></select></label>`+slider('w','ฐาน / ยาว',1,14,1,6,'หน่วย')+slider('h','กว้าง / สูง',1,8,1,4,'หน่วย')+slider('s','ด้านบน (คางหมู)',1,14,1,3,'หน่วย'),'',250);mlive(S);
+  S.draw=()=>{const{ctx,W,H,P}=S,sh=S.el.querySelector('[data-k2="sh"]').value,w=S.v('w'),h=S.v('h'),s=Math.min(S.v('s'),w);ctx.clearRect(0,0,W,H);
+    const g=Math.min((W-40)/16,(H-30)/9),x0=20,y0=H-15;ctx.strokeStyle='#e0e0e0';ctx.lineWidth=1;
+    for(let i=0;i<=16;i++){ctx.beginPath();ctx.moveTo(x0+i*g,y0);ctx.lineTo(x0+i*g,y0-9*g);ctx.stroke()}for(let j=0;j<=9;j++){ctx.beginPath();ctx.moveTo(x0,y0-j*g);ctx.lineTo(x0+16*g,y0-j*g);ctx.stroke()}
+    const off=sh==='p'?2:0;let pts;
+    if(sh==='r')pts=[[0,0],[w,0],[w,h],[0,h]];else if(sh==='p')pts=[[0,0],[w,0],[w+off,h],[off,h]];else if(sh==='t')pts=[[0,0],[w,0],[Math.round(w/3),h]];else{const d=Math.floor((w-s)/2);pts=[[0,0],[w,0],[d+s,h],[d,h]]}
+    ctx.fillStyle='rgba(30,136,229,.35)';ctx.strokeStyle='#1565c0';ctx.lineWidth=3;ctx.beginPath();pts.forEach((p,i)=>{const X=x0+g+p[0]*g,Y=y0-p[1]*g;i?ctx.lineTo(X,Y):ctx.moveTo(X,Y)});ctx.closePath();ctx.fill();ctx.stroke();
+    if(sh!=='r'){ctx.strokeStyle='#e53935';ctx.setLineDash([6,4]);ctx.lineWidth=2;const hx=x0+g+pts[pts.length-1][0]*g;ctx.beginPath();ctx.moveTo(hx,y0);ctx.lineTo(hx,y0-h*g);ctx.stroke();ctx.setLineDash([])}
+    let A,f;if(sh==='r'){A=w*h;f=`${w} × ${h} = <b>${A}</b> ตารางหน่วย · รอบรูป 2 × (${w} + ${h}) = <b>${2*(w+h)}</b> หน่วย`}
+    else if(sh==='p'){A=w*h;f=`ฐาน × สูง = ${w} × ${h} = <b>${A}</b> ตารางหน่วย (ตัดสามเหลี่ยมไปต่อ ได้สี่เหลี่ยมผืนผ้า)`}
+    else if(sh==='t'){A=w*h/2;f=`½ × ฐาน × สูง = ½ × ${w} × ${h} = <b>${A}</b> ตารางหน่วย`}
+    else{A=(w+s)*h/2;f=`½ × (${w} + ${s}) × ${h} = <b>${A}</b> ตารางหน่วย`}S.read.innerHTML=f};
+  S.draw();
+};
+
+/* 18) ตาราง 100 ช่อง : ทศนิยม */
+SIMS.decimalgrid=el=>{
+  const S=shell(el,'ทศนิยมบนตาราง 100 ช่อง','ระบายช่องตามจำนวน ดูทศนิยม เศษส่วน และร้อยละ หรือเล่นเกมอ่านค่า',slider('n','จำนวนช่องที่ระบาย',0,100,1,35,'ช่อง')+`<label class="sl"><span>โหมด</span><select data-k2="md"><option value="l">สำรวจ</option><option value="g">เกมอ่านทศนิยม</option></select></label>`,btn('nx','ข้อใหม่'),250);
+  let q=null;const G=game(S,()=>nq());const md=()=>S.el.querySelector('[data-k2="md"]').value;
+  const dec=n=>(n/100).toFixed(2);
+  const nq=()=>{if(md()==='l'){q=null;G.set([],'','');S.draw();return}const n=rnd(5,95);q=n;G.set(choices(dec(n),()=>[dec(Math.min(99,n+10)),dec(Math.max(1,n-10)),(n/10).toFixed(1),dec(Math.min(99,n+1))][rnd(0,3)]),dec(n),n+' ช่องจาก 100 = '+dec(n));S.read.innerHTML='ส่วนที่ระบายเป็นทศนิยมเท่าไร ?';S.draw()};
+  S.draw=()=>{const{ctx,W,H,P}=S,n=q!==null?q:S.v('n');ctx.clearRect(0,0,W,H);const s=Math.min(H-20,W*.45),c=s/10,x0=20,y0=10;
+    for(let i=0;i<100;i++){const r=Math.floor(i/10),k=i%10;ctx.fillStyle=i<n?'#64b5f6':'#fff';ctx.fillRect(x0+k*c,y0+r*c,c,c);ctx.strokeStyle='#b0bec5';ctx.strokeRect(x0+k*c,y0+r*c,c,c)}
+    ctx.strokeStyle='#1d2a33';ctx.lineWidth=2;ctx.strokeRect(x0,y0,s,s);ctx.lineWidth=1;
+    if(q===null){const tx=x0+s+24;mtxt(ctx,`${n} ใน 100 ช่อง`,tx,50,'#1d2a33','600 16px system-ui');mtxt(ctx,`ทศนิยม  ${dec(n)}`,tx,90,'#1565c0','700 20px system-ui');mtxt(ctx,`เศษส่วน  ${n}/100`,tx,125,'#2e7d32','700 18px system-ui');mtxt(ctx,`ร้อยละ  ${n}%`,tx,160,'#e65100','700 18px system-ui');
+      S.read.innerHTML=`${Math.floor(n/10)} แถวเต็ม (ส่วนสิบ) กับอีก ${n%10} ช่อง (ส่วนร้อย) → <b>${dec(n)}</b>`}};
+  S.btn('nx',nq);S.el.querySelector('select').addEventListener('change',nq);S.el.querySelector('[data-k="n"]').addEventListener('input',()=>{if(md()==='l')S.draw()});S.draw();
+};
+
+/* 19) ร้อยละ */
+SIMS.percent=el=>{
+  const S=shell(el,'ร้อยละในชีวิตประจำวัน','ตั้งราคาและเปอร์เซ็นต์ ดูส่วนลด กำไร หรือร้อยละของจำนวน บนแถบ 100%',`<label class="sl"><span>สถานการณ์</span><select data-k2="md"><option value="of">ร้อยละของจำนวน</option><option value="dc">ลดราคา</option><option value="pf">ขายได้กำไร</option></select></label>`+slider('b','จำนวน / ราคา',20,2000,10,800,'')+slider('p','ร้อยละ',0,100,1,25,'%'),'',200);mlive(S);
+  S.draw=()=>{const{ctx,W,H,P}=S,md=S.el.querySelector('[data-k2="md"]').value,b=S.v('b'),p=S.v('p');ctx.clearRect(0,0,W,H);const x0=20,w=W-40,y=60,h=44,part=b*p/100;
+    for(let i=0;i<=10;i++){mtxt(ctx,i*10+'%',x0+w*i/10,y-10,'#78909c','10px system-ui','center');ctx.strokeStyle='#cfd8dc';ctx.beginPath();ctx.moveTo(x0+w*i/10,y-4);ctx.lineTo(x0+w*i/10,y+h+4);ctx.stroke()}
+    ctx.fillStyle='#90caf9';ctx.fillRect(x0,y,w,h);ctx.fillStyle=md==='dc'?'#ef9a9a':md==='pf'?'#a5d6a7':'#ffcc80';
+    if(md==='pf'){ctx.fillStyle='#90caf9';ctx.fillRect(x0,y,w/(1+p/100),h);ctx.fillStyle='#a5d6a7';ctx.fillRect(x0+w/(1+p/100),y,w-w/(1+p/100),h)}else ctx.fillRect(md==='dc'?x0+w*(1-p/100):x0,y,w*p/100,h);
+    ctx.strokeStyle='#1d2a33';ctx.lineWidth=2;ctx.strokeRect(x0,y,w,h);ctx.lineWidth=1;const F=v=>(+v.toFixed(2)).toLocaleString();
+    let t;if(md==='of')t=`ร้อยละ ${p} ของ ${b.toLocaleString()} = ${b.toLocaleString()} × ${p} ÷ 100 = <b>${F(part)}</b>`;
+    else if(md==='dc')t=`ราคาป้าย ${b.toLocaleString()} บาท ลด ${p}% = ส่วนลด ${F(part)} บาท → จ่าย <b>${F(b-part)} บาท</b>`;
+    else t=`ทุน ${b.toLocaleString()} บาท กำไร ${p}% = ${F(part)} บาท → ขาย <b>${F(b+part)} บาท</b> (แถบเขียวคือกำไร)`;
+    mtxt(ctx,md==='pf'?'ทุน = 100% · ราคาขาย = '+(100+p)+'%':'ทั้งหมด = 100%',x0,y+h+30,'#455a64','600 13px system-ui');S.read.innerHTML=t};
+  S.draw();
+};
+
+/* 20) กราฟเส้น */
+SIMS.plinegraph=el=>{
+  const S=shell(el,'วาดกราฟเส้น','แตะบนกราฟเพื่อย้ายจุดของแต่ละเดือน ดูการเพิ่มขึ้น ลดลง และค่าเฉลี่ย',btn('rd','สุ่มข้อมูล'),'',260);
+  const L=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.'];let v=[12,15,20,18,25,22];const MX=30;
+  const geo=()=>({x0:40,y0:S.H-30,w:S.W-60,h:S.H-50});
+  S.btn('rd',()=>{v=v.map(()=>rnd(4,29));S.draw()});
+  S.cv.addEventListener('click',e=>{const b=S.cv.getBoundingClientRect(),{x0,y0,w,h}=geo(),x=e.clientX-b.left,y=e.clientY-b.top;const i=Math.round((x-x0)/(w/(L.length-1)));if(i<0||i>=L.length)return;v[i]=Math.max(0,Math.min(MX,Math.round((y0-y)/h*MX)));S.draw()});
+  S.draw=()=>{const{ctx,W,H,P}=S,{x0,y0,w,h}=geo();ctx.clearRect(0,0,W,H);
+    for(let k=0;k<=MX;k+=5){const yy=y0-h*k/MX;ctx.strokeStyle='#eceff1';ctx.beginPath();ctx.moveTo(x0,yy);ctx.lineTo(x0+w,yy);ctx.stroke();mtxt(ctx,k,x0-8,yy+4,'#78909c','10px system-ui','right')}
+    const pt=i=>[x0+w*i/(L.length-1),y0-h*v[i]/MX];
+    for(let i=1;i<L.length;i++){const[a,b]=pt(i-1),[c,d]=pt(i);ctx.strokeStyle=v[i]>v[i-1]?'#2e7d32':v[i]<v[i-1]?'#e53935':'#757575';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(a,b);ctx.lineTo(c,d);ctx.stroke()}
+    L.forEach((n,i)=>{const[a,b]=pt(i);ctx.fillStyle='#1565c0';ctx.beginPath();ctx.arc(a,b,6,0,7);ctx.fill();mtxt(ctx,v[i],a,b-11,'#1d2a33','700 12px system-ui','center');mtxt(ctx,n,a,y0+18,'#1d2a33','12px system-ui','center')});ctx.lineWidth=1;
+    const avg=v.reduce((a,b)=>a+b,0)/v.length;let bi=1;for(let i=1;i<v.length;i++)if(Math.abs(v[i]-v[i-1])>Math.abs(v[bi]-v[bi-1]))bi=i;
+    S.read.innerHTML=`สูงสุด <b>${Math.max(...v)}</b> (${L[v.indexOf(Math.max(...v))]}) · ต่ำสุด <b>${Math.min(...v)}</b> · ค่าเฉลี่ย <b>${(+avg.toFixed(2))}</b> · เปลี่ยนมากที่สุดช่วง ${L[bi-1]}–${L[bi]} (${v[bi]-v[bi-1]>0?'+':''}${v[bi]-v[bi-1]}) · <span style="color:#2e7d32">เขียว=เพิ่ม</span> <span style="color:#e53935">แดง=ลด</span>`};
+  S.draw();
+};
+
+/* 21) ค่าพาย */
+SIMS.circlepi=el=>{
+  const S=shell(el,'กลิ้งวงกลมหาค่า π','เลือกรัศมีแล้วกด "กลิ้ง" วงกลมกลิ้ง 1 รอบได้ระยะทางเท่ากับความยาวรอบวง เทียบกับเส้นผ่านศูนย์กลาง',slider('r','รัศมี',10,45,1,25,'หน่วย'),btn('go','กลิ้ง 1 รอบ'),230);
+  let t=1;S.btn('go',()=>{t=0});S.el.querySelector('[data-k="r"]').addEventListener('input',()=>{t=1;S.draw()});
+  S.loop(dt=>{if(t<1){t=Math.min(1,t+dt*.45);S.draw()}});
+  S.draw=()=>{const{ctx,W,H,P}=S,r=S.v('r'),sc=Math.min(1.4,(W-60)/(2*Math.PI*45)),R=r*sc,x0=24,yb=H-60,C=2*Math.PI*R;ctx.clearRect(0,0,W,H);
+    ctx.strokeStyle='#1d2a33';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x0-10,yb);ctx.lineTo(W-10,yb);ctx.stroke();
+    ctx.strokeStyle='#e53935';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(x0,yb);ctx.lineTo(x0+C*t,yb);ctx.stroke();
+    for(let k=1;k<=3;k++){const xx=x0+2*R*k;ctx.strokeStyle='#1565c0';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(xx,yb-6);ctx.lineTo(xx,yb+6);ctx.stroke();mtxt(ctx,k+'d',xx,yb+20,'#1565c0','600 11px system-ui','center')}
+    const cx=x0+C*t,cy=yb-R,ang=t*2*Math.PI;ctx.fillStyle='rgba(144,202,249,.5)';ctx.strokeStyle='#1565c0';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.fill();ctx.stroke();
+    ctx.strokeStyle='#e53935';ctx.lineWidth=3;ctx.beginPath();ctx.arc(cx,cy,R,Math.PI/2,Math.PI/2+ang);ctx.stroke();ctx.fillStyle='#e53935';ctx.beginPath();ctx.arc(cx+R*Math.cos(Math.PI/2+ang),cy+R*Math.sin(Math.PI/2+ang),4,0,7);ctx.fill();
+    const c=2*Math.PI*r;S.read.innerHTML=`รัศมี ${r} · เส้นผ่านศูนย์กลาง d = ${2*r} · ความยาวรอบวง ≈ <b>${c.toFixed(1)}</b> · รอบวง ÷ d ≈ <b>${(c/(2*r)).toFixed(4)}</b> = π (ยาวกว่า 3 เท่าของ d เล็กน้อยเสมอ) · พื้นที่ ≈ ${(Math.PI*r*r).toFixed(1)} ตารางหน่วย`};
+  S.draw();
+};
+
+/* 22) แผนภูมิรูปวงกลม */
+SIMS.piechart=el=>{
+  const S=shell(el,'แผนภูมิรูปวงกลม','ปรับจำนวนแต่ละรายการ แผนภูมิจะคำนวณร้อยละและขนาดมุมให้',slider('a','อาหาร',0,100,1,40,'')+slider('b','เดินทาง',0,100,1,15,'')+slider('c','ของใช้',0,100,1,20,'')+slider('d','ออม',0,100,1,25,''),'',240);mlive(S);
+  const N=['อาหาร','เดินทาง','ของใช้','ออม'],C=['#ef9a9a','#90caf9','#a5d6a7','#ffe082'];
+  S.draw=()=>{const{ctx,W,H,P}=S,v=['a','b','c','d'].map(S.v),T=v.reduce((x,y)=>x+y,0)||1;ctx.clearRect(0,0,W,H);const r=Math.min(H/2-12,W/4),cx=r+20,cy=H/2;let a=-Math.PI/2;
+    v.forEach((x,i)=>{const b=a+2*Math.PI*x/T;ctx.fillStyle=C[i];ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,r,a,b);ctx.closePath();ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();
+      if(x/T>.05){const m=(a+b)/2;mtxt(ctx,Math.round(x/T*100)+'%',cx+r*.62*Math.cos(m),cy+r*.62*Math.sin(m)+4,'#1d2a33','700 12px system-ui','center')}a=b});
+    v.forEach((x,i)=>{const y=30+i*30,tx=cx+r+30;ctx.fillStyle=C[i];ctx.fillRect(tx,y-12,16,16);mtxt(ctx,`${N[i]} ${x}`,tx+24,y+1,'#1d2a33','13px system-ui')});
+    S.read.innerHTML=v.map((x,i)=>`${N[i]} <b>${+(x/T*100).toFixed(1)}%</b> (${+(x/T*360).toFixed(1)}°)`).join(' · ')+`<br>รวม ${T} · ร้อยละ = จำนวน ÷ ${T} × 100 · มุม = ร้อยละ × 3.6° · มุมรวม 360°`};
+  S.draw();
+};
+
+/* 23) ตาชั่งสมการ */
+SIMS.pbalance=el=>{
+  const S=shell(el,'ตาชั่งสมการ','สมการเหมือนตาชั่งสมดุล กดปุ่มทำแบบเดียวกันทั้งสองข้าง จนเหลือ x ข้างเดียว',`<label class="sl"><span>สมการ</span><select data-k2="eq"><option value="1">x + b = c</option><option value="2">ax = c</option><option value="3">ax + b = c</option></select></label>`,btn('m1','ลบ 1 ทั้งสองข้าง')+btn('d','หารทั้งสองข้าง')+btn('nx','ข้อใหม่'),230);
+  let a,b,c,x,msg='';
+  const nq=()=>{const t=S.el.querySelector('select').value;x=rnd(2,9);a=t==='1'?1:rnd(2,5);b=t==='2'?0:rnd(1,6);c=a*x+b;msg='';S.draw()};
+  S.btn('m1',()=>{if(b>0){b--;c--;msg='ลบ 1 ทั้งสองข้าง ตาชั่งยังสมดุล'}else msg='ฝั่ง x ไม่มีลูกตุ้มให้ลบแล้ว';S.draw()});
+  S.btn('d',()=>{if(b>0){msg='ลบลูกตุ้มที่อยู่กับ x ให้หมดก่อน';}else if(a>1){c=c/a;msg=`หารด้วย ${a} ทั้งสองข้าง`;a=1}else msg='เหลือ x ตัวเดียวแล้ว';S.draw()});
+  S.btn('nx',nq);S.el.querySelector('select').addEventListener('change',nq);
+  S.draw=()=>{const{ctx,W,H,P}=S;ctx.clearRect(0,0,W,H);if(a===undefined)return;const cx=W/2,by=H-90;
+    ctx.fillStyle='#78909c';ctx.beginPath();ctx.moveTo(cx,by+4);ctx.lineTo(cx-26,H-20);ctx.lineTo(cx+26,H-20);ctx.fill();ctx.fillStyle='#1d2a33';ctx.fillRect(20,by-4,W-40,8);
+    const L=(n,x0)=>{for(let i=0;i<n;i++){ctx.fillStyle='#1e88e5';ctx.beginPath();ctx.arc(x0+(i%8)*18,by-14-Math.floor(i/8)*18,8,0,7);ctx.fill()}};
+    for(let i=0;i<a;i++){ctx.fillStyle='#ffcc80';ctx.strokeStyle='#e65100';ctx.lineWidth=2;ctx.fillRect(30+i*40,by-40,34,34);ctx.strokeRect(30+i*40,by-40,34,34);mtxt(ctx,'x',47+i*40,by-17,'#1d2a33','700 16px system-ui','center')}
+    L(b,40+a*40);L(c,cx+30);
+    const eq=`${a>1?a:''}x${b?' + '+b:''} = ${c}`;mtxt(ctx,eq,cx,34,'#1565c0','700 22px system-ui','center');
+    S.read.innerHTML=(a===1&&b===0?`🎉 ได้คำตอบ <b>x = ${c}</b> · ตรวจ : แทนค่ากลับในสมการเดิมจะเป็นจริง`:msg||'ทำให้เหลือ x ตัวเดียวข้างหนึ่ง (ลบก่อน แล้วค่อยหาร)')};
+  nq();
 };
 /* ===== PRIM-SIMS-END ===== */
 
