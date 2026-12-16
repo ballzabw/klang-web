@@ -2,6 +2,7 @@
    ใช้ในไฟล์บทเรียนด้วย  :::sim ชื่อแล็บ  ...  :::
    ชื่อที่มี: pendulum, motion1d, incline, seesaw, energy, collision, projectile, springshm, wave1d, ripple2, chase, vernier, friction, topple, springlaunch, impulse, circle, slits, polarizer, tube, doppler, efield, capacitor, wire, circuit, lens, snell, bforce, induction, heating, gas, buoyancy, bernoulli, emwave, spectrum, bohr, photoelectric, decay, chain, ghs, meniscus, econfig, periodic, ionic, vsepr, molemap, empirical, dilution, colligative, balance, limiting, gaslaw, effusion, ratelab, eaprofile, equilibrium, lechatelier, phscale, titration, galvanic, electrolysis, homolog, ester, polymerize, plasticsort, experiment, microscope, foodtest, enzyme, osmosis, mitosis, punnett, bloodtype, dnapair, protein, mutation, karyotype, pcr, gelelectro, natsel, hardyweinberg, stemsection, transpire, pigment, photorate, doublefert, germinate, tropism, photoperiod, digest, villi, breathing, cellresp, heartcycle, bloodflow, immuneresp, herd, nephron, adh, actionpot, reaction, sarcomere, armlever, thyroidfb, glucose, menstrual, cleavage, choicechamber, maze, dichokey, simpson, energypyramid, popgrowth, density, heatmix, seabreeze, humidity, distill, solubility, rockcycle, quake, elecbill, moonphase, seasons,
    คณิตประถม: countgame, placevalue, tenframe, patterngame, measure, weigh, quickmath, pictograph, shapeface, clockset, arraymul, sharediv, moneycount, fracshape, symmetry, protractor, areagrid, decimalgrid, percent, plinegraph, circlepi, piechart, pbalance
+   วิทย์ประถม: sortliving, sortmaterial, sortanimal, sortfood, mixsep, plantneeds, lifecycle, statechange, pshadow, pforce, pmagnet, daynight, springscale, foodchain, pitch, pcircuit, eclipse
    คณิต: numline, intmodel, construct, anglemeas, powgrow, scinot, fracbar, fracdec, solid3d, netfold, eqbalance, linegraph, percentbar, scalemap, coordplot, statsdata, histogram, pythag, sqrtapprox, volprism, transform, powlaws, algtiles, polyplot, congtri, parallel, anglesum, factorpair, ineqline, quadgraph, similar, shadow, boxplot, system2, circleangle, volcone, probsim, spinner, trigtri, clinometer */
 (function(){
 const SIMS={};
@@ -3750,6 +3751,206 @@ SIMS.pbalance=el=>{
   nq();
 };
 /* ===== PRIM-SIMS-END ===== */
+/* ===== PSCI-SIMS-BEGIN : แล็บ/เกมวิทยาศาสตร์ประถม ===== */
+const EM=(ctx,e,x,y,s)=>{ctx.font=`${s}px system-ui,"Noto Color Emoji",sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(e,x,y);ctx.textAlign='left';ctx.textBaseline='alphabetic'};
+/* --- เกมจัดกลุ่ม (ใช้ชุดข้อมูลหลายชุด) --- */
+const SORTSETS={
+ sortliving:['สิ่งมีชีวิตหรือไม่มีชีวิต','ดูภาพ แล้วเลือกว่าเป็นสิ่งมีชีวิตหรือสิ่งไม่มีชีวิต',['สิ่งมีชีวิต','สิ่งไม่มีชีวิต'],[['🌳','ต้นไม้',0,'เติบโตและสืบพันธุ์ได้'],['🐱','แมว',0,'กิน หายใจ มีลูกได้'],['🍄','เห็ด',0,'เติบโตและขยายพันธุ์'],['🐜','มด',0,'กินอาหาร หายใจ'],['🌾','ต้นข้าว',0,'เติบโต ออกรวง'],['🐟','ปลา',0,'หายใจด้วยเหงือก'],['🦠','แบคทีเรีย',0,'สิ่งมีชีวิตขนาดเล็ก'],['🪨','หิน',1,'ไม่กิน ไม่หายใจ ไม่เติบโต'],['🚗','รถยนต์',1,'เคลื่อนที่ได้แต่ไม่เติบโต ไม่สืบพันธุ์'],['🤖','หุ่นยนต์',1,'ไม่หายใจ ไม่สืบพันธุ์'],['💧','น้ำ',1,'ไม่กิน ไม่หายใจ'],['🔥','ไฟ',1,'ไม่สืบพันธุ์ ไม่ตอบสนองต่อสิ่งเร้า'],['☁️','เมฆ',1,'ไม่มีลักษณะของสิ่งมีชีวิต'],['🧸','ตุ๊กตา',1,'ไม่เติบโต']]],
+ sortmaterial:['วัสดุรอบตัว','ดูสิ่งของ แล้วเลือกวัสดุหลักที่ใช้ทำ',['ไม้','พลาสติก','โลหะ','แก้ว','ผ้า','ยาง'],[['🪑','เก้าอี้ไม้',0,''],['✏️','ดินสอ',0,'ตัวดินสอทำจากไม้'],['🧴','ขวดแชมพู',1,''],['🪣','ถังน้ำ',1,''],['🥄','ช้อนสเตนเลส',2,''],['🔑','กุญแจ',2,''],['🍳','กระทะ',2,'นำความร้อนได้ดี'],['🥛','แก้วน้ำใส',3,''],['🪟','กระจกหน้าต่าง',3,'ใส แสงผ่านได้'],['👕','เสื้อยืด',4,''],['🧦','ถุงเท้า',4,''],['🎈','ลูกโป่ง',5,'ยืดได้'],['🩴','รองเท้าแตะ',5,'นิ่ม กันลื่น']]],
+ sortanimal:['สัตว์มีกระดูกสันหลัง 5 กลุ่ม','ดูสัตว์ แล้วเลือกกลุ่มให้ถูก ระวังสัตว์หลอกตา!',['ปลา','สะเทินน้ำสะเทินบก','เลื้อยคลาน','นก','เลี้ยงลูกด้วยนม'],[['🐟','ปลาทอง',0,'มีเหงือก ครีบ'],['🦈','ฉลาม',0,'หายใจด้วยเหงือก'],['🐸','กบ',1,'ผิวเปียกชื้น ลูกอ๊อดอยู่ในน้ำ'],['🦎','จิ้งจก',2,'ผิวแห้ง มีเกล็ด'],['🐍','งู',2,'ผิวมีเกล็ด'],['🐢','เต่า',2,'วางไข่มีเปลือกบนบก'],['🐊','จระเข้',2,'ผิวมีเกล็ดแข็ง'],['🐧','เพนกวิน',3,'มีขนนก แม้บินไม่ได้'],['🦉','นกฮูก',3,'มีขนนก'],['🐋','วาฬ',4,'หายใจด้วยปอด ให้นมลูก'],['🦇','ค้างคาว',4,'มีขน ให้นมลูก (ไม่ใช่นก)'],['🐬','โลมา',4,'หายใจด้วยปอด ให้นมลูก'],['🐘','ช้าง',4,'มีขน ให้นมลูก']]],
+ sortfood:['อาหารหลัก 5 หมู่','ดูอาหาร แล้วเลือกว่าเป็นอาหารหมู่ใด',['หมู่ 1 โปรตีน','หมู่ 2 คาร์โบไฮเดรต','หมู่ 3 ผัก','หมู่ 4 ผลไม้','หมู่ 5 ไขมัน'],[['🥚','ไข่',0,''],['🥛','นม',0,''],['🍗','ไก่',0,''],['🫘','ถั่ว',0,'ถั่วเมล็ดแห้งมีโปรตีนสูง'],['🍚','ข้าว',1,''],['🍞','ขนมปัง',1,'ทำจากแป้ง'],['🥔','มันฝรั่ง',1,'มีแป้งมาก'],['🥦','บรอกโคลี',2,''],['🥬','ผักกาด',2,''],['🍌','กล้วย',3,''],['🍉','แตงโม',3,''],['🧈','เนย',4,''],['🥥','กะทิ',4,'มีไขมันมาก'],['🫒','น้ำมันมะกอก',4,'']]],
+ mixsep:['เลือกวิธีแยกสารผสม','ดูสารผสม แล้วเลือกวิธีแยกที่เหมาะสมที่สุด',['หยิบออก','ร่อน','แม่เหล็ก','กรอง','ระเหยแห้ง','ตกตะกอน'],[['🧲','ผงเหล็กปนทราย',2,'แม่เหล็กดูดเหล็ก'],['🧂','เกลือจากน้ำเกลือ',4,'เกลือละลายอยู่ ต้องระเหยน้ำออก'],['🏖️','ทรายปนน้ำ',3,'ทรายไม่ละลาย กรองได้'],['🪨','กรวดปนทราย',1,'ขนาดต่างกัน ใช้ตะแกรงร่อน'],['🥜','เปลือกถั่วปนเมล็ดถั่ว',0,'ชิ้นใหญ่เห็นชัด'],['🟤','น้ำโคลน (ให้น้ำใส)',5,'ตั้งทิ้งไว้ให้ตะกอนจม แล้วรินออก'],['🍬','น้ำเชื่อม → น้ำตาล',4,'ระเหยน้ำออก'],['🌾','แป้งที่มีก้อนปน',1,'ร่อนผ่านตะแกรง'],['🍵','ใบชาในน้ำชา',3,'กรองใบชาออก'],['📎','คลิปเหล็กปนกระดุมพลาสติก',2,'']]]};
+Object.keys(SORTSETS).forEach(k=>{SIMS[k]=el=>{
+  const[t,d,cats,items]=SORTSETS[k];const S=shell(el,t,d,'',btn('nx','ข้อใหม่'),200);let q=null,last=-1;
+  const G=game(S,()=>nq());
+  const nq=()=>{let i;do{i=rnd(0,items.length-1)}while(i===last&&items.length>1);last=i;q=items[i];G.set(cats,cats[q[2]],q[3]);S.read.innerHTML='เลือกกลุ่มที่ถูกต้อง';S.draw()};
+  S.draw=()=>{const{ctx,W,H}=S;ctx.clearRect(0,0,W,H);if(!q)return;EM(ctx,q[0],W/2,H/2-18,78);mtxt(ctx,q[1],W/2,H-22,'#1d2a33','700 20px system-ui','center')};
+  S.btn('nx',nq);setTimeout(nq,30)}});
+
+/* --- พืชต้องการอะไร --- */
+SIMS.plantneeds=el=>{
+  const S=shell(el,'พืชต้องการอะไร','เลือกให้น้ำ แสง และอากาศ แล้วเลื่อนวันดูต้นถั่วเจริญเติบโต',slider('d','วันที่',0,14,1,7,'วัน')+`<label class="sl"><input type="checkbox" data-c="w" checked> รดน้ำทุกวัน</label><label class="sl"><input type="checkbox" data-c="l" checked> ได้รับแสง</label><label class="sl"><input type="checkbox" data-c="a" checked> มีอากาศ (ไม่ปิดถุงสนิท)</label>`,'',250);mlive(S);
+  const c=k=>S.el.querySelector(`[data-c="${k}"]`).checked;
+  S.draw=()=>{const{ctx,W,H}=S,d=S.v('d'),w=c('w'),l=c('l'),a=c('a');ctx.clearRect(0,0,W,H);const gx=W/2,gy=H-40;
+    ctx.fillStyle=l?'#fffde7':'#37474f';ctx.fillRect(0,0,W,H);if(l)EM(ctx,'☀️',40,36,40);
+    ctx.fillStyle='#8d6e63';ctx.beginPath();ctx.moveTo(gx-60,gy-10);ctx.lineTo(gx+60,gy-10);ctx.lineTo(gx+45,H-4);ctx.lineTo(gx-45,H-4);ctx.fill();ctx.fillStyle='#5d4037';ctx.fillRect(gx-62,gy-16,124,10);
+    let hgt=0,col='#43a047',wilt=0,note='';
+    if(!a){hgt=Math.min(d,4)*4;col='#9e9d24';note='ขาดอากาศ : รากและต้นหายใจไม่ได้ เติบโตไม่ดี'}
+    else if(!w){hgt=Math.min(d,3)*5;wilt=Math.min(1,d/6);col=d>5?'#a1887f':'#7cb342';note='ขาดน้ำ : ต้นเหี่ยวเฉา'+(d>8?' และตาย':'')}
+    else if(!l){hgt=d*11;col='#fff176';note='ขาดแสง : ลำต้นยืดยาวผอม ใบซีดเหลือง'}
+    else{hgt=d*8;note='ได้รับครบ : ต้นแข็งแรง ใบเขียว'}
+    if(d===0){S.read.innerHTML='วันที่ 0 : เพิ่งหยอดเมล็ด';EM(ctx,'🫘',gx,gy-20,22);return}
+    const top=gy-16-hgt,bend=wilt*30;ctx.strokeStyle=col;ctx.lineWidth=l?5:3;ctx.beginPath();ctx.moveTo(gx,gy-16);ctx.quadraticCurveTo(gx,top+10,gx+bend,top+bend*.6);ctx.stroke();
+    const nl=Math.max(1,Math.floor(hgt/22));for(let i=1;i<=nl;i++){const y=gy-16-hgt*i/(nl+1),s=i%2?1:-1;ctx.fillStyle=col;ctx.beginPath();ctx.ellipse(gx+s*16+bend*i/nl,y+wilt*12,l?15:9,l?7:4,s*(0.5+wilt),0,7);ctx.fill()}
+    if(!a){ctx.strokeStyle='rgba(120,144,156,.8)';ctx.lineWidth=2;ctx.strokeRect(gx-80,20,160,H-30);mtxt(ctx,'ถุงปิดสนิท',gx,16,'#455a64','12px system-ui','center')}
+    S.read.innerHTML=`วันที่ ${d} · ความสูงประมาณ <b>${(hgt/4).toFixed(0)} ซม.</b> · ${note}`};
+  S.draw();
+};
+
+/* --- วัฏจักรชีวิต --- */
+SIMS.lifecycle=el=>{
+  const SETS={b:['ผีเสื้อ',[['🥚','ไข่','วางบนใบไม้'],['🐛','หนอน','กินใบไม้ โตเร็ว'],['🫘','ดักแด้','ไม่กิน เปลี่ยนรูปร่าง'],['🦋','ผีเสื้อ','วางไข่ต่อ']]],f:['กบ',[['🫧','ไข่','วางในน้ำ'],['〰️','ลูกอ๊อด','มีหาง หายใจด้วยเหงือก'],['🐸','ลูกกบ','งอกขา หางหด'],['🐸','กบโตเต็มวัย','หายใจด้วยปอด']]],c:['ไก่',[['🥚','ไข่','แม่ไก่กก ~21 วัน'],['🐣','ลูกไก่','ฟักออกจากไข่'],['🐥','ไก่รุ่น','โตขึ้น'],['🐔','ไก่โต','วางไข่ต่อ']]],m:['ยุง',[['⚪','ไข่','วางบนผิวน้ำนิ่ง'],['〰️','ลูกน้ำ','อยู่ในน้ำ'],['🦐','ตัวโม่ง','อยู่ในน้ำ ไม่กิน'],['🦟','ยุง','บินได้']]],p:['พืชดอก',[['🫘','เมล็ด','งอกเมื่อมีน้ำ อากาศ'],['🌱','ต้นอ่อน','รากงอกก่อน'],['🪴','ต้นโต','สร้างอาหารเอง'],['🌼','ออกดอก','ผสมเกสร'],['🍅','ผล + เมล็ด','เมล็ดงอกใหม่']]]};
+  const S=shell(el,'วัฏจักรชีวิต','เลือกสิ่งมีชีวิต แล้วกด "ระยะถัดไป" ดูการเปลี่ยนแปลงตลอดวัฏจักร',`<label class="sl"><span>สิ่งมีชีวิต</span><select data-k2="s"><option value="b">ผีเสื้อ</option><option value="f">กบ</option><option value="m">ยุง</option><option value="c">ไก่</option><option value="p">พืชดอก</option></select></label>`,btn('nx','ระยะถัดไป ▶'),240);
+  let i=0;const sel=S.el.querySelector('select');sel.addEventListener('change',()=>{i=0;S.draw()});S.btn('nx',()=>{i=(i+1)%SETS[sel.value][1].length;S.draw()});
+  S.draw=()=>{const{ctx,W,H}=S,[nm,st]=SETS[sel.value],n=st.length;ctx.clearRect(0,0,W,H);const cx=W/2,cy=H/2,R=Math.min(W*.36,H*.38);
+    ctx.strokeStyle='#ffcc80';ctx.lineWidth=3;ctx.setLineDash([6,6]);ctx.beginPath();ctx.ellipse(cx,cy,R*1.3,R,0,0,7);ctx.stroke();ctx.setLineDash([]);
+    st.forEach((s,k)=>{const a=-Math.PI/2+2*Math.PI*k/n,x=cx+R*1.3*Math.cos(a),y=cy+R*Math.sin(a);ctx.globalAlpha=k===i?1:.35;EM(ctx,s[0],x,y-6,k===i?44:30);mtxt(ctx,s[1],x,y+24,'#1d2a33',(k===i?'700 ':'')+'12px system-ui','center');ctx.globalAlpha=1});
+    mtxt(ctx,nm,cx,cy+5,'#1565c0','700 16px system-ui','center');
+    S.read.innerHTML=`ระยะที่ ${i+1}/${n} : <b>${st[i][1]}</b> — ${st[i][2]}`};
+  S.draw();
+};
+
+/* --- การเปลี่ยนสถานะ (อนุภาคของน้ำ) --- */
+SIMS.statechange=el=>{
+  const S=shell(el,'น้ำแข็ง น้ำ ไอน้ำ','เลื่อนอุณหภูมิ ดูอนุภาคของน้ำเปลี่ยนการจัดเรียงและการเคลื่อนที่',slider('T','อุณหภูมิ',-20,120,1,25,'°C'),'',250);
+  const N=30,p=[];for(let i=0;i<N;i++)p.push({x:0,y:0,vx:Math.random()-.5,vy:Math.random()-.5});
+  S.loop(dt=>S.draw(dt));
+  S.draw=(dt=0)=>{const{ctx,W,H}=S,T=S.v('T');ctx.clearRect(0,0,W,H);const bx=W/2-110,by=20,bw=220,bh=H-40;
+    ctx.strokeStyle='#1565c0';ctx.lineWidth=3;ctx.strokeRect(bx,by,bw,bh);
+    const st=T<=0?'s':T<100?'l':'g';const sp=st==='s'?0:st==='l'?40+T:150+T;
+    p.forEach((q,i)=>{if(st==='s'){const c=i%6,r=Math.floor(i/6);const tx=bx+40+c*28,ty=by+bh-24-r*24;q.x=tx+(Math.random()-.5)*2*(1+(T+20)/10);q.y=ty+(Math.random()-.5)*2*(1+(T+20)/10)}
+      else{if(!q.x){q.x=bx+20+Math.random()*(bw-40);q.y=by+bh-20-Math.random()*60}q.x+=q.vx*sp*dt;q.y+=q.vy*sp*dt+(st==='l'?30*dt:0);
+        const top=st==='l'?by+bh-120:by+12;if(q.x<bx+12||q.x>bx+bw-12)q.vx*=-1;if(q.y>by+bh-12){q.y=by+bh-12;q.vy=-Math.abs(q.vy)}if(q.y<top){q.y=top;q.vy=Math.abs(q.vy)}q.x=Math.max(bx+12,Math.min(bx+bw-12,q.x))}
+      ctx.fillStyle='#42a5f5';ctx.beginPath();ctx.arc(q.x,q.y,10,0,7);ctx.fill()});
+    const nm={s:'ของแข็ง (น้ำแข็ง)',l:'ของเหลว (น้ำ)',g:'แก๊ส (ไอน้ำ)'}[st],ds={s:'อนุภาคชิดกัน เรียงตัว สั่นอยู่กับที่ → รูปร่างคงที่',l:'อนุภาคเคลื่อนที่ไถลผ่านกัน → ไหลได้ รูปร่างตามภาชนะ',g:'อนุภาคเคลื่อนที่เร็ว อิสระ ฟุ้งเต็มภาชนะ'}[st];
+    S.read.innerHTML=`${T} °C → <b>${nm}</b> · ${ds}${T===0?' · 0 °C คือจุดหลอมเหลว/จุดเยือกแข็งของน้ำ':''}${T===100?' · 100 °C คือจุดเดือดของน้ำ':''}`};
+};
+
+/* --- แสง เงา และตัวกลาง --- */
+SIMS.pshadow=el=>{
+  const S=shell(el,'แสง เงา และตัวกลาง','เลื่อนตำแหน่งวัตถุ และเลือกชนิดวัตถุ ดูเงาบนฉาก',slider('x','ระยะวัตถุจากไฟฉาย',60,280,5,150,'')+`<label class="sl"><span>วัตถุ</span><select data-k2="m"><option value="o">ทึบแสง (ไม้)</option><option value="t">โปร่งแสง (กระดาษไข)</option><option value="c">โปร่งใส (กระจกใส)</option></select></label><label class="sl"><input type="checkbox" data-c="two"> ใช้ไฟฉาย 2 ดวง (เงามัว)</label>`,'',240);mlive(S);
+  S.draw=()=>{const{ctx,W,H}=S,m=S.el.querySelector('[data-k2="m"]').value,two=S.el.querySelector('[data-c="two"]').checked;ctx.clearRect(0,0,W,H);ctx.fillStyle='#263238';ctx.fillRect(0,0,W,H);
+    const sx=30,sy=H/2,sc=W-40,ox=30+S.v('x')*(W-120)/300,oh=50;const srcs=two?[sy-25,sy+25]:[sy];
+    ctx.fillStyle='#eceff1';ctx.fillRect(sc,10,10,H-20);
+    srcs.forEach(y=>{EM(ctx,'🔦',sx,y,26)});
+    const a=m==='o'?1:m==='t'?.55:.08;
+    srcs.forEach(y=>{const t1=(sy-oh/2-y)/(ox-sx),t2=(sy+oh/2-y)/(ox-sx);const y1=y+t1*(sc-sx),y2=y+t2*(sc-sx);
+      ctx.fillStyle='rgba(255,241,118,.18)';ctx.beginPath();ctx.moveTo(sx+12,y);ctx.lineTo(sc,10);ctx.lineTo(sc,H-10);ctx.fill();
+      ctx.fillStyle=`rgba(0,0,0,${a*(two?.45:.85)})`;ctx.fillRect(sc,Math.min(y1,y2),10,Math.abs(y2-y1));
+      ctx.strokeStyle='rgba(255,241,118,.5)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(sx+12,y);ctx.lineTo(sc,y1);ctx.moveTo(sx+12,y);ctx.lineTo(sc,y2);ctx.stroke()});
+    ctx.fillStyle=m==='o'?'#8d6e63':m==='t'?'rgba(255,255,255,.6)':'rgba(179,229,252,.35)';ctx.fillRect(ox-4,sy-oh/2,8,oh);
+    const sh=oh*(sc-sx)/(ox-sx);
+    S.read.innerHTML=m==='c'?'กระจกใส : แสงผ่านได้เกือบหมด แทบไม่เกิดเงา':`เงาสูงประมาณ <b>${(sh/oh).toFixed(1)} เท่า</b> ของวัตถุ · ${m==='o'?'วัตถุทึบแสงกั้นแสงทั้งหมด เงาเข้ม':'โปร่งแสง : แสงผ่านบางส่วน เงาจาง'} · ยิ่งใกล้ไฟฉาย เงายิ่งใหญ่${two?' · ไฟ 2 ดวง : ตรงกลางเป็นเงามืด รอบนอกเป็นเงามัว':''}`};
+  S.draw();
+};
+
+/* --- แรงลัพธ์ (ชักเย่อ/ผลักกล่อง) --- */
+SIMS.pforce=el=>{
+  const S=shell(el,'แรงและแรงลัพธ์','ปรับแรงดึงของทีมซ้ายและขวา ดูแรงลัพธ์และการเคลื่อนที่ของเชือก',slider('L','แรงทีมซ้าย',0,500,10,300,'N')+slider('R','แรงทีมขวา',0,500,10,250,'N'),btn('go','เริ่มชักเย่อ'),220);
+  let x=0,v=0,run=false;S.btn('go',()=>{x=0;v=0;run=true});S.el.querySelectorAll('input').forEach(i=>i.addEventListener('input',()=>{run=false;x=0;v=0;S.draw()}));
+  S.loop(dt=>{if(run){const F=S.v('R')-S.v('L');v+=F/400*dt*60;x+=v*dt;if(Math.abs(x)>S.W/2-90){run=false}S.draw()}});
+  S.draw=()=>{const{ctx,W,H}=S,Lf=S.v('L'),Rf=S.v('R'),F=Rf-Lf,cx=W/2+x;ctx.clearRect(0,0,W,H);
+    const rw=Math.min(170,W/2-70);ctx.strokeStyle='#8d6e63';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(cx-rw,H/2);ctx.lineTo(cx+rw,H/2);ctx.stroke();ctx.fillStyle='#e53935';ctx.fillRect(cx-4,H/2-14,8,28);
+    EM(ctx,'🧒',cx-rw-8,H/2,36);EM(ctx,'🧒',cx-rw-40,H/2,36);EM(ctx,'👧',cx+rw+8,H/2,36);EM(ctx,'👧',cx+rw+40,H/2,36);
+    ctx.strokeStyle='#bdbdbd';ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(W/2,20);ctx.lineTo(W/2,H-20);ctx.stroke();ctx.setLineDash([]);
+    if(Lf){arrow(ctx,W/2-10,44,W/2-10-Lf/4,44,'#1e88e5');mtxt(ctx,Lf+' N',W/2-10-Lf/8,32,'#1e88e5','600 12px system-ui','center')}if(Rf){arrow(ctx,W/2+10,44,W/2+10+Rf/4,44,'#fb8c00');mtxt(ctx,Rf+' N',W/2+10+Rf/8,32,'#fb8c00','600 12px system-ui','center')}
+    if(F){arrow(ctx,W/2,H-26,W/2+F/3,H-26,'#e53935');mtxt(ctx,'แรงลัพธ์ '+Math.abs(F)+' N',W/2+F/6,H-36,'#e53935','700 12px system-ui','center')}
+    S.read.innerHTML=F===0?'แรงลัพธ์ = <b>0</b> แรงสมดุล เชือกไม่เคลื่อนที่':`แรงลัพธ์ = ${Math.max(Lf,Rf)} − ${Math.min(Lf,Rf)} = <b>${Math.abs(F)} N</b> ไปทาง${F>0?'ขวา':'ซ้าย'} เชือกจึงเคลื่อนที่ไปทาง${F>0?'ขวา':'ซ้าย'}`};
+  S.draw();
+};
+
+/* --- แม่เหล็ก --- */
+SIMS.pmagnet=el=>{
+  const S=shell(el,'แม่เหล็กดูดหรือผลัก','กลับขั้วแม่เหล็กแท่งขวา หรือนำวัตถุต่าง ๆ เข้าใกล้แม่เหล็ก',`<label class="sl"><span>สิ่งที่นำเข้าใกล้</span><select data-k2="o"><option value="m">แม่เหล็กอีกแท่ง</option><option value="ไ">ตะปูเหล็ก</option><option value="อ">กระป๋องอะลูมิเนียม</option><option value="พ">ไม้บรรทัดพลาสติก</option><option value="ท">เหรียญทองแดง</option><option value="ค">คลิปหนีบกระดาษ (เหล็ก)</option></select></label>`,btn('fl','กลับขั้วแท่งขวา'),200);
+  let flip=false,x=0,t=0;S.btn('fl',()=>{flip=!flip;t=0});S.el.querySelector('select').addEventListener('change',()=>{t=0});
+  const bar=(ctx,x,y,left,right)=>{ctx.fillStyle=left==='N'?'#e53935':'#1e88e5';ctx.fillRect(x,y-18,60,36);ctx.fillStyle=right==='N'?'#e53935':'#1e88e5';ctx.fillRect(x+60,y-18,60,36);mtxt(ctx,left,x+30,y+6,'#fff','700 18px system-ui','center');mtxt(ctx,right,x+90,y+6,'#fff','700 18px system-ui','center')};
+  S.loop(dt=>{t=Math.min(1,t+dt*.8);S.draw()});
+  S.draw=()=>{const{ctx,W,H}=S,o=S.el.querySelector('select').value,y=H/2;ctx.clearRect(0,0,W,H);const lx=W/2-150;bar(ctx,lx,y,'S','N');
+    let res,move;if(o==='m'){const facing=flip?'N':'S';res=facing==='S'?'ดูดกัน (ขั้ว N กับ S ต่างกัน)':'ผลักกัน (ขั้ว N กับ N เหมือนกัน)';move=facing==='S'?-1:1;const d=40+(move<0?40*(1-t):40+60*t);bar(ctx,lx+120+d,y,flip?'N':'S',flip?'S':'N')}
+    else{const yes='ไค'.includes(o);const nm={ไ:'ตะปูเหล็ก',อ:'กระป๋องอะลูมิเนียม',พ:'ไม้บรรทัดพลาสติก',ท:'เหรียญทองแดง',ค:'คลิปเหล็ก'}[o];const e={ไ:'🔩',อ:'🥫',พ:'📏',ท:'🪙',ค:'📎'}[o];const d=yes?80*(1-t)+18:80;EM(ctx,e,lx+120+d+20,y,40);res=yes?`แม่เหล็กดูด${nm} (มีเหล็ก)`:`แม่เหล็กไม่ดูด${nm}`}
+    S.read.innerHTML=`<b>${res}</b> · ขั้วเหมือนกันผลัก ขั้วต่างกันดูด · แม่เหล็กดูดเหล็ก นิกเกิล โคบอลต์ ไม่ดูดอะลูมิเนียม ทองแดง พลาสติก`};
+};
+
+/* --- กลางวันกลางคืน --- */
+SIMS.daynight=el=>{
+  const S=shell(el,'โลกหมุนรอบตัวเอง','เลื่อนเวลา ดูว่าประเทศไทย (จุดแดง) อยู่ด้านกลางวันหรือกลางคืน',slider('h','เวลาในประเทศไทย',0,24,1,9,'นาฬิกา'),btn('pl','เล่นอัตโนมัติ'),240);
+  let auto=false;S.btn('pl',()=>{auto=!auto});const inp=S.el.querySelector('[data-k="h"]'),out=S.el.querySelector('[data-out="h"]');let acc=0;
+  S.loop(dt=>{if(auto){acc+=dt*3;if(acc>1){acc=0;inp.value=(+inp.value+1)%25;out.textContent=inp.value}}S.draw()});
+  S.draw=()=>{const{ctx,W,H}=S,h=S.v('h');ctx.clearRect(0,0,W,H);ctx.fillStyle='#0d1b2a';ctx.fillRect(0,0,W,H);EM(ctx,'☀️',50,H/2,64);
+    for(let k=-1;k<=1;k++){ctx.strokeStyle='rgba(255,213,79,.5)';ctx.setLineDash([6,6]);ctx.beginPath();ctx.moveTo(95,H/2+k*45);ctx.lineTo(W/2+20,H/2+k*45);ctx.stroke()}ctx.setLineDash([]);
+    const cx=W/2+110,cy=H/2,R=80;ctx.fillStyle='#263238';ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.fill();ctx.fillStyle='#4fc3f7';ctx.beginPath();ctx.arc(cx,cy,R,Math.PI/2,Math.PI*1.5);ctx.fill();
+    const a=Math.PI-(h-12)/24*2*Math.PI;const px=cx+R*Math.cos(a),py=cy-R*Math.sin(a);ctx.fillStyle='#e53935';ctx.beginPath();ctx.arc(px,py,8,0,7);ctx.fill();
+    mtxt(ctx,'กลางวัน',cx-40,cy+4,'#01579b','700 13px system-ui','center');mtxt(ctx,'กลางคืน',cx+40,cy+4,'#cfd8dc','700 13px system-ui','center');
+    mtxt(ctx,'↻ หมุนทวนเข็ม (ตะวันตก → ตะวันออก)',cx,24,'#b0bec5','12px system-ui','center');
+    const day=h>=6&&h<18;S.read.innerHTML=`${h}.00 น. · ประเทศไทยอยู่ด้าน<b>${day?'กลางวัน':'กลางคืน'}</b>${h===6?' (ดวงอาทิตย์ขึ้นทางทิศตะวันออก)':h===18?' (ดวงอาทิตย์ตกทางทิศตะวันตก)':h===12?' (เที่ยงวัน ดวงอาทิตย์อยู่สูง เงาสั้นที่สุด)':''} · โลกหมุนรอบตัวเอง 1 รอบ = 24 ชั่วโมง`};
+};
+
+/* --- เครื่องชั่งสปริง น้ำหนักบนดาวต่าง ๆ --- */
+SIMS.springscale=el=>{
+  const S=shell(el,'มวลกับน้ำหนัก','เลือกมวลของถุงทราย และสถานที่ ดูว่าเครื่องชั่งสปริงอ่านน้ำหนักได้เท่าใด',slider('m','มวล',0.5,10,0.5,3,'kg')+`<label class="sl"><span>สถานที่</span><select data-k2="g"><option value="10">โลก</option><option value="1.6">ดวงจันทร์</option><option value="3.7">ดาวอังคาร</option><option value="25">ดาวพฤหัสบดี</option></select></label>`,'',250);mlive(S);
+  S.draw=()=>{const{ctx,W,H}=S,m=S.v('m'),sel=S.el.querySelector('select'),g=+sel.value,w=m*g;ctx.clearRect(0,0,W,H);const x=W/2;
+    ctx.fillStyle='#78909c';ctx.fillRect(x-60,10,120,8);const ext=Math.min(150,w*0.6);ctx.strokeStyle='#455a64';ctx.lineWidth=2;ctx.beginPath();for(let i=0;i<=20;i++){const yy=22+i*(30+ext)/20;ctx.lineTo(x+(i%2?12:-12)*(i&&i<20?1:0),yy)}ctx.stroke();
+    const by=22+30+ext;ctx.fillStyle='#d7ccc8';ctx.beginPath();ctx.roundRect(x-28,by,56,48,8);ctx.fill();mtxt(ctx,m+' kg',x,by+29,'#3e2723','700 13px system-ui','center');
+    ctx.fillStyle='#eceff1';ctx.fillRect(x+60,22,60,200);for(let k=0;k<=250;k+=25){const yy=52+k*0.6;if(yy<220){ctx.fillStyle='#455a64';ctx.fillRect(x+60,yy,10,1.5);mtxt(ctx,k,x+74,yy+4,'#455a64','10px system-ui')}}
+    ctx.fillStyle='#e53935';ctx.beginPath();ctx.moveTo(x+56,by);ctx.lineTo(x+66,by-5);ctx.lineTo(x+66,by+5);ctx.fill();
+    S.read.innerHTML=`บน${sel.selectedOptions[0].text} : มวล <b>${m} kg</b> (เท่าเดิมทุกที่) · น้ำหนัก ≈ ${m} × ${g} = <b>${+w.toFixed(1)} N</b> · แรงโน้มถ่วงมาก สปริงยืดมาก`};
+  S.draw();
+};
+
+/* --- โซ่อาหาร --- */
+SIMS.foodchain=el=>{
+  const CH=[[['🌾','ข้าว'],['🐛','หนอน'],['🐔','ไก่'],['🦊','จิ้งจอก']],[['🌿','หญ้า'],['🦗','ตั๊กแตน'],['🐸','กบ'],['🐍','งู'],['🦅','เหยี่ยว']],[['🦠','แพลงก์ตอนพืช'],['🦐','กุ้งเล็ก'],['🐟','ปลาเล็ก'],['🦈','ปลาฉลาม']],[['🍃','ใบไม้'],['🐌','หอยทาก'],['🐦','นก'],['🐈','แมว']],[['🌽','ข้าวโพด'],['🐭','หนู'],['🐍','งู'],['🦉','นกฮูก']]];
+  const S=shell(el,'สร้างโซ่อาหาร','เลือกสิ่งมีชีวิตที่ "กิน" ตัวสุดท้ายในโซ่ ทีละขั้น จนครบโซ่อาหาร',``,btn('nx','โซ่ใหม่'),170);
+  let c,k;const box=document.createElement('div');box.style.cssText='display:flex;flex-wrap:wrap;gap:8px;margin-top:10px';S.extra.appendChild(box);
+  const nq=()=>{c=CH[rnd(0,CH.length-1)];k=1;opts()};
+  const opts=()=>{if(k>=c.length){box.innerHTML='';S.read.innerHTML='🎉 ครบโซ่อาหาร! ผู้ผลิต → ผู้บริโภคลำดับต่าง ๆ · ลูกศรชี้ไปยังผู้กิน';S.draw();return}
+    const pool=[c[k]];CH.flat().forEach(x=>{if(pool.length<4&&!c.slice(0,k+1).some(y=>y[1]===x[1])&&!pool.some(y=>y[1]===x[1])&&Math.random()<.3)pool.push(x)});while(pool.length<3){const x=CH.flat()[rnd(0,CH.flat().length-1)];if(!pool.some(y=>y[1]===x[1])&&!c.some(y=>y[1]===x[1]))pool.push(x)}
+    shuf(pool);box.innerHTML=pool.map(x=>`<button data-n="${x[1]}" style="min-height:48px;font-size:17px">${x[0]} ${x[1]}</button>`).join('');
+    box.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.n===c[k][1]){k++;opts()}else{b.style.background='#ffcdd2';S.read.innerHTML=`❌ ${b.dataset.n} ไม่ได้กิน${c[k-1][1]}ในโซ่นี้ ลองใหม่`}});
+    S.read.innerHTML=`ใครกิน <b>${c[k-1][1]}</b> ?`;S.draw()};
+  S.draw=()=>{const{ctx,W,H}=S;ctx.clearRect(0,0,W,H);if(!c)return;const n=c.length,g=(W-40)/n;
+    c.forEach((x,i)=>{const cx=20+g*i+g/2;ctx.globalAlpha=i<k?1:.15;EM(ctx,i<k?x[0]:'❔',cx,H/2-10,40);mtxt(ctx,i<k?x[1]:'?',cx,H/2+34,'#1d2a33','600 13px system-ui','center');if(i===0&&i<k)mtxt(ctx,'ผู้ผลิต',cx,H/2+52,'#2e7d32','11px system-ui','center');ctx.globalAlpha=1;
+      if(i<n-1&&i<k-1)arrow(ctx,cx+28,H/2-10,cx+g-28,H/2-10,'#fb8c00')})};
+  S.btn('nx',nq);setTimeout(nq,30);
+};
+
+/* --- เสียงสูงต่ำ --- */
+SIMS.pitch=el=>{
+  const S=shell(el,'เสียงสูง เสียงต่ำ เสียงดัง เสียงค่อย','ปรับความยาว ความตึงของสาย และแรงดีด แล้วกด "ดีดสาย" ฟังเสียงและดูการสั่น',slider('L','ความยาวสาย',20,100,5,60,'ซม.')+slider('T','ความตึง',1,10,1,5,'')+slider('A','แรงดีด',1,10,1,5,''),btn('pl','🔊 ดีดสาย'),220);mlive(S);
+  let t=0,amp=0;const f=()=>Math.round(220*(60/S.v('L'))*Math.sqrt(S.v('T')/5));
+  S.btn('pl',()=>{amp=S.v('A')/10;try{const ac=S.ac||(S.ac=new (window.AudioContext||window.webkitAudioContext)());const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f();g.gain.setValueAtTime(.05+.25*amp,ac.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+1.2);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+1.3)}catch(e){}});
+  S.loop(dt=>{t+=dt;amp*=Math.pow(.25,dt);S.draw()});
+  S.draw=()=>{const{ctx,W,H}=S,L=S.v('L'),len=(W-80)*L/100,x0=40,y=H/2,fr=f();ctx.clearRect(0,0,W,H);ctx.fillStyle='#8d6e63';ctx.fillRect(x0-8,y-30,8,60);ctx.fillRect(x0+len,y-30,8,60);
+    ctx.strokeStyle='#1d2a33';ctx.lineWidth=1+S.v('T')/4;ctx.beginPath();for(let i=0;i<=60;i++){const xx=x0+len*i/60;const yy=y+Math.sin(Math.PI*i/60)*Math.sin(t*fr/20)*amp*40;i?ctx.lineTo(xx,yy):ctx.moveTo(xx,yy)}ctx.stroke();
+    S.read.innerHTML=`ความถี่ประมาณ <b>${fr} Hz</b> → เสียง${fr>330?'สูง':fr<180?'ต่ำ':'กลาง ๆ'} · สายสั้นลง/ตึงขึ้น → สั่นเร็ว เสียงสูงขึ้น · ดีดแรง → สั่นกว้าง เสียงดังขึ้น`};
+  S.draw();
+};
+
+/* --- วงจรไฟฟ้าอนุกรม ขนาน --- */
+SIMS.pcircuit=el=>{
+  const S=shell(el,'วงจรไฟฟ้าอย่างง่าย','เลือกการต่อหลอดไฟ จำนวนถ่าน กดปิด–เปิดสวิตช์ หรือถอดหลอดดวงที่ 1',`<label class="sl"><span>การต่อหลอดไฟ</span><select data-k2="k"><option value="s">อนุกรม</option><option value="p">ขนาน</option></select></label>`+slider('n','จำนวนถ่าน (อนุกรม)',1,3,1,1,'ก้อน'),btn('sw','สวิตช์ ปิด/เปิด')+btn('rm','ถอด/ใส่หลอดที่ 1'),250);mlive(S);
+  let on=true,rm=false;S.btn('sw',()=>{on=!on;S.draw()});S.btn('rm',()=>{rm=!rm;S.draw()});
+  const bulb=(ctx,x,y,b,gone)=>{if(gone){ctx.strokeStyle='#bdbdbd';ctx.setLineDash([3,3]);ctx.beginPath();ctx.arc(x,y,14,0,7);ctx.stroke();ctx.setLineDash([]);return}if(b>0){const gr=ctx.createRadialGradient(x,y,4,x,y,14+26*b);gr.addColorStop(0,`rgba(255,235,59,${.4+.6*b})`);gr.addColorStop(1,'rgba(255,235,59,0)');ctx.fillStyle=gr;ctx.beginPath();ctx.arc(x,y,14+26*b,0,7);ctx.fill()}ctx.fillStyle=b>0?'#fff59d':'#eeeeee';ctx.strokeStyle='#1d2a33';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(x,y,14,0,7);ctx.fill();ctx.stroke()};
+  S.draw=()=>{const{ctx,W,H}=S,k=S.el.querySelector('select').value,n=S.v('n');ctx.clearRect(0,0,W,H);const L=50,R=W-50,T=50,B=H-40;ctx.strokeStyle='#1d2a33';ctx.lineWidth=2.5;
+    ctx.beginPath();ctx.moveTo(L,T);ctx.lineTo(L,B);ctx.lineTo(W/2-30,B);ctx.moveTo(W/2+30,B);ctx.lineTo(R,B);ctx.lineTo(R,T);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(W/2-30,B);ctx.lineTo(on?W/2+30:W/2+24,on?B:B-24);ctx.stroke();mtxt(ctx,on?'สวิตช์ปิดวงจร':'สวิตช์เปิดวงจร',W/2,B+22,'#607d8b','11px system-ui','center');
+    for(let i=0;i<n;i++){ctx.fillStyle='#ffca28';ctx.fillRect(L-11,(T+B)/2-20*n+i*40+2,22,36);ctx.strokeRect(L-11,(T+B)/2-20*n+i*40+2,22,36);mtxt(ctx,'+',L,(T+B)/2-20*n+i*40+16,'#1d2a33','700 12px system-ui','center')}
+    let b1,b2,msg;const V=n;
+    if(k==='s'){ctx.beginPath();ctx.moveTo(L,T);ctx.lineTo(R,T);ctx.stroke();const cl=on&&!rm;b1=b2=cl?Math.min(1,V/2*.5):0;bulb(ctx,W/2-70,T,b1,rm);bulb(ctx,W/2+70,T,b2,false);
+      msg=!on?'สวิตช์เปิด : วงจรเปิด ไฟฟ้าไหลไม่ได้':rm?'ถอดหลอดที่ 1 : วงจรอนุกรมขาด หลอดที่ 2 ดับด้วย':'อนุกรม : ไฟฟ้ามีทางเดินทางเดียว หลอดแบ่งพลังงาน สว่างน้อยลง'}
+    else{const y2=T+60;ctx.beginPath();ctx.moveTo(L,T);ctx.lineTo(R,T);ctx.moveTo(W/2-110,T);ctx.lineTo(W/2-110,y2);ctx.lineTo(W/2+110,y2);ctx.lineTo(W/2+110,T);ctx.stroke();b1=on&&!rm?Math.min(1,V*.5):0;b2=on?Math.min(1,V*.5):0;bulb(ctx,W/2,T,b1,rm);bulb(ctx,W/2,y2,b2,false);
+      msg=!on?'สวิตช์เปิด : วงจรเปิด หลอดดับทั้งหมด':rm?'ถอดหลอดที่ 1 : หลอดที่ 2 ยังสว่าง เพราะมีทางเดินของตัวเอง':'ขนาน : หลอดแต่ละดวงมีทางเดินของตัวเอง สว่างเต็มที่'}
+    mtxt(ctx,'1',k==='s'?W/2-70:W/2,T-22,'#607d8b','11px system-ui','center');mtxt(ctx,'2',k==='s'?W/2+70:W/2,(k==='s'?T:T+60)-22,'#607d8b','11px system-ui','center');
+    S.read.innerHTML=`${msg} · ถ่าน ${n} ก้อนต่ออนุกรม = ${(1.5*n).toFixed(1)} V (ถ่านมากขึ้น หลอดสว่างขึ้น)`};
+  S.draw();
+};
+
+/* --- อุปราคา --- */
+SIMS.eclipse=el=>{
+  const S=shell(el,'สุริยุปราคาและจันทรุปราคา','เลื่อนตำแหน่งดวงจันทร์รอบโลก ดูว่าเมื่อใดเกิดอุปราคา',slider('a','ตำแหน่งดวงจันทร์',0,360,5,180,'°'),'',240);mlive(S);
+  S.draw=()=>{const{ctx,W,H}=S,a=S.v('a')*Math.PI/180;ctx.clearRect(0,0,W,H);ctx.fillStyle='#0d1b2a';ctx.fillRect(0,0,W,H);EM(ctx,'☀️',40,H/2,60);
+    const ex=W*.6,ey=H/2,mr=Math.min(90,H/2-20),mx=ex+mr*Math.cos(a),my=ey-mr*Math.sin(a)*.9;
+    ctx.fillStyle='rgba(0,0,0,.6)';ctx.beginPath();ctx.moveTo(ex,ey-22);ctx.lineTo(W,ey-14);ctx.lineTo(W,ey+14);ctx.lineTo(ex,ey+22);ctx.fill();
+    ctx.strokeStyle='rgba(255,255,255,.15)';ctx.beginPath();ctx.ellipse(ex,ey,mr,mr*.9,0,0,7);ctx.stroke();
+    ctx.fillStyle='#42a5f5';ctx.beginPath();ctx.arc(ex,ey,22,0,7);ctx.fill();
+    const d=((S.v('a')%360)+360)%360;const solar=Math.abs(d-180)<=8,lunar=d<=8||d>=352;
+    if(solar){ctx.fillStyle='rgba(0,0,0,.55)';ctx.beginPath();ctx.moveTo(mx,my-8);ctx.lineTo(ex-20,ey-4);ctx.lineTo(ex-20,ey+4);ctx.lineTo(mx,my+8);ctx.fill()}
+    ctx.fillStyle=lunar?'#bf360c':'#cfd8dc';ctx.beginPath();ctx.arc(mx,my,9,0,7);ctx.fill();
+    mtxt(ctx,'โลก',ex,ey+40,'#b0bec5','11px system-ui','center');
+    S.read.innerHTML=solar?'🌑 <b>สุริยุปราคา</b> : ดวงจันทร์อยู่ระหว่างดวงอาทิตย์กับโลก เงาดวงจันทร์ตกบนโลก (วันเดือนมืด) — ห้ามมองด้วยตาเปล่า':lunar?'🔴 <b>จันทรุปราคา</b> : โลกอยู่ตรงกลาง เงาโลกบังดวงจันทร์ (คืนเพ็ญ) ดวงจันทร์เป็นสีแดงอิฐ':'ยังไม่เกิดอุปราคา — ต้องเรียงอยู่ในแนวเดียวกัน (ของจริงไม่ได้เกิดทุกเดือนเพราะวงโคจรดวงจันทร์เอียง)'};
+  S.draw();
+};
+/* ===== PSCI-SIMS-END ===== */
 
 
 window.mountSims=root=>{root.querySelectorAll('.sim[data-sim]:not([data-on])').forEach(el=>{el.dataset.on=1;const f=SIMS[el.dataset.sim];if(f){try{f(el)}catch(e){el.textContent='แล็บนี้โหลดไม่สำเร็จ: '+e.message}}else el.textContent='ไม่พบแล็บชื่อ '+el.dataset.sim})};
