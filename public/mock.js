@@ -54,7 +54,7 @@ M.page=(main,def,bank,X)=>{
   const{md,esc}=X,inl=t=>md(t).replace(/^\s*<p>|<\/p>\s*$/g,'');const TP=bank.topics,tpk=Object.keys(TP);const T=M.T[def.id]||[];
   const hash=location.hash;const alive=()=>location.hash===hash;clearInterval(TICK);
   let st=load(def.id);
-  const head=sub=>`<div class="band"><span class="ic mk-ic">⏱</span><div><div class="crumb"><a href="#">หน้าแรก</a> › ฝึกสอบเข้า</div><h1 class="title">${esc(def.title)}</h1><p class="lead">${sub||esc(def.desc||'')}</p></div></div>`;
+  const head=sub=>`<div class="band"><span class="ic mk-ic">⏱</span><div><div class="crumb"><a href="#">หน้าแรก</a> › ${def.stage==='p'?'ฝึกสอบ':'ฝึกสอบเข้า'}</div><h1 class="title">${esc(def.title)}</h1><p class="lead">${sub||esc(def.desc||'')}</p></div></div>`;
   /* ---- ตั้งค่า ---- */
   function setup(){
     if(st.cur&&st.cur.end>Date.now()&&!st.cur.done)return quiz();
@@ -501,5 +501,20 @@ const T=window.MOCK.T['m4-entrance-eng']=[
 {tp:'gram',lv:2,f:h=>{const v=h.pick(V.filter(x=>['write','take','buy','break','steal','teach','catch','give'].includes(x[0])));const thing={write:'This letter',take:'These photos',buy:'The tickets',break:'The window',steal:'My bike',teach:'English',catch:'The fish',give:'The prize'}[v[0]];const pl=/These|tickets/.test(thing);return{t:`${thing} ___ yesterday.`,c:h.opts(`${pl?'were':'was'} ${v[2]}`,`${pl?'was':'were'} ${v[1]}`,`${v[1]}`,`${pl?'were':'was'} ${v[0]}`),s:[`สิ่งของถูกกระทำในอดีต → Passive: was / were + V3 (${v[2]})`]}}},
 {tp:'gram',lv:1,f:h=>{const C=[['tall','taller','the tallest','My brother is ___ than me.','Somchai is ___ boy in our class.'],['big','bigger','the biggest','An elephant is ___ than a dog.','The blue whale is ___ animal in the world.'],['happy','happier','the happiest','She looks ___ today than yesterday.','That was ___ day of my life.'],['good','better','the best','Your score is ___ than mine.','This is ___ restaurant in town.'],['bad','worse','the worst','The traffic today is ___ than yesterday.','It was ___ film I have ever seen.'],['expensive','more expensive','the most expensive','A car is ___ than a bicycle.','This is ___ phone in the shop.'],['hot','hotter','the hottest','April is ___ than December in Thailand.','April is ___ month of the year in Thailand.'],['easy','easier','the easiest','The second test was ___ than the first one.','This is ___ question in the exam.']];const a=h.pick(C),sup=h.pick([true,false]);return sup?{t:a[4],c:h.opts(a[2],a[1],a[0],'the '+a[1]),s:[`เปรียบเทียบกับทั้งกลุ่ม → ขั้นสุด: ${a[0]} – ${a[1]} – ${a[2]}`]}:{t:a[3],c:h.opts(a[1],a[0],a[2],a[1].startsWith('more')?'most '+a[0]:'more '+a[1]),s:[`มี than → ขั้นกว่า: ${a[0]} – ${a[1]} – ${a[2]}`]}}},
 {tp:'conv',lv:2,f:h=>{const i=h.ri(0,QR.length-1),[p,a,g]=QR[i];const w=h.shuf(QR.filter((x,k)=>k!==i&&!(g&&x[2]))).slice(0,3).map(x=>x[1]);return{t:`A: ${p}\n\nB: ___`,c:h.opts(a,w),s:['เลือกคำตอบที่ตรงกับหน้าที่ของประโยค A']}}},
+];
+})();
+
+/* ===== เตรียมสอบ NT ป.3 (คณิต) : โจทย์สุ่มตัวเลขใหม่ทุกครั้ง ===== */
+(function(){
+const PP=['ต้นข้าว','น้องฟ้า','ภูมิ','มายด์','แก้ว','ก้อง'];
+window.MOCK.T['nt-p3']=[
+{tp:'add',lv:1,f:h=>{const a=h.ri(1000,4999),b=h.ri(1000,4999);return{t:`${a.toLocaleString()} + ${b.toLocaleString()} = ?`,c:h.opts((a+b).toLocaleString(),(a+b+10).toLocaleString(),(a+b-100).toLocaleString(),(a+b+1000).toLocaleString()),s:[`บวกทีละหลัก ได้ ${(a+b).toLocaleString()}`]}}},
+{tp:'add',lv:2,f:h=>{const a=h.ri(3000,9999),b=h.ri(1000,a-500);return{t:`${a.toLocaleString()} − ${b.toLocaleString()} = ?`,c:h.opts((a-b).toLocaleString(),(a-b+10).toLocaleString(),(a-b-100).toLocaleString(),(a-b+1000).toLocaleString()),s:[`ตรวจ ${(a-b).toLocaleString()} + ${b.toLocaleString()} = ${a.toLocaleString()}`]}}},
+{tp:'mul',lv:1,f:h=>{const a=h.ri(2,12),b=h.ri(2,12);return{t:`${a} × ${b} = ?`,c:h.opts(a*b,a*b+a,a*b-b,a+b),s:[`สูตรคูณ ${a} × ${b} = ${a*b}`]}}},
+{tp:'mul',lv:2,f:h=>{const b=h.ri(3,9),q=h.ri(12,99),r=h.ri(1,b-1),a=b*q+r;return{t:`${a} ÷ ${b} ได้ผลหารและเศษเท่าใด`,c:h.opts(`${q} เศษ ${r}`,`${q+1} เศษ ${r}`,`${q} เศษ ${r+b}`,`${q-1} เศษ ${r}`),s:[`${b} × ${q} = ${b*q}`,`${a} − ${b*q} = ${r}`]}}},
+{tp:'mul',lv:2,f:h=>{const n=h.pick(PP),k=h.ri(3,9),p=h.pick([12,15,18,25,35,45]),pay=Math.ceil(k*p/100)*100;return{t:`${n}ซื้อสมุด ${k} เล่ม เล่มละ ${p} บาท จ่ายเงิน ${pay} บาท ได้เงินทอนกี่บาท`,c:h.opts(`${pay-k*p} บาท`,`${k*p} บาท`,`${pay-k*p+p} บาท`,`${pay-k*p+10} บาท`,`${pay-k*p+5} บาท`,`${pay-k*p+1} บาท`),s:[`${k} × ${p} = ${k*p}`,`${pay} − ${k*p} = ${pay-k*p}`]}}},
+{tp:'frac',lv:2,f:h=>{const d=h.pick([2,3,4,5,6]),n=h.ri(1,d-1),m=d*h.ri(2,9);return{t:`${n}/${d} ของ ${m} เท่ากับเท่าใด`,c:h.opts(m/d*n,m/d,m-m/d*n,m*n),s:[`1/${d} ของ ${m} = ${m/d}`,`${n} ส่วน = ${m/d*n}`]}}},
+{tp:'meas',lv:2,f:h=>{const h1=h.ri(6,15),m1=h.pick([5,10,15,20,25,35,40,45,50]),d=h.ri(20,95);let t=h1*60+m1+d;const fm=x=>`${Math.floor(x/60)}.${String(x%60).padStart(2,'0')} น.`;return{t:`เริ่ม ${fm(h1*60+m1)} ใช้เวลา ${d} นาที เสร็จเวลาใด`,c:h.opts(fm(t),fm(t+10),fm(t-5),fm(t+60)),s:[`${fm(h1*60+m1)} + ${d} นาที = ${fm(t)}`]}}},
+{tp:'think',lv:2,f:h=>{const a=h.ri(2,30),s=h.pick([3,4,6,7,8,9,11]);const seq=[0,1,2,3,4].map(k=>a+s*k);return{t:`${seq.join(', ')}, ? จำนวนถัดไปคืออะไร`,c:h.opts(a+5*s,a+5*s+1,a+4*s+1,a+6*s),s:[`เพิ่มขึ้นทีละ ${s}`]}}}
 ];
 })();

@@ -1441,12 +1441,134 @@
     {
      "id": "pmath-p2",
      "name": "ป.2",
-     "chapters": []
+     "chapters": [
+      {
+       "id": "pmath-p2-01",
+       "title": "จำนวนนับไม่เกิน 1,000",
+       "ready": true
+      },
+      {
+       "id": "pmath-p2-02",
+       "title": "การบวกและการลบจำนวนนับไม่เกิน 1,000",
+       "ready": true
+      },
+      {
+       "id": "pmath-p2-03",
+       "title": "การวัดความยาว",
+       "ready": true
+      },
+      {
+       "id": "pmath-p2-04",
+       "title": "การชั่ง",
+       "ready": true
+      },
+      {
+       "id": "pmath-p2-05",
+       "title": "การคูณ",
+       "ready": true
+      },
+      {
+       "id": "pmath-p2-06",
+       "title": "เวลา",
+       "ready": true
+      },
+      {
+       "id": "pmath-p2-07",
+       "title": "การหาร",
+       "ready": true
+      },
+      {
+       "id": "pmath-p2-08",
+       "title": "เงิน",
+       "ready": true
+      },
+      {
+       "id": "pmath-p2-09",
+       "title": "การตวง",
+       "ready": true
+      },
+      {
+       "id": "pmath-p2-10",
+       "title": "รูปเรขาคณิต",
+       "ready": true
+      },
+      {
+       "id": "pmath-p2-11",
+       "title": "การบวก ลบ คูณ หารระคน",
+       "ready": true
+      },
+      {
+       "id": "pmath-p2-12",
+       "title": "แผนภูมิรูปภาพ",
+       "ready": true
+      }
+     ]
     },
     {
      "id": "pmath-p3",
      "name": "ป.3",
-     "chapters": []
+     "chapters": [
+      {
+       "id": "pmath-p3-01",
+       "title": "จำนวนนับไม่เกิน 100,000",
+       "ready": true
+      },
+      {
+       "id": "pmath-p3-02",
+       "title": "การบวกและการลบ",
+       "ready": true
+      },
+      {
+       "id": "pmath-p3-03",
+       "title": "แผนภูมิรูปภาพและตาราง",
+       "ready": true
+      },
+      {
+       "id": "pmath-p3-04",
+       "title": "เวลา",
+       "ready": true
+      },
+      {
+       "id": "pmath-p3-05",
+       "title": "การวัดความยาว",
+       "ready": true
+      },
+      {
+       "id": "pmath-p3-06",
+       "title": "การคูณ",
+       "ready": true
+      },
+      {
+       "id": "pmath-p3-07",
+       "title": "เงิน",
+       "ready": true
+      },
+      {
+       "id": "pmath-p3-08",
+       "title": "การหาร",
+       "ready": true
+      },
+      {
+       "id": "pmath-p3-09",
+       "title": "การชั่งและการตวง",
+       "ready": true
+      },
+      {
+       "id": "pmath-p3-10",
+       "title": "รูปเรขาคณิตและแกนสมมาตร",
+       "ready": true
+      },
+      {
+       "id": "pmath-p3-11",
+       "title": "เศษส่วน",
+       "ready": true
+      },
+      {
+       "id": "pmath-p3-12",
+       "title": "การบวก ลบ คูณ หารระคน",
+       "ready": true
+      }
+     ]
     },
     {
      "id": "pmath-p4",
@@ -1470,6 +1592,18 @@
      "title": "แนวข้อสอบคณิตศาสตร์ ป.1",
      "n": 40,
      "level": "ป.1"
+    },
+    {
+     "id": "pmath-p2-exam",
+     "title": "แนวข้อสอบคณิตศาสตร์ ป.2",
+     "n": 40,
+     "level": "ป.2"
+    },
+    {
+     "id": "pmath-p3-exam",
+     "title": "แนวข้อสอบคณิตศาสตร์ ป.3",
+     "n": 40,
+     "level": "ป.3"
     }
    ],
    "refs": []
@@ -1597,10 +1731,10 @@
   }
  ],
  "v": {
-  "sims": "0ed080fb",
+  "sims": "de8927bb",
   "refs": "c1417643",
   "refel": "ebca06ae",
-  "mock": "0a0edd2c",
+  "mock": "add9862c",
   "mk": {
    "alevel-bio": "3ea234f4",
    "alevel-chem": "e437a2ef",
@@ -1609,6 +1743,7 @@
    "alevel-phy": "67bdac47",
    "m4-entrance-eng": "9e7da549",
    "m4-entrance": "e45d5101",
+   "nt-p3": "6406acfe",
    "tgat-eng": "a9615292"
   },
   "fig": {
@@ -1728,6 +1863,30 @@
    "pmath-p1-10": "565fb77f",
    "pmath-p1-11": "1aefc514",
    "pmath-p1-12": "a7c5a07c",
+   "pmath-p2-01": "1f70be1e",
+   "pmath-p2-02": "579ac5e8",
+   "pmath-p2-03": "18dbc14d",
+   "pmath-p2-04": "83bc6616",
+   "pmath-p2-05": "a0b1af51",
+   "pmath-p2-06": "66ac0f02",
+   "pmath-p2-07": "eaa197f6",
+   "pmath-p2-08": "3be4cd36",
+   "pmath-p2-09": "73b67935",
+   "pmath-p2-10": "d89929fd",
+   "pmath-p2-11": "6b87d241",
+   "pmath-p2-12": "eff31bdb",
+   "pmath-p3-01": "a4aaab67",
+   "pmath-p3-02": "adfd7750",
+   "pmath-p3-03": "2d09a74c",
+   "pmath-p3-04": "6327afe8",
+   "pmath-p3-05": "429b9d43",
+   "pmath-p3-06": "568435de",
+   "pmath-p3-07": "618260ad",
+   "pmath-p3-08": "f0ce0ec5",
+   "pmath-p3-09": "06e8bf5a",
+   "pmath-p3-10": "ed779002",
+   "pmath-p3-11": "55209ed2",
+   "pmath-p3-12": "ee882d85",
    "sci-m1-01": "cfb1622d",
    "sci-m1-02": "e5098e07",
    "sci-m1-03": "ebd20e3e",
@@ -1749,6 +1908,20 @@
   }
  },
  "mocks": [
+  {
+   "id": "nt-p3",
+   "title": "เตรียมสอบ NT ป.3 (คณิตศาสตร์)",
+   "ic": "📖",
+   "tags": [
+    "ป.3",
+    "8 หัวข้อ",
+    "เลือกระดับได้"
+   ],
+   "n": 61,
+   "t": 8,
+   "desc": "ข้อสอบแนว เตรียมสอบ NT ป.3 (คณิตศาสตร์) สุ่มจากคลัง 61 ข้อ และโจทย์ที่ระบบสร้างใหม่ทุกครั้ง (สุ่มตัวเลขหรือสุ่มจากตารางข้อมูล) อีก 8 แบบ",
+   "stage": "p"
+  },
   {
    "id": "alevel-math1",
    "title": "A-Level คณิตศาสตร์ประยุกต์ 1",
@@ -1873,17 +2046,6 @@
    "tags": [
     "ป.4–ป.6",
     "เลือกระดับได้"
-   ],
-   "soon": true,
-   "stage": "p"
-  },
-  {
-   "id": "nt-p3",
-   "title": "เตรียมสอบ NT ป.3",
-   "ic": "📖",
-   "tags": [
-    "ป.3",
-    "การอ่าน · การคิดคำนวณ"
    ],
    "soon": true,
    "stage": "p"

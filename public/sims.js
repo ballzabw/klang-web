@@ -1,7 +1,7 @@
 /* แล็บจำลองของคลังความรู้
    ใช้ในไฟล์บทเรียนด้วย  :::sim ชื่อแล็บ  ...  :::
    ชื่อที่มี: pendulum, motion1d, incline, seesaw, energy, collision, projectile, springshm, wave1d, ripple2, chase, vernier, friction, topple, springlaunch, impulse, circle, slits, polarizer, tube, doppler, efield, capacitor, wire, circuit, lens, snell, bforce, induction, heating, gas, buoyancy, bernoulli, emwave, spectrum, bohr, photoelectric, decay, chain, ghs, meniscus, econfig, periodic, ionic, vsepr, molemap, empirical, dilution, colligative, balance, limiting, gaslaw, effusion, ratelab, eaprofile, equilibrium, lechatelier, phscale, titration, galvanic, electrolysis, homolog, ester, polymerize, plasticsort, experiment, microscope, foodtest, enzyme, osmosis, mitosis, punnett, bloodtype, dnapair, protein, mutation, karyotype, pcr, gelelectro, natsel, hardyweinberg, stemsection, transpire, pigment, photorate, doublefert, germinate, tropism, photoperiod, digest, villi, breathing, cellresp, heartcycle, bloodflow, immuneresp, herd, nephron, adh, actionpot, reaction, sarcomere, armlever, thyroidfb, glucose, menstrual, cleavage, choicechamber, maze, dichokey, simpson, energypyramid, popgrowth, density, heatmix, seabreeze, humidity, distill, solubility, rockcycle, quake, elecbill, moonphase, seasons,
-   คณิตประถม: countgame, placevalue, tenframe, patterngame, measure, weigh, quickmath, pictograph, shapeface
+   คณิตประถม: countgame, placevalue, tenframe, patterngame, measure, weigh, quickmath, pictograph, shapeface, clockset, arraymul, sharediv, moneycount, fracshape, symmetry
    คณิต: numline, intmodel, construct, anglemeas, powgrow, scinot, fracbar, fracdec, solid3d, netfold, eqbalance, linegraph, percentbar, scalemap, coordplot, statsdata, histogram, pythag, sqrtapprox, volprism, transform, powlaws, algtiles, polyplot, congtri, parallel, anglesum, factorpair, ineqline, quadgraph, similar, shadow, boxplot, system2, circleangle, volcone, probsim, spinner, trigtri, clinometer */
 (function(){
 const SIMS={};
@@ -3499,10 +3499,11 @@ SIMS.weigh=el=>{
 
 /* 7) เกมคิดเร็ว บวก ลบ */
 SIMS.quickmath=el=>{
-  const S=shell(el,'เกมคิดเลขเร็ว','เลือกระดับ แล้วตอบให้ถูกมากที่สุด ตอบถูกติดกันได้ดาว',`<label class="sl"><span>ระดับ</span><select data-k2="lv"><option value="10">บวกลบไม่เกิน 10</option><option value="20" selected>บวกลบไม่เกิน 20</option><option value="100n">ไม่เกิน 100 ไม่มีทด/กระจาย</option><option value="100">ไม่เกิน 100</option><option value="mix">บวก ลบระคน</option></select></label>`,btn('nx','ข้อใหม่'),120);
+  const S=shell(el,'เกมคิดเลขเร็ว','เลือกระดับ แล้วตอบให้ถูกมากที่สุด ตอบถูกติดกันได้ดาว',`<label class="sl"><span>ระดับ</span><select data-k2="lv"><option value="10">บวกลบไม่เกิน 10</option><option value="20" selected>บวกลบไม่เกิน 20</option><option value="100n">ไม่เกิน 100 ไม่มีทด/กระจาย</option><option value="100">ไม่เกิน 100</option><option value="mix">บวก ลบระคน</option><option value="mul">สูตรคูณ</option><option value="div">หาร (สูตรคูณ)</option><option value="big">บวกลบหลักพัน</option></select></label>`,btn('nx','ข้อใหม่'),120);
   let q='';const G=game(S,()=>nq());
   const nq=()=>{const lv=S.el.querySelector('[data-k2="lv"]').value;let a,b,c,ans,op=Math.random()<.5?'+':'−';
     if(lv==='mix'){a=rnd(5,20);b=rnd(1,a);c=rnd(1,15);ans=a-b+c;q=`${a} − ${b} + ${c}`}
+    else if(lv==='mul'){a=rnd(2,12);b=rnd(2,12);ans=a*b;q=`${a} × ${b}`}else if(lv==='div'){b=rnd(2,12);ans=rnd(2,12);a=b*ans;q=`${a} ÷ ${b}`}else if(lv==='big'){a=rnd(100,9000);b=rnd(100,9000);if(op==='−'&&b>a)[a,b]=[b,a];ans=op==='+'?a+b:a-b;q=`${a} ${op} ${b}`}
     else{const mx=parseInt(lv);if(op==='+'){a=rnd(0,mx);b=rnd(0,mx-a);if(lv==='100n'){a=rnd(1,8)*10+rnd(0,5);b=rnd(1,9-Math.floor(a/10))*10+rnd(0,9-a%10)}ans=a+b}else{a=rnd(1,mx);b=rnd(0,a);if(lv==='100n'){a=rnd(2,9)*10+rnd(5,9);b=rnd(1,Math.floor(a/10)-1)*10+rnd(0,a%10)}ans=a-b}q=`${a} ${op} ${b}`}
     G.set(choices(ans,()=>Math.max(0,ans+[1,-1,2,-2,10,-10][rnd(0,5)])),ans,`${q} = ${ans}`);S.read.innerHTML='เลือกคำตอบที่ถูก';S.draw()};
   S.draw=()=>{const{ctx,W,H,P}=S;ctx.clearRect(0,0,W,H);mtxt(ctx,q+' = ?',W/2,H/2+14,P.ink,'700 40px system-ui','center')};
@@ -3535,6 +3536,90 @@ SIMS.shapeface=el=>{
     const fx=W*0.72;ctx.fillStyle='#ffe0b2';ctx.fillRect(fx-80,cy-60,160,120);mtxt(ctx,'รอยบนดินน้ำมัน',fx,cy+80,P.mute,'12px system-ui','center');ctx.strokeStyle='#e65100';ctx.lineWidth=3;
     if(s==='box'){ctx.strokeRect(fx-50,cy-32,100,64)}else if(s==='cyl'||s==='cone'){ctx.beginPath();ctx.arc(fx,cy,38,0,7);ctx.stroke()}else mtxt(ctx,'กดแล้วได้แค่จุดเล็ก ๆ',fx,cy+5,'#e65100','600 13px system-ui','center');
     const I=INFO[s];S.read.innerHTML=`สิ่งของ : <b>${I[0]}</b> · รอยจากหน้าที่แบน : <b>${I[1]}</b> · ${I[2]}`};
+  S.draw();
+};
+
+/* 10) ตั้งนาฬิกา / เกมอ่านเวลา */
+SIMS.clockset=el=>{
+  const S=shell(el,'นาฬิกา','ลากแถบเลื่อนตั้งเวลา ดูเข็มสั้นเข็มยาวเดินพร้อมกัน หรือกดเกมทายเวลา',slider('h','ชั่วโมง',0,23,1,8,'')+slider('m','นาที',0,59,1,30,''),btn('g','เกมทายเวลา')+btn('p5','+ 5 นาที'),240);mlive(S);
+  let quiz=null;const G=game(S,()=>nq());
+  const set=(h,m)=>{const a=S.el.querySelector('[data-k="h"]'),b=S.el.querySelector('[data-k="m"]');a.value=h;b.value=m;S.el.querySelector('[data-out="h"]').textContent=h;S.el.querySelector('[data-out="m"]').textContent=m;S.draw()};
+  const fmt=(h,m)=>`${h}.${String(m).padStart(2,'0')} น.`;
+  const nq=()=>{const h=rnd(1,12),m=rnd(0,11)*5+(Math.random()<.3?rnd(1,4):0);quiz=[h,m%60];set(h,m%60);const ans=fmt(h,m%60);G.set(choices(ans,()=>fmt(Math.max(1,(h+rnd(-1,1)+11)%12+1),(m+[5,-5,15,30,1][rnd(0,4)]+60)%60)),ans,'');S.read.innerHTML='เวลาเท่าไร ?'};
+  S.btn('g',nq);S.btn('p5',()=>{let h=S.v('h'),m=S.v('m')+5;if(m>59){m-=60;h=(h+1)%24}set(h,m)});
+  S.draw=()=>{const{ctx,W,H,P}=S,h=S.v('h'),m=S.v('m'),cx=W/2,cy=H/2,r=Math.min(H/2-10,110);ctx.clearRect(0,0,W,H);
+    ctx.fillStyle='#fff';ctx.strokeStyle=P.c;ctx.lineWidth=5;ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.fill();ctx.stroke();
+    for(let k=0;k<60;k++){const a=k*Math.PI/30,r1=r-(k%5?6:12);ctx.strokeStyle='#1d2a33';ctx.lineWidth=k%5?1:2.5;ctx.beginPath();ctx.moveTo(cx+r1*Math.sin(a),cy-r1*Math.cos(a));ctx.lineTo(cx+(r-3)*Math.sin(a),cy-(r-3)*Math.cos(a));ctx.stroke()}
+    for(let k=1;k<=12;k++){const a=k*Math.PI/6;mtxt(ctx,k,cx+(r-26)*Math.sin(a),cy-(r-26)*Math.cos(a)+6,'#1d2a33','600 16px system-ui','center')}
+    const ah=((h%12)+m/60)*Math.PI/6,am=m*Math.PI/30;ctx.lineCap='round';ctx.strokeStyle='#1d2a33';ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+r*.5*Math.sin(ah),cy-r*.5*Math.cos(ah));ctx.stroke();
+    ctx.strokeStyle='#e53935';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+r*.8*Math.sin(am),cy-r*.8*Math.cos(am));ctx.stroke();ctx.lineCap='butt';
+    if(!quiz){const per=h<6?'กลางคืน/เช้ามืด':h<12?'เช้า':h<13?'เที่ยง':h<16?'บ่าย':h<19?'เย็น':'กลางคืน';S.read.innerHTML=`<b>${fmt(h,m)}</b> · ${per} · เข็มยาวชี้ ${m} นาที (นับทีละ 5 ได้ ${Math.floor(m/5)} ช่วง${m%5?' กับอีก '+(m%5)+' ขีด':''})`}};
+  S.el.querySelectorAll('input').forEach(i=>i.addEventListener('input',()=>{quiz=null}));S.draw();
+};
+
+/* 11) แถวลำดับกับการคูณ */
+SIMS.arraymul=el=>{
+  const S=shell(el,'แถวลำดับกับการคูณ','ปรับจำนวนแถวและจำนวนต่อแถว ดูประโยคการคูณ การบวกซ้ำ และการแยกตัวคูณ (เมื่อเกิน 10)',slider('r','จำนวนแถว',1,12,1,3,'')+slider('c','จำนวนต่อแถว',1,15,1,4,''),btn('sw','หมุน (สลับที่)'),260);mlive(S);
+  S.btn('sw',()=>{const a=S.el.querySelector('[data-k="r"]'),b=S.el.querySelector('[data-k="c"]'),t=a.value;a.value=Math.min(12,b.value);b.value=t;S.el.querySelector('[data-out="r"]').textContent=a.value;S.el.querySelector('[data-out="c"]').textContent=b.value;S.draw()});
+  S.draw=()=>{const{ctx,W,H,P}=S,r=S.v('r'),c=S.v('c'),g=Math.min((W-30)/c,(H-20)/r,32);ctx.clearRect(0,0,W,H);
+    for(let i=0;i<r;i++)for(let j=0;j<c;j++){ctx.fillStyle=j>=10?'#fb8c00':'#1e88e5';ctx.beginPath();ctx.arc(15+j*g+g/2,10+i*g+g/2,g*.36,0,7);ctx.fill()}
+    if(c>10){ctx.strokeStyle='#e53935';ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(15+10*g,4);ctx.lineTo(15+10*g,14+r*g);ctx.stroke();ctx.setLineDash([])}
+    S.read.innerHTML=`${r} แถว แถวละ ${c} : <b>${r} × ${c} = ${r*c}</b> · บวกซ้ำ ${r<=6?Array(r).fill(c).join(' + '):c+' + '+c+' + … ('+r+' ครั้ง)'} = ${r*c}${c>10?` · แยก ${r} × 10 + ${r} × ${c-10} = ${r*10} + ${r*(c-10)} = ${r*c}`:''}`};
+  S.draw();
+};
+
+/* 12) แบ่งเท่า ๆ กัน (การหาร) */
+SIMS.sharediv=el=>{
+  const S=shell(el,'แบ่งของเท่า ๆ กัน','ปรับจำนวนของและจำนวนคน ดูว่าได้คนละเท่าไร และเหลือเศษเท่าไร',slider('n','จำนวนขนม',1,60,1,17,'ชิ้น')+slider('k','จำนวนคน',1,9,1,4,'คน'),'',260);mlive(S);
+  S.draw=()=>{const{ctx,W,H,P}=S,n=S.v('n'),k=S.v('k'),q=Math.floor(n/k),r=n%k;ctx.clearRect(0,0,W,H);const bw=(W-20)/Math.min(k,5),bh=k>5?(H-60)/2:H-60;
+    for(let i=0;i<k;i++){const x=10+(i%5)*bw,y=8+Math.floor(i/5)*bh;ctx.strokeStyle=P.line;ctx.lineWidth=1.5;ctx.strokeRect(x+3,y+3,bw-6,bh-6);mtxt(ctx,'คนที่ '+(i+1),x+8,y+18,P.mute,'11px system-ui');
+      const cols=Math.max(1,Math.floor((bw-14)/14));for(let j=0;j<q;j++){ctx.fillStyle='#fb8c00';ctx.beginPath();ctx.arc(x+12+(j%cols)*14,y+32+Math.floor(j/cols)*14,5.5,0,7);ctx.fill()}}
+    for(let j=0;j<r;j++){ctx.fillStyle='#e53935';ctx.beginPath();ctx.arc(20+j*16,H-24,6,0,7);ctx.fill()}mtxt(ctx,r?'เศษ (ที่เหลือ)':'ไม่มีเศษ',24+r*16,H-20,r?'#e53935':P.mute,'600 12px system-ui');
+    S.read.innerHTML=`${n} ÷ ${k} = <b>${q}${r?' เศษ '+r:''}</b> · ได้คนละ ${q} ชิ้น · ตรวจ ${k} × ${q}${r?' + '+r:''} = ${n}`};
+  S.draw();
+};
+
+/* 13) เกมนับเงิน */
+SIMS.moneycount=el=>{
+  const S=shell(el,'เกมนับเงิน','นับเงินในภาพแล้วเลือกคำตอบ หรือเลือกโหมดทอนเงิน',`<label class="sl"><span>โหมด</span><select data-k2="md"><option value="c">นับเงิน</option><option value="t">ทอนเงิน</option></select></label>`,btn('nx','ข้อใหม่'),190);
+  let items=[],txt='';const G=game(S,()=>nq());const V=[1,2,5,10,20,50,100,500];
+  const nq=()=>{const md=S.el.querySelector('[data-k2="md"]').value;items=[];const n=rnd(3,7);for(let i=0;i<n;i++)items.push(V[rnd(0,6)]);items.sort((a,b)=>b-a);let ans,why;
+    if(md==='c'){ans=items.reduce((a,b)=>a+b,0);txt='';why='นับจากค่ามาก : '+items.join(' + ')+' = '+ans}else{const price=rnd(5,95),pay=price<20?20:price<50?50:100;items=[pay];ans=pay-price;txt=`ราคา ${price} บาท จ่าย ${pay} บาท ทอนเท่าไร ?`;why=`${pay} − ${price} = ${ans}`}
+    G.set(choices(ans,()=>Math.max(1,ans+[1,-1,5,-5,10,-10][rnd(0,5)])).map(v=>v+' บาท'),ans+' บาท',why);S.read.innerHTML=txt||'รวมเป็นเงินเท่าไร ?';S.draw()};
+  S.draw=()=>{const{ctx,W,H,P}=S;ctx.clearRect(0,0,W,H);let x=12,y=20;const col={1:'#cfd8dc',2:'#ffe082',5:'#cfd8dc',10:'#ffd54f',20:'#a5d6a7',50:'#90caf9',100:'#ef9a9a',500:'#ce93d8'};
+    items.forEach(v=>{if(v>=20){if(x+86>W){x=12;y+=56}ctx.fillStyle=col[v];ctx.fillRect(x,y,80,42);ctx.strokeStyle='#616161';ctx.strokeRect(x,y,80,42);mtxt(ctx,v+' บาท',x+40,y+27,'#1d2a33','600 14px system-ui','center');x+=88}
+      else{if(x+44>W){x=12;y+=56}ctx.fillStyle=col[v];ctx.beginPath();ctx.arc(x+20,y+21,v>=5?20:16,0,7);ctx.fill();ctx.strokeStyle='#757575';ctx.stroke();mtxt(ctx,v,x+20,y+26,'#1d2a33','700 14px system-ui','center');x+=48}});
+    if(txt)mtxt(ctx,txt,12,H-14,P.ink,'600 15px system-ui')};
+  S.btn('nx',nq);S.el.querySelector('select').addEventListener('change',nq);setTimeout(nq,30);
+};
+
+/* 14) เศษส่วนจากรูป */
+SIMS.fracshape=el=>{
+  const S=shell(el,'เศษส่วนจากรูป','เลือกรูปร่าง ตัวส่วน (แบ่งกี่ส่วน) และตัวเศษ (ระบายกี่ส่วน) เปรียบเทียบกับเศษส่วนอีกจำนวน',
+    `<label class="sl"><span>รูป</span><select data-k2="sh"><option value="c">วงกลม (พิซซ่า)</option><option value="r">แถบสี่เหลี่ยม</option></select></label>`+slider('d','ตัวส่วน',1,12,1,4,'')+slider('n','ตัวเศษ',0,12,1,3,'')+slider('d2','ตัวส่วน (ข)',1,12,1,8,'')+slider('n2','ตัวเศษ (ข)',0,12,1,3,''),'',230);mlive(S);
+  S.draw=()=>{const{ctx,W,H,P}=S,sh=S.el.querySelector('[data-k2="sh"]').value;let d=S.v('d'),n=Math.min(S.v('n'),d),d2=S.v('d2'),n2=Math.min(S.v('n2'),d2);ctx.clearRect(0,0,W,H);
+    const one=(cx,cy,dd,nn,col)=>{if(sh==='c'){const r=Math.min(W/4-14,H/2-24);for(let i=0;i<dd;i++){ctx.fillStyle=i<nn?col:'#fff';ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,r,-Math.PI/2+i*2*Math.PI/dd,-Math.PI/2+(i+1)*2*Math.PI/dd);ctx.closePath();ctx.fill();ctx.strokeStyle='#1d2a33';ctx.lineWidth=2;ctx.stroke()}}
+      else{const w=W/2-30,h=50;for(let i=0;i<dd;i++){ctx.fillStyle=i<nn?col:'#fff';ctx.fillRect(cx-w/2+i*w/dd,cy-h/2,w/dd,h);ctx.strokeStyle='#1d2a33';ctx.lineWidth=2;ctx.strokeRect(cx-w/2+i*w/dd,cy-h/2,w/dd,h)}}
+      mtxt(ctx,`${nn}/${dd}`,cx,H-8,'#1d2a33','700 18px system-ui','center')};
+    one(W/4,H/2-8,d,n,'#ef9a9a');one(3*W/4,H/2-8,d2,n2,'#90caf9');
+    const a=n*d2,b=n2*d,cmp=a===b?'=':a>b?'>':'<';S.read.innerHTML=`ก = ${n}/${d} · ข = ${n2}/${d2} · <b>${n}/${d} ${cmp} ${n2}/${d2}</b>${d===d2?` · ส่วนเท่ากัน บวกได้ ${n}/${d} + ${n2}/${d2} = ${n+n2}/${d}`:''}${n===d?' · '+n+'/'+d+' = 1':''}`};
+  S.draw();
+};
+
+/* 15) แกนสมมาตร */
+SIMS.symmetry=el=>{
+  const S=shell(el,'วาดรูปสมมาตร','แตะช่องในตารางด้านซ้าย ช่องที่สมมาตรกันด้านขวาจะถูกระบายให้อัตโนมัติ',`<label class="sl"><span>แกน</span><select data-k2="ax"><option value="v">แนวตั้ง</option><option value="h">แนวนอน</option></select></label>`,btn('clr','ล้าง')+btn('ex','ตัวอย่าง'),260);
+  const N=10;let on=new Set();
+  S.btn('clr',()=>{on.clear();S.draw()});S.btn('ex',()=>{on=new Set(['1,4','2,3','2,4','3,2','3,3','3,4','4,1','4,2','4,3','4,4','5,4','6,4','7,4','8,3','8,4']);S.el.querySelector('select').value='v';S.draw()});
+  S.el.querySelector('select').addEventListener('change',()=>{on.clear();S.draw()});
+  const geo=()=>{const g=Math.min((S.W-20)/N,(S.H-10)/N);return{g,x0:(S.W-g*N)/2,y0:5}};
+  S.cv.addEventListener('click',e=>{const b=S.cv.getBoundingClientRect(),{g,x0,y0}=geo(),c=Math.floor((e.clientX-b.left-x0)/g),r=Math.floor((e.clientY-b.top-y0)/g),ax=S.el.querySelector('select').value;
+    if(c<0||r<0||c>=N||r>=N)return;let cc=c,rr=r;if(ax==='v'&&c>=N/2)cc=N-1-c;if(ax==='h'&&r>=N/2)rr=N-1-r;const k=rr+','+cc;on.has(k)?on.delete(k):on.add(k);S.draw()});
+  S.draw=()=>{const{ctx,W,H,P}=S,{g,x0,y0}=geo(),ax=S.el.querySelector('select').value;ctx.clearRect(0,0,W,H);
+    for(let r=0;r<N;r++)for(let c=0;c<N;c++){let rr=r,cc=c;if(ax==='v'&&c>=N/2)cc=N-1-c;if(ax==='h'&&r>=N/2)rr=N-1-r;const k=rr+','+cc,mir=(ax==='v'&&c>=N/2)||(ax==='h'&&r>=N/2);
+      ctx.fillStyle=on.has(k)?(mir?'#90caf9':'#1e88e5'):'#fff';ctx.fillRect(x0+c*g,y0+r*g,g,g);ctx.strokeStyle='#cfd8dc';ctx.strokeRect(x0+c*g,y0+r*g,g,g)}
+    ctx.strokeStyle='#e53935';ctx.lineWidth=3;ctx.setLineDash([8,5]);ctx.beginPath();if(ax==='v'){ctx.moveTo(x0+N/2*g,y0);ctx.lineTo(x0+N/2*g,y0+N*g)}else{ctx.moveTo(x0,y0+N/2*g);ctx.lineTo(x0+N*g,y0+N/2*g)}ctx.stroke();ctx.setLineDash([]);ctx.lineWidth=1;
+    S.read.innerHTML=`ระบายแล้ว ${on.size} ช่อง · ช่องสีอ่อนคือภาพสะท้อนที่ห่างจากแกนสมมาตร (เส้นประสีแดง) เท่ากัน`};
   S.draw();
 };
 /* ===== PRIM-SIMS-END ===== */
