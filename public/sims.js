@@ -3,6 +3,7 @@
    ชื่อที่มี: pendulum, motion1d, incline, seesaw, energy, collision, projectile, springshm, wave1d, ripple2, chase, vernier, friction, topple, springlaunch, impulse, circle, slits, polarizer, tube, doppler, efield, capacitor, wire, circuit, lens, snell, bforce, induction, heating, gas, buoyancy, bernoulli, emwave, spectrum, bohr, photoelectric, decay, chain, ghs, meniscus, econfig, periodic, ionic, vsepr, molemap, empirical, dilution, colligative, balance, limiting, gaslaw, effusion, ratelab, eaprofile, equilibrium, lechatelier, phscale, titration, galvanic, electrolysis, homolog, ester, polymerize, plasticsort, experiment, microscope, foodtest, enzyme, osmosis, mitosis, punnett, bloodtype, dnapair, protein, mutation, karyotype, pcr, gelelectro, natsel, hardyweinberg, stemsection, transpire, pigment, photorate, doublefert, germinate, tropism, photoperiod, digest, villi, breathing, cellresp, heartcycle, bloodflow, immuneresp, herd, nephron, adh, actionpot, reaction, sarcomere, armlever, thyroidfb, glucose, menstrual, cleavage, choicechamber, maze, dichokey, simpson, energypyramid, popgrowth, density, heatmix, seabreeze, humidity, distill, solubility, rockcycle, quake, elecbill, moonphase, seasons,
    คณิตประถม: countgame, placevalue, tenframe, patterngame, measure, weigh, quickmath, pictograph, shapeface, clockset, arraymul, sharediv, moneycount, fracshape, symmetry, protractor, areagrid, decimalgrid, percent, plinegraph, circlepi, piechart, pbalance
    วิทย์ประถม: sortliving, sortmaterial, sortanimal, sortfood, mixsep, plantneeds, lifecycle, statechange, pshadow, pforce, pmagnet, daynight, springscale, foodchain, pitch, pcircuit, eclipse
+   วิทยาการคำนวณประถม: robotgrid, password, fakenews, varbox, binsearch, sortalgo, sensorlab
    คณิต: numline, intmodel, construct, anglemeas, powgrow, scinot, fracbar, fracdec, solid3d, netfold, eqbalance, linegraph, percentbar, scalemap, coordplot, statsdata, histogram, pythag, sqrtapprox, volprism, transform, powlaws, algtiles, polyplot, congtri, parallel, anglesum, factorpair, ineqline, quadgraph, similar, shadow, boxplot, system2, circleangle, volcone, probsim, spinner, trigtri, clinometer */
 (function(){
 const SIMS={};
@@ -3951,6 +3952,102 @@ SIMS.eclipse=el=>{
   S.draw();
 };
 /* ===== PSCI-SIMS-END ===== */
+/* ===== PCS-SIMS-BEGIN : แล็บวิทยาการคำนวณประถม ===== */
+/* --- หุ่นยนต์เดินตามคำสั่ง --- */
+SIMS.robotgrid=el=>{
+  const LV=[{n:4,m:5,s:[0,3],g:[4,0],w:[[1,1],[2,1],[3,3]]},{n:5,m:5,s:[0,0],g:[4,4],w:[[1,0],[1,1],[1,2],[3,2],[3,3],[3,4]]},{n:3,m:6,s:[0,1],g:[5,1],w:[]},{n:5,m:6,s:[0,4],g:[5,0],w:[[2,4],[2,3],[4,1],[4,0]]},{n:4,m:6,s:[0,0],g:[5,3],w:[[0,2],[2,0],[2,1],[4,2],[4,3]]}];
+  const S=shell(el,'สั่งหุ่นยนต์ไปหาดาว','กดลูกศรเพื่อเขียนโปรแกรม ใช้ "ทำซ้ำ" ย่อคำสั่ง แล้วกด ▶ รัน · ชนกำแพงหรือออกนอกตารางคือบั๊ก',`<label class="sl"><span>ด่าน</span><select data-k2="lv">${LV.map((_,i)=>`<option value="${i}">ด่าน ${i+1}</option>`).join('')}</select></label>`,
+    btn('u','↑')+btn('d','↓')+btn('l','←')+btn('r','→')+btn('x2','ทำซ้ำ ×2 คำสั่งล่าสุด')+btn('bk','⌫ ลบ')+btn('run','▶ รัน')+btn('clr','ล้าง'),260);
+  let prog=[],pos=null,trail=[],st='',run=null;const lv=()=>LV[+S.el.querySelector('select').value];
+  const reset=()=>{pos=[...lv().s];trail=[[...pos]];st='';run=null};
+  const show=()=>{const t=prog.map(p=>typeof p==='string'?p:`ทำซ้ำ ${p.n} : ${p.c}`).join('  ');S.read.innerHTML=`โปรแกรม (${prog.length} คำสั่ง): <b>${t||'—'}</b>${st?' · '+st:''}`};
+  ['u','d','l','r'].forEach(k=>S.btn(k,()=>{prog.push({u:'↑',d:'↓',l:'←',r:'→'}[k]);reset();show();S.draw()}));
+  S.btn('x2',()=>{const p=prog.pop();if(p){prog.push(typeof p==='string'?{n:2,c:p}:{n:p.n+1,c:p.c})}reset();show();S.draw()});
+  S.btn('bk',()=>{prog.pop();reset();show();S.draw()});S.btn('clr',()=>{prog=[];reset();show();S.draw()});
+  S.el.querySelector('select').addEventListener('change',()=>{prog=[];reset();show();S.draw()});
+  S.btn('run',()=>{reset();const steps=[];prog.forEach(p=>{if(typeof p==='string')steps.push(p);else for(let i=0;i<p.n;i++)steps.push(p.c)});run={steps,i:0,t:0}});
+  S.loop(dt=>{if(!run)return;run.t+=dt;if(run.t<.35)return;run.t=0;const L=lv();if(run.i>=run.steps.length){st=pos[0]===L.g[0]&&pos[1]===L.g[1]?'🎉 <b>ถึงดาวแล้ว!</b>':'ยังไม่ถึงดาว ลองแก้โปรแกรม';run=null;show();S.draw();return}
+    const d={'↑':[0,-1],'↓':[0,1],'←':[-1,0],'→':[1,0]}[run.steps[run.i++]];const np=[pos[0]+d[0],pos[1]+d[1]];
+    if(np[0]<0||np[1]<0||np[0]>=L.m||np[1]>=L.n){st=`🐞 บั๊ก : คำสั่งที่ ${run.i} พาออกนอกตาราง`;run=null}else if(L.w.some(w=>w[0]===np[0]&&w[1]===np[1])){st=`🐞 บั๊ก : คำสั่งที่ ${run.i} ชนกำแพง`;run=null}else{pos=np;trail.push([...pos])}show();S.draw()});
+  S.draw=()=>{const{ctx,W,H}=S,L=lv(),c=Math.min((W-20)/L.m,(H-20)/L.n),x0=(W-c*L.m)/2,y0=(H-c*L.n)/2;ctx.clearRect(0,0,W,H);
+    for(let r=0;r<L.n;r++)for(let k=0;k<L.m;k++){ctx.fillStyle=L.w.some(w=>w[0]===k&&w[1]===r)?'#455a64':'#f5f9ff';ctx.fillRect(x0+k*c,y0+r*c,c,c);ctx.strokeStyle='#bbdefb';ctx.strokeRect(x0+k*c,y0+r*c,c,c)}
+    ctx.strokeStyle='#fb8c00';ctx.lineWidth=3;ctx.setLineDash([6,4]);ctx.beginPath();trail.forEach((p,i)=>{const X=x0+p[0]*c+c/2,Y=y0+p[1]*c+c/2;i?ctx.lineTo(X,Y):ctx.moveTo(X,Y)});ctx.stroke();ctx.setLineDash([]);ctx.lineWidth=1;
+    EM(ctx,'⭐',x0+L.g[0]*c+c/2,y0+L.g[1]*c+c/2,c*.6);EM(ctx,'🤖',x0+pos[0]*c+c/2,y0+pos[1]*c+c/2,c*.65)};
+  reset();show();S.draw();
+};
+
+/* --- ตรวจความแข็งแรงของรหัสผ่าน --- */
+SIMS.password=el=>{
+  const S=shell(el,'รหัสผ่านแข็งแรงไหม','ลองพิมพ์รหัสผ่านตัวอย่าง (ห้ามพิมพ์รหัสจริงของตัวเอง!) ดูคะแนนความแข็งแรงและเวลาโดยประมาณที่ใช้เดา',`<label class="sl"><span>ลองพิมพ์รหัสผ่าน</span><input data-k2="pw" type="text" value="mango123" style="font-size:18px;padding:6px;width:100%"></label>`,'',150);
+  const inp=S.el.querySelector('[data-k2="pw"]');inp.addEventListener('input',()=>S.draw());
+  S.draw=()=>{const{ctx,W,H}=S,p=inp.value;ctx.clearRect(0,0,W,H);let pool=0;if(/[a-z]/.test(p))pool+=26;if(/[A-Z]/.test(p))pool+=26;if(/\d/.test(p))pool+=10;if(/[^a-zA-Z0-9]/.test(p))pool+=32;
+    const common=/^(123|1234|12345|123456|password|qwerty|abc|1111|0000)/i.test(p)||/^[a-z]+\d{1,4}$/i.test(p)||/^\d+$/.test(p);const bits=p.length*Math.log2(pool||1)-(common?12:0);const sc=Math.max(0,Math.min(4,Math.floor(bits/22)));
+    const lab=['อ่อนมาก','อ่อน','พอใช้','แข็งแรง','แข็งแรงมาก'][sc],col=['#e53935','#fb8c00','#fdd835','#7cb342','#2e7d32'][sc];
+    ctx.fillStyle='#eceff1';ctx.fillRect(20,40,W-40,26);ctx.fillStyle=col;ctx.fillRect(20,40,(W-40)*(sc+1)/5,26);mtxt(ctx,lab,W/2,100,col,'700 20px system-ui','center');
+    const guesses=Math.pow(2,Math.max(0,bits))/1e9,t=guesses<1?'ไม่ถึง 1 วินาที':guesses<3600?Math.round(guesses)+' วินาที':guesses<86400*365?Math.round(guesses/86400)+' วัน':(guesses/86400/365>1e6?'มากกว่าล้านปี':Math.round(guesses/86400/365).toLocaleString()+' ปี');
+    const tips=[];if(p.length<12)tips.push('ยาวให้ถึง 12 ตัว');if(!/[A-Z]/.test(p))tips.push('เพิ่มตัวพิมพ์ใหญ่');if(!/\d/.test(p))tips.push('เพิ่มตัวเลข');if(!/[^a-zA-Z0-9]/.test(p))tips.push('เพิ่มสัญลักษณ์');if(common)tips.push('อย่าใช้คำทั่วไปต่อท้ายด้วยตัวเลข หรือเลขเรียงที่เดาง่าย');
+    S.read.innerHTML=`ยาว ${p.length} ตัว · คอมพิวเตอร์เดาได้ในประมาณ <b>${t}</b>${tips.length?' · คำแนะนำ : '+tips.join(', '):' · เยี่ยม! อย่าลืมใช้ไม่ซ้ำกันในแต่ละบัญชี'}`};
+  S.draw();
+};
+
+/* --- จริงหรือปลอม --- */
+SIMS.fakenews=el=>{
+  const Q=[['🧪 "ดื่มน้ำมะนาวรักษาได้ทุกโรค! รีบแชร์ก่อนถูกลบ"','ปลอม','อ้างเกินจริง ไม่มีแหล่งที่มา เร่งให้แชร์'],['🌧️ "กรมอุตุนิยมวิทยาประกาศ : พรุ่งนี้ฝนตกหนักภาคใต้" (จากเว็บ tmd.go.th)','น่าเชื่อถือ','มาจากหน่วยงานที่รับผิดชอบโดยตรง'],['🎁 "คุณคือผู้โชคดีได้ไอโฟนฟรี กรอกเลขบัตรเพื่อรับของ"','ปลอม','ขอข้อมูลส่วนตัว เป็นฟิชชิง'],['📚 "ดวงอาทิตย์ขึ้นทางทิศตะวันออก" (หนังสือเรียน สสวท.)','น่าเชื่อถือ','ข้อเท็จจริงจากแหล่งการศึกษา'],['🐍 "พบงูยักษ์ยาว 50 เมตรในกรุงเทพฯ" (คลิปไม่ระบุที่มา ภาพเบลอ)','ปลอม','เกินจริงมาก ไม่มีสำนักข่าวยืนยัน'],['💉 "กระทรวงสาธารณสุขแนะนำล้างมือบ่อย ๆ ลดการติดเชื้อ"','น่าเชื่อถือ','หน่วยงานด้านสุขภาพ'],['💸 "ลงทุน 100 บาท ได้คืน 10,000 บาทใน 1 วัน!"','ปลอม','ผลตอบแทนสูงเกินจริง หลอกลวง'],['🏦 "บัญชีถูกระงับ กดลิงก์ bit.ly/xx ยืนยันรหัสผ่าน"','ปลอม','ลิงก์ย่อแปลก ขอรหัสผ่าน'],['🌏 "โลกโคจรรอบดวงอาทิตย์ 1 รอบประมาณ 365 วัน"','น่าเชื่อถือ','ข้อเท็จจริงทางวิทยาศาสตร์']];
+  const S=shell(el,'จริงหรือปลอม?','อ่านข้อความ แล้วตัดสินว่าน่าเชื่อถือหรือน่าจะเป็นข่าวปลอม/หลอกลวง','',btn('nx','ข้อใหม่'),150);let q,last=-1;
+  const G=game(S,()=>nq());const nq=()=>{let i;do{i=rnd(0,Q.length-1)}while(i===last);last=i;q=Q[i];G.set(['น่าเชื่อถือ','ปลอม'],q[1],q[2]);S.read.innerHTML='ถามตัวเอง : ใครบอก? มีหลักฐานไหม? เกินจริงไหม?';S.draw()};
+  S.draw=()=>{const{ctx,W,H}=S;ctx.clearRect(0,0,W,H);if(!q)return;ctx.fillStyle='#fffde7';ctx.fillRect(10,10,W-20,H-20);ctx.strokeStyle='#fbc02d';ctx.strokeRect(10,10,W-20,H-20);
+    const words=q[0].split(' ');let line='',y=48;ctx.font='600 16px system-ui';ctx.fillStyle='#1d2a33';for(const w of words){const t=line?line+' '+w:w;if(ctx.measureText(t).width>W-50){ctx.fillText(line,25,y);line=w;y+=26}else line=t}ctx.fillText(line,25,y)};
+  S.btn('nx',nq);setTimeout(nq,30);
+};
+
+/* --- กล่องตัวแปร --- */
+SIMS.varbox=el=>{
+  const PR=[['ตั้งค่า x = 5','x=5'],['เปลี่ยน x ทีละ 3','x+=3'],['ตั้งค่า y = x × 2','y=x*2'],['เปลี่ยน x ทีละ -1','x-=1'],['ตั้งค่า x = y − x','x=y-x']];
+  const S=shell(el,'กล่องตัวแปร','กด "ทำคำสั่งถัดไป" ดูว่าค่าในกล่องตัวแปร x และ y เปลี่ยนอย่างไรทีละขั้น ลองทายก่อนกด!','',btn('st','ทำคำสั่งถัดไป ▶')+btn('rs','เริ่มใหม่'),220);
+  let i=0,v={x:0,y:0},flash='';S.btn('rs',()=>{i=0;v={x:0,y:0};flash='';S.draw()});
+  S.btn('st',()=>{if(i>=PR.length)return;const c=PR[i][1],k=c[0];if(c.includes('+='))v[k]+=+c.split('+=')[1];else if(c.includes('-='))v[k]-=+c.split('-=')[1];else v[k]=Function('x','y','return '+c.split('=')[1])(v.x,v.y);flash=k;i++;S.draw()});
+  S.draw=()=>{const{ctx,W,H}=S;ctx.clearRect(0,0,W,H);PR.forEach((p,k)=>{mtxt(ctx,(k<i?'✓ ':k===i?'▶ ':'   ')+p[0],16,30+k*30,k===i?'#e65100':k<i?'#2e7d32':'#90a4ae','600 14px system-ui')});
+    ['x','y'].forEach((k,j)=>{const bx=W-230+j*110,by=60;ctx.fillStyle=flash===k?'#fff59d':'#e3f2fd';ctx.fillRect(bx,by,90,80);ctx.strokeStyle='#1565c0';ctx.lineWidth=2;ctx.strokeRect(bx,by,90,80);mtxt(ctx,k,bx+45,by-8,'#1565c0','700 16px system-ui','center');mtxt(ctx,v[k],bx+45,by+52,'#1d2a33','700 30px system-ui','center')});
+    S.read.innerHTML=i>=PR.length?`จบโปรแกรม : x = <b>${v.x}</b>, y = <b>${v.y}</b> · สังเกต : ค่าใหม่ทับค่าเดิมเสมอ`:`คำสั่งถัดไป : <b>${PR[i][0]}</b> — ทายก่อนว่าจะได้เท่าไร`};
+  S.draw();
+};
+
+/* --- ค้นหาแบบแบ่งครึ่ง --- */
+SIMS.binsearch=el=>{
+  const S=shell(el,'ค้นหาแบบแบ่งครึ่ง vs เรียงลำดับ','ระบบซ่อนเลข 1–100 ไว้ ทายเลข แล้วดูคำใบ้ มากไป/น้อยไป เทียบกับการเปิดทีละตัว',`<label class="sl"><span>ทายเลข</span><input data-k2="g" type="number" min="1" max="100" value="50" style="font-size:18px;width:90px"></label>`,btn('go','ทาย')+btn('hint','ให้ช่วยทายแบบแบ่งครึ่ง')+btn('nw','เกมใหม่'),200);
+  let sec,lo,hi,tries,log;const nw=()=>{sec=rnd(1,100);lo=1;hi=100;tries=0;log=[];S.draw()};const inp=S.el.querySelector('input');
+  const guess=g=>{if(!(g>=1&&g<=100))return;tries++;if(g===sec)log.push(`${g} ✓`);else{if(g<sec){lo=Math.max(lo,g+1);log.push(`${g} น้อยไป`)}else{hi=Math.min(hi,g-1);log.push(`${g} มากไป`)}}S.draw()};
+  S.btn('go',()=>guess(+inp.value));S.btn('hint',()=>{const m=Math.floor((lo+hi)/2);inp.value=m;guess(m)});S.btn('nw',nw);
+  S.draw=()=>{const{ctx,W,H}=S;ctx.clearRect(0,0,W,H);const x0=15,w=(W-30)/100;for(let k=1;k<=100;k++){ctx.fillStyle=k<lo||k>hi?'#eceff1':'#90caf9';if(log.at(-1)?.includes('✓')&&k===sec)ctx.fillStyle='#43a047';ctx.fillRect(x0+(k-1)*w,40,w-1,40)}
+    mtxt(ctx,'1',x0,96,'#607d8b','11px system-ui');mtxt(ctx,'100',W-30,96,'#607d8b','11px system-ui');mtxt(ctx,`เหลือช่วง ${lo}–${hi} (${hi-lo+1} ตัว)`,W/2,28,'#1565c0','700 14px system-ui','center');
+    mtxt(ctx,log.slice(-6).join(' → '),W/2,130,'#1d2a33','13px system-ui','center');
+    const done=log.at(-1)?.includes('✓');S.read.innerHTML=done?`🎉 เจอเลข <b>${sec}</b> ใน <b>${tries}</b> ครั้ง · ถ้าเปิดทีละตัวจาก 1 ต้องใช้ ${sec} ครั้ง · แบบแบ่งครึ่งใช้ไม่เกิน 7 ครั้งเสมอ`:`ทายไปแล้ว ${tries} ครั้ง · เคล็ดลับ : ทายตรงกลางช่วงที่เหลือ`};
+  nw();
+};
+
+/* --- เรียงลำดับแบบฟอง --- */
+SIMS.sortalgo=el=>{
+  const S=shell(el,'การเรียงลำดับแบบฟอง (Bubble sort)','กด "ขั้นถัดไป" ดูการเปรียบเทียบคู่ติดกันและการสลับ นับจำนวนครั้งที่เปรียบเทียบ',slider('n','จำนวนข้อมูล',4,10,1,6,'ตัว'),btn('st','ขั้นถัดไป ▶')+btn('auto','เล่นอัตโนมัติ')+btn('nw','สุ่มใหม่'),220);
+  let a,i,j,cmp,sw,done,auto=false,swapped;const nw=()=>{a=shuf([...Array(S.v('n'))].map((_,k)=>k+1));i=0;j=0;cmp=0;sw=0;done=false;swapped=false;S.draw()};
+  const step=()=>{if(done)return;const n=a.length;if(j>=n-1-i){if(!swapped){done=true;S.draw();return}i++;j=0;swapped=false;if(i>=n-1){done=true;S.draw();return}}cmp++;if(a[j]>a[j+1]){[a[j],a[j+1]]=[a[j+1],a[j]];sw++;swapped=true}j++;S.draw()};
+  S.btn('st',step);S.btn('auto',()=>{auto=!auto});S.btn('nw',nw);S.el.querySelector('[data-k="n"]').addEventListener('input',nw);let t=0;S.loop(dt=>{if(auto&&!done){t+=dt;if(t>.5){t=0;step()}}});
+  S.draw=()=>{const{ctx,W,H}=S,n=a.length,bw=(W-40)/n;ctx.clearRect(0,0,W,H);a.forEach((v,k)=>{const h=v*(H-60)/n;ctx.fillStyle=done||k>=n-i?'#81c784':(k===j||k===j+1)?'#ffb74d':'#64b5f6';ctx.fillRect(20+k*bw+4,H-30-h,bw-8,h);mtxt(ctx,v,20+k*bw+bw/2,H-12,'#1d2a33','700 14px system-ui','center')});
+    S.read.innerHTML=done?`✅ เรียงเสร็จ! เปรียบเทียบ ${cmp} ครั้ง สลับ ${sw} ครั้ง`:`รอบที่ ${i+1} · กำลังเทียบตำแหน่ง ${j+1} กับ ${j+2} (สีส้ม) · เปรียบเทียบแล้ว ${cmp} ครั้ง สลับ ${sw} ครั้ง · สีเขียว = เข้าที่แล้ว`};
+  nw();
+};
+
+/* --- แล็บเซนเซอร์ (ไมโครบิตจำลอง) --- */
+SIMS.sensorlab=el=>{
+  const S=shell(el,'ไมโครบิตจำลอง : ไฟอัตโนมัติและเตือนร้อน','ปรับระดับแสงและอุณหภูมิ ดูว่าโปรแกรมตัดสินใจอย่างไร',slider('L','ระดับแสง',0,255,5,120,'')+slider('T','อุณหภูมิ',15,45,1,28,'°C')+slider('k','ค่าตั้ง "มืด" เมื่อแสงน้อยกว่า',10,200,5,50,''),'',220);mlive(S);
+  S.draw=()=>{const{ctx,W,H}=S,L=S.v('L'),T=S.v('T'),k=S.v('k');ctx.clearRect(0,0,W,H);const dark=L<k,hot=T>35;ctx.fillStyle=`rgb(${30+L*.8},${40+L*.8},${60+L*.7})`;ctx.fillRect(0,0,W,H);
+    const bx=W/2-80,by=30;ctx.fillStyle='#263238';ctx.beginPath();ctx.roundRect(bx,by,160,160,16);ctx.fill();
+    const icon=hot?['10001','01010','00100','01010','10001']:dark?['01110','11111','11111','01110','00100']:['00000','00000','00000','00000','00000'];
+    for(let r=0;r<5;r++)for(let c=0;c<5;c++){ctx.fillStyle=icon[r][c]==='1'?(hot?'#ff5252':'#ffeb3b'):'#37474f';ctx.beginPath();ctx.arc(bx+30+c*25,by+30+r*25,7,0,7);ctx.fill()}
+    mtxt(ctx,'A',bx+12,by+85,'#eceff1','700 12px system-ui');mtxt(ctx,'B',bx+140,by+85,'#eceff1','700 12px system-ui');
+    S.read.innerHTML=`ตลอดเวลา : ถ้า แสง (${L}) &lt; ${k} → <b>${dark?'เปิดไฟ 💡':'ปิดไฟ'}</b> · ถ้า อุณหภูมิ (${T} °C) &gt; 35 → <b>${hot?'เตือนร้อน! ✖ + เสียง':'ปกติ'}</b>`};
+  S.draw();
+};
+/* ===== PCS-SIMS-END ===== */
 
 
 window.mountSims=root=>{root.querySelectorAll('.sim[data-sim]:not([data-on])').forEach(el=>{el.dataset.on=1;const f=SIMS[el.dataset.sim];if(f){try{f(el)}catch(e){el.textContent='แล็บนี้โหลดไม่สำเร็จ: '+e.message}}else el.textContent='ไม่พบแล็บชื่อ '+el.dataset.sim})};
