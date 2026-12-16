@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>คลังความรู้ ม.1–ม.6</title>
+<title>คลังความรู้ ป.1–ม.6</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
@@ -324,6 +324,26 @@ mark.h0{--hl:light-dark(#fff17699,#a1620766)}mark.h1{--hl:light-dark(#86efac99,#
 .listen button.on{background:var(--c);color:#fff}
 .listen .script{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)}.listen .script p{margin:4px 0}
 .listen .script[hidden]{display:none}
+/* แยกระดับ ประถม / มัธยม */
+.stq{font-size:15.5px;font-weight:600;color:var(--mute);margin:0 0 10px}
+.stages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 6px}
+.stage{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:18px;border:2px solid var(--sc);background:var(--panel);color:var(--ink);text-align:left;min-height:64px}
+.stage svg{flex:none;width:36px;height:36px}.stage b{display:block;font-family:Anuphan,"IBM Plex Sans Thai",sans-serif;font-size:23px;line-height:1.2}.stage span span{font-size:13.5px;opacity:.85}
+.stage[aria-pressed=true]{background:var(--sc);color:#fff}
+.stnote{font-size:13.5px;color:var(--mute);margin:0 0 28px}
+.bandt{font-size:20px;margin:26px 0 12px}.bandt span{font-weight:500;color:var(--mute);font-size:16px}
+.pcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:16px}
+.pcard{display:flex;flex-direction:column;gap:14px;padding:20px;border-radius:18px;background:var(--cbg)}
+.pcard .hd{display:flex;gap:16px;align-items:center}.pcard h2{font-size:23px}
+.pcard .ic{flex:none;width:60px;height:60px;border-radius:16px;background:var(--c);display:grid;place-items:center}.pcard .ic svg{width:34px;height:34px}
+.chips{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.chip{display:grid;place-items:center;min-height:46px;border-radius:12px;background:var(--bg);color:var(--c);font-weight:600;text-decoration:none;border:1px solid transparent}
+a.chip:hover{border-color:var(--c)}span.chip{color:var(--mute)}
+.soonb{flex:none;font-size:12.5px;background:var(--bg);color:var(--mute);border-radius:99px;padding:2px 10px}
+.parentbox{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:32px;padding:18px 22px;border-radius:18px;border:1px dashed var(--line);color:var(--ink);text-decoration:none}
+.parentbox:hover{border-color:var(--c)}.parentbox b{font-family:Anuphan,"IBM Plex Sans Thai",sans-serif;font-size:18px}
+.mdoc h2{font-size:22px;margin:26px 0 8px}.mdoc ol{padding-left:22px;margin:0}.mdoc li{margin:4px 0}
+.emptyg{display:flex;gap:18px;align-items:center;padding:24px;border-radius:20px;background:var(--cbg)}.emptyg img{width:88px;flex:none}
 </style>
 </head>
 <body>
@@ -355,6 +375,8 @@ const LOOK={
  bio:{c:'light-dark(#2d7a39,#7fd18b)',bg:'light-dark(#e8f4ea,#18301d)',ic:'<path d="M6 30C6 14 16 5 31 5c0 15-9 25-25 25z"/><path d="M6 30L22 14"/>'},
  en:{c:'light-dark(#b0234f,#ff8fb0)',bg:'light-dark(#fbe9ef,#35192a)',ic:'<path d="M4 6h28v18H16l-7 6v-6H4z"/><path d="M10 19l3.5-9 3.5 9M11.3 16h4.4M21 12.5v6.5M21 15.5c0-2 4-2 4 0v3.5"/>'}
 };
+LOOK.pmath=LOOK.math;LOOK.psci=LOOK.sci;LOOK.pen=LOOK.en;
+LOOK.pth={c:'light-dark(#0f6b5f,#6fd6c6)',bg:'light-dark(#e6f3f1,#13302c)',ic:'<text x="18" y="27" text-anchor="middle" font-size="26" font-weight="700" fill="#fff" stroke="none" font-family="Anuphan,sans-serif">ก</text>'};
 /* ---------- เสียงอ่านภาษาอังกฤษ (ใช้เสียงของเครื่อง ไม่ต้องโหลดไฟล์เสียง) ---------- */
 const TTS={rate:1,voices:[],ok:'speechSynthesis' in window};
 if(TTS.ok){const lv=()=>{TTS.voices=speechSynthesis.getVoices().filter(v=>/^en[-_]/i.test(v.lang)).sort((a,b)=>(b.lang==='en-US')-(a.lang==='en-US'))};lv();speechSynthesis.onvoiceschanged=lv}
@@ -494,7 +516,7 @@ function renderProblems(){
 }
 
 /* ---------- โครงหน้า: วิชา → ชั้น → บท ---------- */
-const gid=l=>l.chapters[0].id.replace(/-\d+$/,''); // เช่น math-m3
+const gid=l=>l.id||l.chapters[0].id.replace(/-\d+$/,''); // เช่น math-m3
 function tree(){const r=[];for(const s of CAT.subjects)for(const l of s.levels)l.chapters.forEach((c,i)=>r.push({s,l,c,i}));return r}
 function setColor(sid){const L=LOOK[sid];if(L){main.style.setProperty('--c',L.c);main.style.setProperty('--cbg',L.bg)}else{main.style.removeProperty('--c');main.style.removeProperty('--cbg')}}
 function topbar(back,label){
@@ -502,19 +524,43 @@ function topbar(back,label){
   `<nav class="links"><a class="heart" href="#feedback" title="แสดงความคิดเห็น / ให้กำลังใจผู้จัดทำ" aria-label="แสดงความคิดเห็น / ให้กำลังใจผู้จัดทำ">💬<span> แสดงความคิดเห็น / ให้กำลังใจผู้จัดทำ</span></a></nav>`;
 }
 function icon(sid){return`<svg viewBox="0 0 36 36" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${LOOK[sid]?.ic||''}</svg>`}
+let STAGE='m';try{STAGE=localStorage.getItem('klang-stage')==='p'?'p':'m'}catch(e){}
+const STG={p:{c:'light-dark(#b14d0a,#ffab70)',bg:'light-dark(#fff4e6,#33231a)'},m:{c:'light-dark(#1f4e9c,#8fb3ff)',bg:'light-dark(#e9effa,#17233a)'}};
+const SVG_STAR='<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M20 4l4.6 9.4 10.4 1.5-7.5 7.3 1.8 10.3L20 27.6l-9.3 4.9 1.8-10.3L5 14.9l10.4-1.5z"/></svg>';
+const SVG_CAP='<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15l17-8 17 8-17 8z"/><path d="M10 18.5V27c0 2.5 4.5 5 10 5s10-2.5 10-5v-8.5"/><path d="M37 15v10"/></svg>';
+const SVG_FAM='<svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="10" r="5"/><circle cx="26" cy="14" r="3.5"/><path d="M3 31c0-6 4-10 9-10s9 4 9 10M21 31c0-4 2.5-7 5-7s7 3 7 7"/></svg>';
+const subsOf=st=>CAT.subjects.filter(s=>(s.stage||'m')===st);
 function home(){
   topbar(null);setColor(null);
-  main.innerHTML=`<div class="welcome"><img src="img/robot.svg" alt="ควาร์ก หุ่นยนต์ประจำคลังความรู้"><div><b>สวัสดี! ฉันชื่อควาร์ก</b>เลือกวิชาที่อยากเรียนได้เลย ทุกบทมีเนื้อหา แล็บให้ลองเล่น และโจทย์ 20 ข้อตั้งแต่ง่ายจนถึงท้าทาย</div></div><h1 class="title">เลือกวิชา</h1>
-  <div class="ribbon" aria-hidden="true">${CAT.subjects.map(s=>`<i style="background:${LOOK[s.id]?.c}"></i>`).join('')}</div>
-  <div class="subjects">${CAT.subjects.map(s=>{const ch=s.levels.flatMap(l=>l.chapters),k=ch.filter(c=>c.ready).length,L=LOOK[s.id]||{};
-    return`<a class="card" href="#${esc(s.id)}" style="--c:${L.c};--cbg:${L.bg}"><span class="ic">${icon(s.id)}</span><span style="flex:1"><h2>${esc(s.name)}</h2><span class="meta">${esc(s.levels[0].name)}–${esc(s.levels.at(-1).name)} · ${ch.length} บท</span><span class="meta">พร้อมเรียน ${k} บท</span><span class="bar"><i style="width:${ch.length?k/ch.length*100:0}%"></i></span></span></a>`}).join('')}</div>${mockSec()}`;
+  const p=STAGE==='p';
+  const stBtn=(k,name,sub,svg)=>`<button class="stage" data-stage="${k}" aria-pressed="${STAGE===k}" style="--sc:${STG[k].c}">${svg}<span><b>${name}</b><span>${sub}</span></span></button>`;
+  main.innerHTML=`<div class="welcome"><img src="img/robot.svg" alt="ควาร์ก หุ่นยนต์ประจำคลังความรู้"><div><b>${p?'สวัสดีน้อง ๆ! ฉันชื่อควาร์ก':'สวัสดี! ฉันชื่อควาร์ก'}</b>${p?'เลือกวิชา แล้วแตะชั้นที่เรียนอยู่ได้เลย เรียนไปเล่นไป สนุกได้ทุกบท':'เลือกวิชาที่อยากเรียนได้เลย ทุกบทมีเนื้อหา แล็บให้ลองเล่น และโจทย์ 20 ข้อตั้งแต่ง่ายจนถึงท้าทาย'}</div></div>
+  <h2 class="stq">เรียนอยู่ระดับไหน?</h2>
+  <div class="stages" role="group" aria-label="เลือกระดับชั้น">${stBtn('p','ประถม','ป.1 – ป.6',SVG_STAR)}${stBtn('m','มัธยม','ม.1 – ม.6',SVG_CAP)}</div>
+  <p class="stnote">เว็บจะจำระดับที่เลือกไว้ เปิดครั้งหน้าไม่ต้องเลือกใหม่</p>
+  ${p?homeP():homeM()}${mockSec(STAGE)}${p?`<a class="parentbox" href="#parents">${SVG_FAM}<span style="flex:1 1 300px"><b style="display:block">มุมผู้ปกครอง</b><span class="meta">วิธีใช้เว็บนี้กับลูก และวิธีช่วยสอนที่บ้าน</span></span><span style="color:var(--c);font-weight:600">เปิดอ่าน →</span></a>`:''}`;
+  main.querySelectorAll('[data-stage]').forEach(b=>b.onclick=()=>{STAGE=b.dataset.stage;try{localStorage.setItem('klang-stage',STAGE)}catch(e){}KLANG.ev&&KLANG.ev('stage:'+STAGE);home()});
   if((CAT.mocks||[]).length)needMock().then(()=>main.querySelectorAll('[data-best]').forEach(el=>{const b=MOCK.best(el.dataset.best);if(b)el.textContent=`ทำแล้ว ${b.n} รอบ · ดีที่สุด ${b.best}% · ล่าสุด ${b.last}%`})).catch(()=>{});
 }
+function homeP(){
+  return`<h1 class="title">เลือกวิชา</h1><p class="lead">แตะชั้นที่เรียนอยู่ได้เลย</p><div class="pcards">${subsOf('p').map(s=>{const L=LOOK[s.id]||{};
+    return`<div class="pcard" style="--c:${L.c};--cbg:${L.bg}"><div class="hd"><span class="ic">${icon(s.id)}</span><span style="flex:1"><h2>${esc(s.name)}</h2><span class="meta">${esc(s.desc||'')}</span></span>${s.soon?'<span class="soonb">เร็ว ๆ นี้</span>':''}</div>
+    <div class="chips">${s.levels.map(l=>s.soon?`<span class="chip">${esc(l.name)}</span>`:`<a class="chip" href="#${esc(gid(l))}" aria-label="${esc(s.name)} ${esc(l.name)}">${esc(l.name)}</a>`).join('')}</div></div>`}).join('')}</div>`;
+}
+function homeM(){
+  const num=t=>+((String(t).match(/ม\.?\s*(\d)/)||[])[1]||0),S=subsOf('m');
+  const band=(name,sub,inb)=>{const cs=S.map(s=>{const ch=s.levels.filter(l=>inb(num(l.name))).flatMap(l=>l.chapters);if(!ch.length)return'';const k=ch.filter(c=>c.ready).length,L=LOOK[s.id]||{};
+    return`<a class="card" href="#${esc(s.id)}" style="--c:${L.c};--cbg:${L.bg}"><span class="ic">${icon(s.id)}</span><span style="flex:1"><h2>${esc(s.name.replace(/\s*ม\.ต้น$/,''))}</h2><span class="meta">${ch.length} บท · ${k===ch.length?'พร้อมเรียนทุกบท':`พร้อมเรียน ${k} บท`}</span><span class="bar"><i style="width:${ch.length?k/ch.length*100:0}%"></i></span></span></a>`}).join('');
+    return cs?`<h2 class="bandt">${name} <span>${sub}</span></h2><div class="subjects">${cs}</div>`:''};
+  return`<h1 class="title">เลือกวิชา</h1><div class="ribbon" aria-hidden="true">${S.map(s=>`<i style="background:${LOOK[s.id]?.c}"></i>`).join('')}</div>${band('ม.ต้น','ม.1 – ม.3',n=>n>=1&&n<=3)}${band('ม.ปลาย','ม.4 – ม.6',n=>n>=4)}`;
+}
 const MKC=['light-dark(#b42340,#ff8fa3)','light-dark(#fcebee,#3a1a22)'];
-function mockSec(){const M=CAT.mocks||[];if(!M.length)return'';
-  return`<section class="mocksec" style="--mc:${MKC[0]};--mbg:${MKC[1]}"><h1 class="title">ฝึกสอบเข้า</h1><p class="lead">สุ่มข้อสอบใหม่ทุกรอบ จับเวลา ตรวจคะแนนทันที พร้อมวิธีทำทุกข้อ และสรุปหัวข้อที่ควรทบทวน</p><div class="mocks">${M.map(m=>`<a class="mock${m.soon?' soon':''}" href="#mock-${esc(m.id)}"><span class="mi">${m.ic||'⏱'}</span><span style="flex:1"><h2>${esc(m.title)}</h2><span class="meta">${m.soon?'กำลังจัดทำ':`คลัง ${m.n} ข้อ + โจทย์สร้างอัตโนมัติ ${m.t} แบบ`}</span>${m.tags?`<span class="tags">${m.tags.map(t=>`<i>${esc(t)}</i>`).join('')}</span>`:''}${m.soon?'':`<span class="bs" data-best="${esc(m.id)}">ยังไม่เคยทำ · กดเพื่อเริ่ม</span>`}</span></a>`).join('')}</div></section>`}
+function mockSec(st){const M=(CAT.mocks||[]).filter(m=>!st||(m.stage||'m')===st);if(!M.length)return'';
+  return`<section class="mocksec" style="--mc:${MKC[0]};--mbg:${MKC[1]}"><h1 class="title">${st==='p'?'ฝึกสอบ':'ฝึกสอบเข้า'}</h1><p class="lead">สุ่มข้อสอบใหม่ทุกรอบ จับเวลา ตรวจคะแนนทันที พร้อมวิธีทำทุกข้อ และสรุปหัวข้อที่ควรทบทวน</p><div class="mocks">${M.map(m=>`<a class="mock${m.soon?' soon':''}" href="#mock-${esc(m.id)}"><span class="mi">${m.ic||'⏱'}</span><span style="flex:1"><h2>${esc(m.title)}</h2><span class="meta">${m.soon?'กำลังจัดทำ':`คลัง ${m.n} ข้อ + โจทย์สร้างอัตโนมัติ ${m.t} แบบ`}</span>${m.tags?`<span class="tags">${m.tags.map(t=>`<i>${esc(t)}</i>`).join('')}</span>`:''}${m.soon?'':`<span class="bs" data-best="${esc(m.id)}">ยังไม่เคยทำ · กดเพื่อเริ่ม</span>`}</span></a>`).join('')}</div></section>`}
 function subject(s){
   topbar('','หน้าแรก');setColor(s.id);
+  if(s.stage==='p'){main.innerHTML=`<div class="band"><span class="ic">${icon(s.id)}</span><div><div class="crumb">ประถมศึกษา</div><h1 class="title">${esc(s.name)}</h1><p class="lead">${esc(s.desc||'เลือกชั้นที่เรียนอยู่')}</p></div></div>
+    <div class="grades">${s.levels.map(l=>{const k=l.chapters.filter(c=>c.ready).length;return`<a class="grade" href="#${esc(gid(l))}"><b>${esc(l.name)}</b><span>${l.chapters.length?`${l.chapters.length} บท${k?` · พร้อมเรียน ${k}`:''}`:'กำลังจัดทำ'}</span></a>`}).join('')}</div>`;return}
   const num=t=>+((String(t).match(/ม\.?\s*(\d)/)||[])[1]||0);
   const card=l=>{const k=l.chapters.filter(c=>c.ready).length;return`<a class="grade" href="#${esc(gid(l))}"><b>${esc(l.name)}</b><span>${l.chapters.length} บท${k?`<i class="rd"> · พร้อมเรียน ${k}</i>`:''}</span></a>`};
   const ex=e=>`<a class="exam" href="#${esc(e.id)}"><span class="ei">✎</span><div><b>${esc(e.title)}</b><span>${e.n} ข้อ · มีเฉลยและวิธีทำ</span></div></a>`;
@@ -528,6 +574,9 @@ function subject(s){
 }
 function grade(s,l){
   topbar(s.id,s.name);setColor(s.id);
+  if(!l.chapters.length){main.innerHTML=`<div class="band"><span class="ic">${icon(s.id)}</span><div><div class="crumb"><a href="#${esc(s.id)}">${esc(s.name)}</a></div><h1 class="title">${esc(l.name)}</h1></div></div>
+    <div class="emptyg"><img src="img/robot.svg" alt=""><div><b style="font-family:Anuphan,sans-serif;font-size:20px;display:block">บทเรียน${esc(s.name)} ${esc(l.name)} กำลังจัดทำ</b><span class="foot">ทีมงานกำลังเตรียมเนื้อหา แวะมาดูใหม่เร็ว ๆ นี้นะ ระหว่างนี้ลองชั้นอื่นหรือวิชาอื่นได้เลย</span></div></div>
+    <p style="margin-top:20px"><a href="#${esc(s.id)}">← กลับไปเลือกชั้น</a> · <a href="#">หน้าแรก</a></p>`;return}
   main.innerHTML=`<div class="band"><span class="ic">${icon(s.id)}</span><div><div class="crumb"><a href="#${esc(s.id)}">${esc(s.name)}</a></div><h1 class="title">${esc(l.name)}</h1><p class="lead">เลือกบทเรียน · ${l.chapters.filter(c=>c.ready).length} จาก ${l.chapters.length} บทพร้อมเรียน</p></div></div>
   <ol class="chs">${l.chapters.map((c,i)=>`<li class="${c.ready?'ready':'soon'}"><a href="#${esc(c.id)}"><span class="no">${i+1}</span><span class="t">${esc(c.title)}</span><span class="st">${c.ready?'พร้อมเรียน':'กำลังจัดทำ'}</span></a></li>`).join('')}</ol>`;
 }
@@ -603,10 +652,17 @@ async function mockPage(m){
   try{const [bank]=await Promise.all([getText(`mock/${m.id}.json`+(((window.CATV||{}).mk||{})[m.id]?'?v='+CATV.mk[m.id]:'')).then(JSON.parse),needMock(),LIBS]);if(location.hash.slice(1)!=='mock-'+m.id)return;MOCK.page(main,m,bank,{md,esc})}
   catch(e){console.error(e);main.innerHTML='<div class="empty"><b>เปิดชุดข้อสอบไม่ได้</b><p class="foot">ลองรีเฟรชหน้า</p></div>'}
 }
+function parents(){
+  topbar('','หน้าแรก');setColor(null);main.style.setProperty('--c',STG.p.c);main.style.setProperty('--cbg',STG.p.bg);
+  main.innerHTML=`<div class="band"><span class="ic">${SVG_FAM.replace('currentColor','#fff')}</span><div><h1 class="title">มุมผู้ปกครอง</h1><p class="lead">ใช้เว็บนี้ช่วยลูกเรียนที่บ้าน ฟรี ไม่ต้องสมัคร</p></div></div>
+  <section class="mdoc"><h2>วิธีใช้กับลูก</h2><ol><li>หน้าแรกกดปุ่ม <b>ประถม</b> แล้วแตะชั้นที่ลูกเรียนอยู่ เว็บจะจำไว้ให้ครั้งต่อไป</li><li>ให้ลูกอ่านเนื้อหาและดูตัวอย่างก่อน แล้วค่อยทำแบบฝึกหัดท้ายบท</li><li>ทำผิดไม่เป็นไร กดดูวิธีทำแล้วลองข้อต่อไป</li><li>ลูกเล็ก (ป.1–ป.2) แนะนำให้นั่งทำด้วยกัน อ่านโจทย์ให้ฟังได้</li></ol>
+  <h2>ลูกควรทำอะไรได้ในแต่ละชั้น</h2><p class="foot">กำลังจัดทำ จะสรุปตามหลักสูตรแกนกลางให้อ่านง่าย ๆ ทีละชั้น</p>
+  <h2>เทคนิคช่วยสอนที่บ้าน</h2><p class="foot">กำลังจัดทำ</p></section>`;
+}
 function route(){
   if(!CAT)return;const h=location.hash.slice(1);main.onclick=null;filter=0;current=null;window.scrollTo(0,0);main.style.removeProperty('--c');main.style.removeProperty('--cbg');TRK.view(h);
   if(h==='support')return support(false);if(h==='feedback')return support(true);
-  if(h==='guide')return guide();if(h==='preview')return preview();
+  if(h==='guide')return guide();if(h==='parents')return parents();if(h==='preview')return preview();
   if(h.startsWith('mock-')){const m=(CAT.mocks||[]).find(x=>'mock-'+x.id===h&&!x.soon);if(m)return mockPage(m)}
   if(h.startsWith('ref-')){for(const x of CAT.subjects){if(h==='ref-'+x.id&&(x.refs||[]).length)return refList(x);for(const r of x.refs||[])if(h===`ref-${x.id}-${r.id}`)return refItem(x,r)}}
   const s=CAT.subjects.find(x=>x.id===h);if(s)return subject(s);
