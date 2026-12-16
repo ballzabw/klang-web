@@ -1,0 +1,916 @@
+{
+"id": "en-m2-exam",
+"title": "แนวข้อสอบภาษาอังกฤษ ม.2",
+"intro": "ข้อสอบปรนัย 4 ตัวเลือก 64 ข้อ ครอบคลุมทั้ง 10 บทของ ม.2 และพาร์ท Reading (ประกาศและบทความ) · ข้อที่มีข้อความให้อ่าน อ่านทั้งหมดก่อนแล้วค่อยตอบ",
+"chs": [
+"People Around Me",
+"Present Perfect",
+"Passive Voice",
+"Labels & Guides",
+"News & Announcements",
+"Reading Charts",
+"Can I Help?",
+"Opinions",
+"Traditions",
+"School News",
+"Reading"
+],
+"q": [
+{
+"ch": 1,
+"t": "A: What does your brother look like? B: ___",
+"c": [
+"He likes football.",
+"He's tall and has short hair.",
+"He's very kind.",
+"He's fine, thanks."
+],
+"a": 1,
+"s": [
+"look like ถามรูปร่างหน้าตา"
+]
+},
+{
+"ch": 1,
+"t": "Which order is correct?",
+"c": [
+"a long black beautiful dress",
+"a black beautiful long dress",
+"a black long beautiful dress",
+"a beautiful long black dress"
+],
+"a": 3,
+"s": [
+"ความเห็น → ขนาด → สี"
+]
+},
+{
+"ch": 1,
+"t": "Nok always tells the truth. She is ___.",
+"c": [
+"honest",
+"funny",
+"lazy",
+"shy"
+],
+"a": 0,
+"s": [
+"บอกความจริงเสมอ = honest"
+]
+},
+{
+"ch": 1,
+"t": "My grandparents ___ in Lampang ten years ago.",
+"c": [
+"will live",
+"live",
+"lived",
+"are living"
+],
+"a": 2,
+"s": [
+"ten years ago → Past Simple"
+]
+},
+{
+"ch": 1,
+"t": "A: I love your new haircut! B: ___",
+"c": [
+"Thanks! That's kind of you.",
+"I'm sorry.",
+"You're welcome.",
+"Not at all."
+],
+"a": 0,
+"s": [
+"ตอบรับคำชม"
+]
+},
+{
+"ch": 1,
+"t": "A: What is your teacher like? B: ___",
+"c": [
+"She likes coffee.",
+"She's from Canada.",
+"She's 30.",
+"She's friendly and patient."
+],
+"a": 3,
+"s": [
+"be like ถามนิสัย"
+]
+},
+{
+"ch": 2,
+"t": "I have lived in this house ___ 2015.",
+"c": [
+"for",
+"since",
+"ago",
+"in"
+],
+"a": 1,
+"s": [
+"2015 เป็นจุดเริ่ม ใช้ since"
+]
+},
+{
+"ch": 2,
+"t": "___ you ever ___ a horse?",
+"c": [
+"Have / ridden",
+"Have / rode",
+"Do / ride",
+"Did / ride"
+],
+"a": 0,
+"s": [
+"ever + Present Perfect: have + V3"
+]
+},
+{
+"ch": 2,
+"t": "She ___ to Japan three times.",
+"c": [
+"was",
+"has go",
+"has been",
+"have been"
+],
+"a": 2,
+"s": [
+"She + has + V3 (been)"
+]
+},
+{
+"ch": 2,
+"t": "We ___ the film last night.",
+"c": [
+"see",
+"have seen",
+"saw",
+"have saw"
+],
+"a": 2,
+"s": [
+"last night → Past Simple"
+]
+},
+{
+"ch": 2,
+"t": "Has Tom finished his homework ___?",
+"c": [
+"already",
+"yet",
+"since",
+"ago"
+],
+"a": 1,
+"s": [
+"คำถามใช้ yet ท้ายประโยค"
+]
+},
+{
+"ch": 2,
+"t": "Mom isn't here. She has ___ to the market.",
+"c": [
+"been",
+"gone",
+"went",
+"go"
+],
+"a": 1,
+"s": [
+"ยังไม่กลับ = has gone"
+]
+},
+{
+"ch": 3,
+"t": "English ___ in many countries.",
+"c": [
+"spoke",
+"speaks",
+"is spoken",
+"is speaking"
+],
+"a": 2,
+"s": [
+"Passive: is + V3"
+]
+},
+{
+"ch": 3,
+"t": "These toys ___ in China.",
+"c": [
+"made",
+"is made",
+"are made",
+"are making"
+],
+"a": 2,
+"s": [
+"toys พหูพจน์ + are + V3"
+]
+},
+{
+"ch": 3,
+"t": "Paper is made ___ wood.",
+"c": [
+"of",
+"from",
+"in",
+"by"
+],
+"a": 1,
+"s": [
+"ไม้เปลี่ยนรูปเป็นกระดาษ = made from"
+]
+},
+{
+"ch": 3,
+"t": "The Mona Lisa ___ by Leonardo da Vinci.",
+"c": [
+"is painting",
+"paints",
+"painted",
+"was painted"
+],
+"a": 3,
+"s": [
+"อดีต + Passive = was + V3"
+]
+},
+{
+"ch": 3,
+"t": "Wash the vegetables ___ you cook them.",
+"c": [
+"so",
+"after",
+"before",
+"because"
+],
+"a": 2,
+"s": [
+"ล้างก่อนทำอาหาร"
+]
+},
+{
+"ch": 3,
+"t": "My bike ___ last night. I can't find it.",
+"c": [
+"is stealing",
+"has stolen",
+"stole",
+"was stolen"
+],
+"a": 3,
+"s": [
+"จักรยานถูกขโมย = was stolen"
+]
+},
+{
+"ch": 4,
+"t": "You ___ smoke in the hospital. It's not allowed.",
+"c": [
+"mustn't",
+"don't have to",
+"should",
+"have to"
+],
+"a": 0,
+"s": [
+"ข้อห้าม = mustn't"
+]
+},
+{
+"ch": 4,
+"t": "Tomorrow is Sunday, so I ___ wear my uniform.",
+"c": [
+"must",
+"should",
+"mustn't",
+"don't have to"
+],
+"a": 3,
+"s": [
+"ไม่จำเป็นต้อง = don't have to"
+]
+},
+{
+"ch": 4,
+"t": "A: I have a sore throat. B: You ___ drink warm water.",
+"c": [
+"mustn't",
+"don't",
+"should",
+"shouldn't"
+],
+"a": 2,
+"s": [
+"แนะนำ = should"
+]
+},
+{
+"ch": 4,
+"t": "\"Take 1 tablet twice a day after meals.\" How many tablets a day?",
+"c": [
+"3",
+"4",
+"1",
+"2"
+],
+"a": 3,
+"s": [
+"1 เม็ด × 2 ครั้ง = 2 เม็ด"
+]
+},
+{
+"ch": 4,
+"t": "\"Store below 25 °C\" means ___.",
+"c": [
+"กิน 25 เม็ด",
+"เก็บในที่อุณหภูมิต่ำกว่า 25 °C",
+"อุ่นให้ร้อน 25 °C",
+"ใช้ก่อน 25 วัน"
+],
+"a": 1,
+"s": [
+"store below = เก็บที่ต่ำกว่า"
+]
+},
+{
+"ch": 4,
+"t": "She ___ get up early because her school starts at 7.",
+"c": [
+"must to",
+"should to",
+"has to",
+"have to"
+],
+"a": 2,
+"s": [
+"She + has to + V1"
+]
+},
+{
+"ch": 5,
+"t": "Which word has stress on the 2nd syllable?",
+"c": [
+"banana",
+"window",
+"happy",
+"teacher"
+],
+"a": 0,
+"s": [
+"ba-NA-na"
+]
+},
+{
+"ch": 5,
+"t": "Headline: \"Floods Hit Northern Villages\" means ___.",
+"c": [
+"น้ำท่วมหมู่บ้านทางภาคเหนือแล้ว",
+"หมู่บ้านทางเหนือไม่มีน้ำ",
+"หมู่บ้านทางเหนือสร้างเขื่อน",
+"น้ำท่วมจะมาถึงหมู่บ้าน"
+],
+"a": 0,
+"s": [
+"หัวข่าวใช้ Present Simple แทนเหตุการณ์ที่เกิดแล้ว"
+]
+},
+{
+"ch": 5,
+"t": "\"Main idea\" is ___.",
+"c": [
+"a new word",
+"the title only",
+"the last sentence",
+"the most important point of a text"
+],
+"a": 3,
+"s": [
+"main idea = ใจความสำคัญ"
+]
+},
+{
+"ch": 5,
+"t": "Which question has a FALLING tone?",
+"c": [
+"Can you swim?",
+"Are you tired?",
+"Is it raining?",
+"What time is it?"
+],
+"a": 3,
+"s": [
+"คำถาม Wh- เสียงลง"
+]
+},
+{
+"ch": 5,
+"t": "A good announcement should tell ___.",
+"c": [
+"what, when and where",
+"only the date",
+"only a joke",
+"the writer's age"
+],
+"a": 0,
+"s": [
+"ประกาศต้องมีข้อมูลสำคัญครบ"
+]
+},
+{
+"ch": 6,
+"t": "Sales went from 100 to 300. Sales ___.",
+"c": [
+"decreased",
+"increased",
+"remained stable",
+"fell"
+],
+"a": 1,
+"s": [
+"เพิ่มขึ้น = increased"
+]
+},
+{
+"ch": 6,
+"t": "25% is the same as ___.",
+"c": [
+"a third",
+"a quarter",
+"three quarters",
+"a half"
+],
+"a": 1,
+"s": [
+"25% = ¼"
+]
+},
+{
+"ch": 6,
+"t": "45% of students like football. Which sentence is correct?",
+"c": [
+"All students like football.",
+"Most students like football.",
+"The majority like football.",
+"Less than half of the students like football."
+],
+"a": 3,
+"s": [
+"45% < 50%"
+]
+},
+{
+"ch": 6,
+"t": "The price was 50 baht in 2024 and 50 baht in 2025. It ___.",
+"c": [
+"remained stable",
+"dropped",
+"doubled",
+"rose sharply"
+],
+"a": 0,
+"s": [
+"ราคาไม่เปลี่ยน"
+]
+},
+{
+"ch": 6,
+"t": "___ it was cheap, nobody bought it.",
+"c": [
+"However",
+"Although",
+"But",
+"So"
+],
+"a": 1,
+"s": [
+"although เชื่อมสองประโยค"
+]
+},
+{
+"ch": 6,
+"t": "40 is ___ 20.",
+"c": [
+"twice as much as",
+"the same as",
+"a quarter of",
+"half of"
+],
+"a": 0,
+"s": [
+"40 = 2 × 20"
+]
+},
+{
+"ch": 7,
+"t": "Which is the MOST polite?",
+"c": [
+"Close the door.",
+"Can you close the door?",
+"Would you mind closing the door?",
+"Door!"
+],
+"a": 2,
+"s": [
+"Would you mind + V-ing สุภาพที่สุด"
+]
+},
+{
+"ch": 7,
+"t": "A: Would you mind waiting a moment? B: ___ (ยินดี)",
+"c": [
+"Not at all.",
+"Yes, I mind.",
+"I'm afraid so.",
+"Yes, I would."
+],
+"a": 0,
+"s": [
+"ยินดี = ไม่ขัดข้อง"
+]
+},
+{
+"ch": 7,
+"t": "Would you mind ___ me your pen?",
+"c": [
+"lend",
+"lending",
+"to lend",
+"lent"
+],
+"a": 1,
+"s": [
+"mind + V-ing"
+]
+},
+{
+"ch": 7,
+"t": "A: Shall I carry this bag for you? B: ___",
+"c": [
+"No, you mind.",
+"Of course not, please.",
+"Yes, please. That's kind of you.",
+"Yes, I shall."
+],
+"a": 2,
+"s": [
+"ตอบรับคำเสนอ"
+]
+},
+{
+"ch": 7,
+"t": "\"I'm afraid the shop is closed.\" The speaker is ___.",
+"c": [
+"angry",
+"scared of the shop",
+"giving bad news politely",
+"happy"
+],
+"a": 2,
+"s": [
+"I'm afraid … ใช้บอกข่าวไม่ดีอย่างสุภาพ"
+]
+},
+{
+"ch": 7,
+"t": "A: Could you help me with this box? B: ___",
+"c": [
+"Never mind.",
+"Congratulations.",
+"Sure, no problem.",
+"You're welcome."
+],
+"a": 2,
+"s": [
+"ตอบรับคำขอร้อง"
+]
+},
+{
+"ch": 8,
+"t": "Your friend won a scholarship. You say: ___",
+"c": [
+"I'm sorry to hear that.",
+"Congratulations! I'm so happy for you.",
+"I have no idea.",
+"That's too bad."
+],
+"a": 1,
+"s": [
+"แสดงความยินดี"
+]
+},
+{
+"ch": 8,
+"t": "We didn't go out ___ the rain.",
+"c": [
+"because",
+"because of",
+"so",
+"such as"
+],
+"a": 1,
+"s": [
+"the rain เป็นคำนาม ใช้ because of"
+]
+},
+{
+"ch": 8,
+"t": "I like sports ___ badminton and swimming.",
+"c": [
+"because",
+"so",
+"for",
+"such as"
+],
+"a": 3,
+"s": [
+"ยกตัวอย่างในประโยค"
+]
+},
+{
+"ch": 8,
+"t": "A: Schools should start at 9. B: ___ (polite disagreement)",
+"c": [
+"I see what you mean, but it's too late for some parents.",
+"No way!",
+"That's stupid.",
+"You're wrong."
+],
+"a": 0,
+"s": [
+"ไม่เห็นด้วยอย่างสุภาพ"
+]
+},
+{
+"ch": 8,
+"t": "It was very cold, ___ I wore a jacket.",
+"c": [
+"for example",
+"because",
+"so",
+"although"
+],
+"a": 2,
+"s": [
+"ประโยคหลังเป็นผล"
+]
+},
+{
+"ch": 8,
+"t": "In an OREO paragraph, \"E\" stands for ___.",
+"c": [
+"Easy",
+"English",
+"Ending",
+"Example"
+],
+"a": 3,
+"s": [
+"Opinion – Reason – Example – Opinion"
+]
+},
+{
+"ch": 9,
+"t": "Halloween is on ___.",
+"c": [
+"14 February",
+"1 January",
+"25 December",
+"31 October"
+],
+"a": 3,
+"s": [
+"Halloween = 31 October"
+]
+},
+{
+"ch": 9,
+"t": "Christmas ___ on 25 December.",
+"c": [
+"is celebrated",
+"celebrating",
+"are celebrated",
+"celebrates"
+],
+"a": 0,
+"s": [
+"Passive เอกพจน์"
+]
+},
+{
+"ch": 9,
+"t": "In the UK, people shake hands, ___ Thai people wai.",
+"c": [
+"so",
+"such as",
+"while",
+"because"
+],
+"a": 2,
+"s": [
+"while แสดงความต่าง"
+]
+},
+{
+"ch": 9,
+"t": "\"หนังสือห้าเล่ม\" in English is ___.",
+"c": [
+"book five",
+"five book",
+"five books",
+"books five"
+],
+"a": 2,
+"s": [
+"จำนวนหน้านาม + เติม s"
+]
+},
+{
+"ch": 9,
+"t": "Why are houses cleaned before Chinese New Year?",
+"c": [
+"to sell them",
+"because of the rain",
+"to welcome teachers",
+"to sweep away bad luck"
+],
+"a": 3,
+"s": [
+"ทำความสะอาดเพื่อปัดเป่าโชคร้าย"
+]
+},
+{
+"ch": 10,
+"t": "A good slogan is ___.",
+"c": [
+"short and easy to remember",
+"only numbers",
+"in small letters",
+"long and difficult"
+],
+"a": 0,
+"s": [
+"สโลแกนต้องสั้น จำง่าย"
+]
+},
+{
+"ch": 10,
+"t": "\"A programmer ___ computer code.\"",
+"c": [
+"cooks",
+"writes",
+"flies",
+"teaches"
+],
+"a": 1,
+"s": [
+"programmer เขียนโค้ด"
+]
+},
+{
+"ch": 10,
+"t": "When you summarise, you should ___.",
+"c": [
+"use your own words",
+"add new facts",
+"make it longer",
+"copy every sentence"
+],
+"a": 0,
+"s": [
+"สรุปด้วยคำของตัวเอง"
+]
+},
+{
+"ch": 10,
+"t": "The new gym ___ next month.",
+"c": [
+"will be opened",
+"opened",
+"is opening by",
+"will open"
+],
+"a": 0,
+"s": [
+"โรงยิมถูกเปิด (Passive อนาคต)"
+]
+},
+{
+"ch": 10,
+"t": "\"Reduce, Reuse, Recycle\" is a slogan about ___.",
+"c": [
+"the environment",
+"sports",
+"food",
+"music"
+],
+"a": 0,
+"s": [
+"เกี่ยวกับสิ่งแวดล้อม"
+]
+},
+{
+"ch": 11,
+"t": "> **Read the notice.** 📚 **LIBRARY NOTICE** — From 1 to 14 March, the school library will be closed for repairs. During this time, students can borrow books from the reading corner in Building 2 (Room 205), 12:00–1:00 p.m. only. Books borrowed in February must be returned by 28 February. Late books will be charged 2 baht per day. Thank you for your understanding.\n\nWhy will the library be closed?",
+"c": [
+"for a holiday",
+"for repairs",
+"because of a flood",
+"for a book fair"
+],
+"a": 1,
+"s": [
+"closed for repairs"
+]
+},
+{
+"ch": 11,
+"t": "> **Read the notice.** 📚 **LIBRARY NOTICE** — From 1 to 14 March, the school library will be closed for repairs. During this time, students can borrow books from the reading corner in Building 2 (Room 205), 12:00–1:00 p.m. only. Books borrowed in February must be returned by 28 February. Late books will be charged 2 baht per day. Thank you for your understanding.\n\nWhere can students borrow books from 1 to 14 March?",
+"c": [
+"the school library",
+"Room 205 in Building 2",
+"the teachers' room",
+"online only"
+],
+"a": 1,
+"s": [
+"the reading corner in Building 2 (Room 205)"
+]
+},
+{
+"ch": 11,
+"t": "> **Read the notice.** 📚 **LIBRARY NOTICE** — From 1 to 14 March, the school library will be closed for repairs. During this time, students can borrow books from the reading corner in Building 2 (Room 205), 12:00–1:00 p.m. only. Books borrowed in February must be returned by 28 February. Late books will be charged 2 baht per day. Thank you for your understanding.\n\nA student returns a February book on 3 March. How much must he pay?",
+"c": [
+"nothing",
+"2 baht",
+"4 baht",
+"6 baht"
+],
+"a": 3,
+"s": [
+"ต้องคืนภายใน 28 ก.พ. คืน 3 มี.ค. ช้า 3 วัน × 2 บาท = 6 บาท"
+]
+},
+{
+"ch": 11,
+"t": "> **Read the article.** Do teenagers need more sleep? Doctors say people aged 13–18 need 8 to 10 hours of sleep every night. However, a survey of 500 Thai students found that 65% sleep less than 7 hours. The main reason is using phones late at night. Lack of sleep can make students tired, unable to focus and more likely to get sick. Experts suggest turning off screens one hour before bed and going to bed at the same time every day.\n\nHow much sleep do teenagers need?",
+"c": [
+"12 hours",
+"less than 7 hours",
+"8–10 hours",
+"5–6 hours"
+],
+"a": 2,
+"s": [
+"need 8 to 10 hours"
+]
+},
+{
+"ch": 11,
+"t": "> **Read the article.** Do teenagers need more sleep? Doctors say people aged 13–18 need 8 to 10 hours of sleep every night. However, a survey of 500 Thai students found that 65% sleep less than 7 hours. The main reason is using phones late at night. Lack of sleep can make students tired, unable to focus and more likely to get sick. Experts suggest turning off screens one hour before bed and going to bed at the same time every day.\n\nAbout how many students in the survey sleep less than 7 hours?",
+"c": [
+"500",
+"135",
+"65",
+"325"
+],
+"a": 3,
+"s": [
+"65% ของ 500 = 325"
+]
+},
+{
+"ch": 11,
+"t": "> **Read the article.** Do teenagers need more sleep? Doctors say people aged 13–18 need 8 to 10 hours of sleep every night. However, a survey of 500 Thai students found that 65% sleep less than 7 hours. The main reason is using phones late at night. Lack of sleep can make students tired, unable to focus and more likely to get sick. Experts suggest turning off screens one hour before bed and going to bed at the same time every day.\n\nWhat is the main idea of the article?",
+"c": [
+"Doctors sleep 10 hours.",
+"Students should study at night.",
+"Phones are expensive.",
+"Many teenagers don't get enough sleep, and this can harm them."
+],
+"a": 3,
+"s": [
+"ทั้งเรื่องพูดถึงวัยรุ่นนอนไม่พอและผลเสีย"
+]
+},
+{
+"ch": 11,
+"t": "> **Read the article.** Do teenagers need more sleep? Doctors say people aged 13–18 need 8 to 10 hours of sleep every night. However, a survey of 500 Thai students found that 65% sleep less than 7 hours. The main reason is using phones late at night. Lack of sleep can make students tired, unable to focus and more likely to get sick. Experts suggest turning off screens one hour before bed and going to bed at the same time every day.\n\nWhich advice is given by experts?",
+"c": [
+"Use your phone in bed.",
+"Turn off screens one hour before bed.",
+"Sleep at different times.",
+"Drink coffee at night."
+],
+"a": 1,
+"s": [
+"turning off screens one hour before bed"
+]
+}
+]
+}

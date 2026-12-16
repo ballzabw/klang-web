@@ -1,0 +1,548 @@
+{
+"id": "en-m6-exam",
+"title": "แนวข้อสอบภาษาอังกฤษ ม.6",
+"intro": "ข้อสอบปรนัย 4 ตัวเลือก 38 ข้อ ครอบคลุมทั้ง 6 บทของ ม.6 และพาร์ท Reading (โฆษณาและบทความวิชาการ) แนวเดียวกับ TGAT / A-Level · ข้อที่มีข้อความให้อ่าน อ่านทั้งหมดก่อนแล้วค่อยตอบ",
+"chs": [
+"Non-fiction",
+"Fiction",
+"Paragraph Organization",
+"Global Issues",
+"Formal Writing",
+"Exam Strategies",
+"Reading"
+],
+"q": [
+{
+"ch": 1,
+"t": "A question that begins \"It can be inferred that …\" asks you to ___.",
+"c": [
+"copy a sentence from the text",
+"draw a conclusion supported by the text",
+"give your own opinion",
+"find a date"
+],
+"a": 1,
+"s": [
+"inference ต้องมีหลักฐานในบทความ"
+]
+},
+{
+"ch": 1,
+"t": "A writer who presents both advantages and disadvantages fairly has a(n) ___ tone.",
+"c": [
+"sarcastic",
+"objective",
+"angry",
+"humorous"
+],
+"a": 1,
+"s": [
+"นำเสนอทั้งสองด้าน = objective"
+]
+},
+{
+"ch": 1,
+"t": "The purpose of an advertisement is usually to ___.",
+"c": [
+"apologise",
+"entertain",
+"persuade",
+"criticise"
+],
+"a": 2,
+"s": [
+"โฆษณาโน้มน้าวให้ซื้อ"
+]
+},
+{
+"ch": 1,
+"t": "\"The author is concerned about water shortages.\" The author feels ___.",
+"c": [
+"happy",
+"worried",
+"bored",
+"proud"
+],
+"a": 1,
+"s": [
+"concerned = กังวล"
+]
+},
+{
+"ch": 1,
+"t": "Which question type asks what \"it\" refers to?",
+"c": [
+"reference",
+"purpose",
+"tone",
+"main idea"
+],
+"a": 0,
+"s": [
+"reference question"
+]
+},
+{
+"ch": 2,
+"t": "The person or animal that a story is mainly about is the ___.",
+"c": [
+"climax",
+"theme",
+"setting",
+"protagonist"
+],
+"a": 3,
+"s": [
+"protagonist = ตัวเอก"
+]
+},
+{
+"ch": 2,
+"t": "The time and place of a story is the ___.",
+"c": [
+"plot",
+"setting",
+"conflict",
+"symbol"
+],
+"a": 1,
+"s": [
+"setting = ฉาก"
+]
+},
+{
+"ch": 2,
+"t": "A character struggling to make a hard decision shows a conflict of ___.",
+"c": [
+"character vs nature",
+"character vs self",
+"character vs society",
+"no conflict"
+],
+"a": 1,
+"s": [
+"ความขัดแย้งภายในใจ"
+]
+},
+{
+"ch": 2,
+"t": "\"The wind whispered through the trees.\" This is an example of ___.",
+"c": [
+"foreshadowing",
+"simile",
+"personification",
+"fact"
+],
+"a": 2,
+"s": [
+"ให้ลมกระซิบเหมือนคน"
+]
+},
+{
+"ch": 2,
+"t": "The message or lesson of a story is its ___.",
+"c": [
+"narrator",
+"climax",
+"theme",
+"setting"
+],
+"a": 2,
+"s": [
+"theme = แก่นเรื่อง"
+]
+},
+{
+"ch": 3,
+"t": "Which sentence is most likely a topic sentence?",
+"c": [
+"They also help us relax.",
+"For example, she reads every night.",
+"However, it is expensive.",
+"Reading has many benefits for teenagers."
+],
+"a": 3,
+"s": [
+"กว้างที่สุด ไม่มีคำอ้างถึง"
+]
+},
+{
+"ch": 3,
+"t": "Exercise is good for the body. ___, it improves our mood.",
+"c": [
+"However",
+"In addition",
+"For example",
+"As a result"
+],
+"a": 1,
+"s": [
+"เพิ่มข้อดี"
+]
+},
+{
+"ch": 3,
+"t": "The bridge was closed. ___, traffic was very heavy.",
+"c": [
+"As a result",
+"Although",
+"For instance",
+"Moreover"
+],
+"a": 0,
+"s": [
+"ผลลัพธ์"
+]
+},
+{
+"ch": 3,
+"t": "Every year, thousands of trees ___ down for paper.",
+"c": [
+"cutting",
+"have cut",
+"cut",
+"are cut"
+],
+"a": 3,
+"s": [
+"Passive พหูพจน์"
+]
+},
+{
+"ch": 3,
+"t": "The new policy had a positive ___ on the environment.",
+"c": [
+"effect",
+"effective",
+"effectively",
+"affect"
+],
+"a": 0,
+"s": [
+"หลัง a positive ต้องเป็นคำนาม"
+]
+},
+{
+"ch": 4,
+"t": "\"Some people argue that AI will take all our jobs.\" This sentence introduces a ___.",
+"c": [
+"topic sentence",
+"definition",
+"conclusion",
+"counter-argument"
+],
+"a": 3,
+"s": [
+"นำเสนอความเห็นต่าง"
+]
+},
+{
+"ch": 4,
+"t": "Which is the most appropriate way to avoid overgeneralisation?",
+"c": [
+"Nobody reads books.",
+"Everyone hates homework.",
+"All teenagers use TikTok.",
+"Many teenagers use social media every day."
+],
+"a": 3,
+"s": [
+"ใช้ many แทนคำเหมารวม"
+]
+},
+{
+"ch": 4,
+"t": "\"Renewable energy\" includes ___.",
+"c": [
+"solar power",
+"natural gas",
+"coal",
+"oil"
+],
+"a": 0,
+"s": [
+"พลังงานแสงอาทิตย์หมุนเวียนได้"
+]
+},
+{
+"ch": 4,
+"t": "A: I think we should ban plastic bags. B: ___ They harm sea animals.",
+"c": [
+"That's wrong.",
+"Never mind.",
+"I couldn't agree more.",
+"I'm not so sure."
+],
+"a": 2,
+"s": [
+"ประโยคหลังสนับสนุน = เห็นด้วย"
+]
+},
+{
+"ch": 4,
+"t": "\"It is true that …, however …\" is used to ___.",
+"c": [
+"give an example",
+"accept a point and then argue against it",
+"end an essay",
+"ask a question"
+],
+"a": 1,
+"s": [
+"concession + rebuttal"
+]
+},
+{
+"ch": 5,
+"t": "Which is the best opening for a cover letter?",
+"c": [
+"Hi there, I want the job.",
+"I am writing to apply for the position of library assistant.",
+"Give me this job.",
+"What's up?"
+],
+"a": 1,
+"s": [
+"ประโยคเปิดทางการ"
+]
+},
+{
+"ch": 5,
+"t": "In a CV, information is usually listed in ___ order.",
+"c": [
+"random",
+"colour",
+"alphabetical",
+"reverse chronological"
+],
+"a": 3,
+"s": [
+"ใหม่ล่าสุดก่อน"
+]
+},
+{
+"ch": 5,
+"t": "\"Show, don't tell\" in a personal statement means ___.",
+"c": [
+"give real examples instead of just describing yourself",
+"write very short",
+"copy from friends",
+"use pictures"
+],
+"a": 0,
+"s": [
+"แสดงด้วยตัวอย่างจริง"
+]
+},
+{
+"ch": 5,
+"t": "\"Please reply at your earliest convenience.\" means ___.",
+"c": [
+"กรุณาตอบเมื่อสะดวกโดยเร็วที่สุด",
+"ไม่ต้องตอบ",
+"ตอบภายในหนึ่งปี",
+"กรุณาโทรมา"
+],
+"a": 0,
+"s": [
+"at your earliest convenience"
+]
+},
+{
+"ch": 5,
+"t": "Which email address is most suitable for a scholarship application?",
+"c": [
+"killer_gamer@…",
+"lol555@…",
+"sweetbaby2008@…",
+"nattapong.srisuk@…"
+],
+"a": 3,
+"s": [
+"ใช้ชื่อจริง"
+]
+},
+{
+"ch": 6,
+"t": "A: Sorry I'm late. B: ___ We haven't started yet.",
+"c": [
+"Don't worry about it.",
+"You should be sorry.",
+"Same here.",
+"Congratulations."
+],
+"a": 0,
+"s": [
+"ตอบรับคำขอโทษ"
+]
+},
+{
+"ch": 6,
+"t": "A: Would you mind closing the door? B: ___",
+"c": [
+"I don't.",
+"Yes, I would close it.",
+"Not at all.",
+"Yes, please."
+],
+"a": 2,
+"s": [
+"ยินดี = Not at all"
+]
+},
+{
+"ch": 6,
+"t": "A: Thanks for the ride! B: ___",
+"c": [
+"Pardon?",
+"My pleasure.",
+"Never mind.",
+"I'm sorry."
+],
+"a": 1,
+"s": [
+"ตอบรับคำขอบคุณ"
+]
+},
+{
+"ch": 6,
+"t": "A: Let's go hiking this weekend. B: ___ I've got a family event.",
+"c": [
+"Absolutely.",
+"Why not?",
+"Sounds great!",
+"Maybe some other time."
+],
+"a": 3,
+"s": [
+"ประโยคหลังเป็นเหตุผลปฏิเสธ"
+]
+},
+{
+"ch": 6,
+"t": "TGAT1 English has ___ questions in ___ minutes (per the lesson).",
+"c": [
+"40 / 60",
+"60 / 60",
+"80 / 90",
+"100 / 120"
+],
+"a": 1,
+"s": [
+"Speaking 30 + Reading 30, 60 นาที"
+]
+},
+{
+"ch": 7,
+"t": "> **Read the advertisement.** 🌏 **Global Youth Leaders Camp 2027** — Join 200 students from 15 countries for 10 days in Singapore! Activities include leadership workshops, a community service project and cultural visits. **Who:** students aged 16–18 with at least B1 English. **Cost:** US$1,500 (accommodation, meals and local transport included; flights not included). **Scholarships:** 20 full scholarships are available for students from Southeast Asia. Applicants must submit a 300-word essay and a teacher's recommendation. **Deadline:** 31 March.\n\nWho is eligible to apply?",
+"c": [
+"students aged 16–18 with at least B1 English",
+"university students only",
+"teachers",
+"anyone over 18"
+],
+"a": 0,
+"s": [
+"Who: students aged 16–18 with at least B1 English"
+]
+},
+{
+"ch": 7,
+"t": "> **Read the advertisement.** 🌏 **Global Youth Leaders Camp 2027** — Join 200 students from 15 countries for 10 days in Singapore! Activities include leadership workshops, a community service project and cultural visits. **Who:** students aged 16–18 with at least B1 English. **Cost:** US$1,500 (accommodation, meals and local transport included; flights not included). **Scholarships:** 20 full scholarships are available for students from Southeast Asia. Applicants must submit a 300-word essay and a teacher's recommendation. **Deadline:** 31 March.\n\nWhich cost is NOT included in the US$1,500?",
+"c": [
+"flights",
+"local transport",
+"meals",
+"accommodation"
+],
+"a": 0,
+"s": [
+"flights not included"
+]
+},
+{
+"ch": 7,
+"t": "> **Read the advertisement.** 🌏 **Global Youth Leaders Camp 2027** — Join 200 students from 15 countries for 10 days in Singapore! Activities include leadership workshops, a community service project and cultural visits. **Who:** students aged 16–18 with at least B1 English. **Cost:** US$1,500 (accommodation, meals and local transport included; flights not included). **Scholarships:** 20 full scholarships are available for students from Southeast Asia. Applicants must submit a 300-word essay and a teacher's recommendation. **Deadline:** 31 March.\n\nWhat must scholarship applicants submit?",
+"c": [
+"a test score from Singapore",
+"a video and a photo",
+"a 300-word essay and a teacher's recommendation",
+"only their passport"
+],
+"a": 2,
+"s": [
+"essay + recommendation"
+]
+},
+{
+"ch": 7,
+"t": "> **Read the passage.** For years, the idea that we only use 10 percent of our brains has appeared in films, advertisements and self-help books. The claim is attractive: if we could \"unlock\" the remaining 90 percent, we might become geniuses. Unfortunately, it is a myth. Brain-imaging studies show that we use virtually every part of the brain, and even simple tasks such as talking or walking involve many regions working together. Moreover, the brain uses around 20 percent of the body's energy despite making up only about 2 percent of its weight — it would make little biological sense for such an expensive organ to be 90 percent idle. So why does the myth survive? Psychologists suggest it offers hope: it tells us we have hidden potential. The truth, however, is arguably more inspiring. Our brains can change and grow through learning and practice throughout our lives, a quality known as neuroplasticity.\n\nWhat is the main idea of the passage?",
+"c": [
+"Walking is good for the brain.",
+"The brain uses 10 percent of its power.",
+"The \"10 percent of the brain\" idea is a myth, and the brain is fully used and able to change.",
+"Films are educational."
+],
+"a": 2,
+"s": [
+"ใจความทั้งเรื่อง"
+]
+},
+{
+"ch": 7,
+"t": "> **Read the passage.** For years, the idea that we only use 10 percent of our brains has appeared in films, advertisements and self-help books. The claim is attractive: if we could \"unlock\" the remaining 90 percent, we might become geniuses. Unfortunately, it is a myth. Brain-imaging studies show that we use virtually every part of the brain, and even simple tasks such as talking or walking involve many regions working together. Moreover, the brain uses around 20 percent of the body's energy despite making up only about 2 percent of its weight — it would make little biological sense for such an expensive organ to be 90 percent idle. So why does the myth survive? Psychologists suggest it offers hope: it tells us we have hidden potential. The truth, however, is arguably more inspiring. Our brains can change and grow through learning and practice throughout our lives, a quality known as neuroplasticity.\n\nWhy does the writer mention that the brain uses 20 percent of the body's energy?",
+"c": [
+"to describe walking",
+"to show that the brain is small",
+"to argue that an organ using so much energy is unlikely to be mostly unused",
+"to advertise a diet"
+],
+"a": 2,
+"s": [
+"evidence against the myth"
+]
+},
+{
+"ch": 7,
+"t": "> **Read the passage.** For years, the idea that we only use 10 percent of our brains has appeared in films, advertisements and self-help books. The claim is attractive: if we could \"unlock\" the remaining 90 percent, we might become geniuses. Unfortunately, it is a myth. Brain-imaging studies show that we use virtually every part of the brain, and even simple tasks such as talking or walking involve many regions working together. Moreover, the brain uses around 20 percent of the body's energy despite making up only about 2 percent of its weight — it would make little biological sense for such an expensive organ to be 90 percent idle. So why does the myth survive? Psychologists suggest it offers hope: it tells us we have hidden potential. The truth, however, is arguably more inspiring. Our brains can change and grow through learning and practice throughout our lives, a quality known as neuroplasticity.\n\nAccording to psychologists, why does the myth survive?",
+"c": [
+"It gives people hope of hidden potential.",
+"Doctors teach it.",
+"It is in textbooks.",
+"It is scientifically proven."
+],
+"a": 0,
+"s": [
+"it offers hope"
+]
+},
+{
+"ch": 7,
+"t": "> **Read the passage.** For years, the idea that we only use 10 percent of our brains has appeared in films, advertisements and self-help books. The claim is attractive: if we could \"unlock\" the remaining 90 percent, we might become geniuses. Unfortunately, it is a myth. Brain-imaging studies show that we use virtually every part of the brain, and even simple tasks such as talking or walking involve many regions working together. Moreover, the brain uses around 20 percent of the body's energy despite making up only about 2 percent of its weight — it would make little biological sense for such an expensive organ to be 90 percent idle. So why does the myth survive? Psychologists suggest it offers hope: it tells us we have hidden potential. The truth, however, is arguably more inspiring. Our brains can change and grow through learning and practice throughout our lives, a quality known as neuroplasticity.\n\nThe word \"idle\" is closest in meaning to ___.",
+"c": [
+"intelligent",
+"busy",
+"not being used",
+"expensive"
+],
+"a": 2,
+"s": [
+"context: 90 percent idle = ไม่ได้ทำงาน"
+]
+},
+{
+"ch": 7,
+"t": "> **Read the passage.** For years, the idea that we only use 10 percent of our brains has appeared in films, advertisements and self-help books. The claim is attractive: if we could \"unlock\" the remaining 90 percent, we might become geniuses. Unfortunately, it is a myth. Brain-imaging studies show that we use virtually every part of the brain, and even simple tasks such as talking or walking involve many regions working together. Moreover, the brain uses around 20 percent of the body's energy despite making up only about 2 percent of its weight — it would make little biological sense for such an expensive organ to be 90 percent idle. So why does the myth survive? Psychologists suggest it offers hope: it tells us we have hidden potential. The truth, however, is arguably more inspiring. Our brains can change and grow through learning and practice throughout our lives, a quality known as neuroplasticity.\n\nThe writer's attitude toward neuroplasticity is ___.",
+"c": [
+"angry",
+"negative",
+"doubtful",
+"positive"
+],
+"a": 3,
+"s": [
+"arguably more inspiring"
+]
+}
+]
+}

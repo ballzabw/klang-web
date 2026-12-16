@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>คลังความรู้ ม.1–ม.6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" onload="window.route&&route()">
+<style>
+/* VOICE: สงบ ชัด อ่านง่าย เหมือนตู้หนังสือที่จัดเป็นระเบียบ
+   IDEA: ประตูเข้าทีละชั้น วิชา → ชั้น → บท แต่ละวิชามีสีประจำตัว
+   PICTURE: การ์ดวิชาขนาดใหญ่พร้อมสัญลักษณ์ประจำวิชา
+   COLOUR/TYPE: พื้นขาว ตัวอักษรเข้ม สีประจำวิชา 5 สี / Anuphan + IBM Plex Sans Thai
+   LAYOUT: คอลัมน์เดียวกลางจอ ปุ่มกลับอยู่บนสุดทุกหน้า */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f171c);--panel:light-dark(#f3f5f6,#172229);--ink:light-dark(#16212a,#e8eef1);--mute:light-dark(#5b6b74,#9fb0b8);--line:light-dark(#e1e7ea,#26343c);--c:light-dark(#0b5d7a,#5cc3e0);--cbg:light-dark(#e6f1f5,#13303b);--hot:light-dark(#c8432b,#ff8a70);--hotbg:light-dark(#fcefec,#33201c);--ok:light-dark(#1f7a4a,#6fd39d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Anuphan,"IBM Plex Sans Thai",sans-serif;line-height:1.25;text-wrap:balance;margin:0}
+a{color:var(--c)}button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .in{max-width:980px;margin:0 auto;display:flex;gap:14px;align-items:center;padding:10px 18px;min-height:60px}
+.brand{font-family:Anuphan,"IBM Plex Sans Thai",sans-serif;font-weight:700;font-size:19px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px 0 12px;border-radius:99px;background:var(--panel);color:var(--ink);text-decoration:none;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60vw}
+.back:hover{background:var(--line)}
+.top .links{margin-left:auto;display:flex;gap:16px;font-size:14.5px;white-space:nowrap}
+.top .links a{color:var(--mute)}
+.page{max-width:980px;margin:0 auto;padding:clamp(24px,5vw,56px) 18px 90px}
+.crumb{font-size:14.5px;color:var(--mute);margin-bottom:6px}
+.crumb a{color:var(--mute)}
+.title{font-size:clamp(30px,5vw,46px);margin-bottom:8px}
+.lead{color:var(--mute);margin:0 0 28px;max-width:60ch}
+/* การ์ดวิชา */
+.subjects{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
+.card{display:flex;gap:16px;align-items:center;padding:20px;border-radius:18px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;transition:transform .15s,border-color .15s}
+.card:hover{border-color:var(--c);transform:translateY(-2px)}
+.card .ic{flex:none;width:64px;height:64px;border-radius:16px;background:var(--c);display:grid;place-items:center}
+.card .ic svg{width:36px;height:36px}
+.card h2{font-size:22px}
+.card .meta{display:block;font-size:14px;color:var(--mute);margin-top:2px}
+.bar{display:block;height:6px;background:var(--panel);border-radius:99px;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--c)}
+/* การ์ดชั้นเรียน */
+.grades{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:14px}
+.grade{padding:22px 20px;border-radius:18px;background:var(--cbg);color:var(--ink);text-decoration:none;border:1px solid transparent}
+.grade:hover{border-color:var(--c)}
+.grade b{display:block;font-family:Anuphan,"IBM Plex Sans Thai",sans-serif;font-size:34px;line-height:1.1;color:var(--c)}
+.grade span{font-size:14px;color:var(--mute)}
+/* รายชื่อบท */
+.chs{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.chs a{display:flex;gap:16px;align-items:center;padding:16px 6px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;min-height:64px}
+.chs a:hover{background:var(--panel)}
+.chs .no{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--cbg);color:var(--c);font-weight:600}
+.chs .t{flex:1;font-size:17px}
+.chs .st{font-size:13px;white-space:nowrap;color:var(--mute)}
+.chs .ready .st{color:var(--ok);font-weight:600}
+.chs .soon .t{color:var(--mute)}
+/* หน้าบท */
+.hero{border-radius:22px;background:var(--c);color:#fff;padding:clamp(22px,4vw,40px);margin-bottom:18px}
+.hero .crumb{color:rgba(255,255,255,.85);margin:0}
+.hero h1{font-size:clamp(30px,5vw,44px);margin:6px 0 10px}
+.hero p{margin:0;max-width:62ch;opacity:.95}
+.toc{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px}
+.toc a{flex:none;text-decoration:none;font-size:14px;padding:6px 14px;border-radius:99px;background:var(--panel);color:var(--ink)}
+.topic{padding-top:36px;margin-top:28px;border-top:1px solid var(--line);scroll-margin-top:76px}
+.topic>h2{font-size:clamp(24px,3.4vw,30px);margin-bottom:14px}.topic .num{color:var(--c);margin-right:8px}
+.md p{margin:0 0 12px}.md ul,.md ol{margin:0 0 12px;padding-left:22px}
+.md .katex-display,.md math[display=block]{background:var(--panel);padding:12px 18px;border-radius:12px;margin:14px 0;overflow-x:auto;overflow-y:hidden}
+.md table{border-collapse:collapse;margin:12px 0;display:block;overflow-x:auto}.md td,.md th{border:1px solid var(--line);padding:6px 12px;text-align:left}
+.md code{background:var(--panel);padding:1px 6px;border-radius:6px;font-size:.92em}
+.md pre{background:var(--panel);padding:12px 16px;border-radius:12px;overflow-x:auto}.md pre code{background:none;padding:0}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:18px 0}
+.box{border-radius:14px;padding:16px 20px;background:var(--panel)}
+.box>h4{font-size:15px;margin-bottom:6px;color:var(--c)}
+.box .md>:last-child{margin-bottom:0}
+.ex{margin:20px 0;padding:16px 20px;border-radius:14px;border:1px solid var(--line)}
+.ex .lab{font-weight:600;font-size:14px;color:var(--c);margin-bottom:4px}
+.ans{font-weight:600}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 6px}
+.filters button{min-height:40px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.filters button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.prog{font-size:14px;color:var(--mute);margin-top:6px}.prog .bar i{background:var(--ok)}
+.pb{border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-top:12px;scroll-margin-top:76px}
+.pb.hot{border-color:var(--hot)}
+.pb .head{display:flex;gap:10px;align-items:baseline}.pb .n{font-family:Anuphan,"IBM Plex Sans Thai",sans-serif;font-weight:700;font-size:19px}
+.lv{font-size:12.5px;padding:2px 10px;border-radius:99px;background:var(--panel);white-space:nowrap}.lv.l4{background:var(--hotbg);color:var(--hot);font-weight:600}
+.q{margin:6px 0 10px}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.acts button{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.acts button.done{background:var(--ok);color:#fff;border-color:var(--ok)}
+.sol{margin-top:12px;padding:12px 16px;border-radius:12px;background:var(--panel)}.sol[hidden]{display:none}
+.fig svg{max-width:420px;width:100%;height:auto;display:block;margin:8px 0;--main:var(--c);--mainbg:var(--cbg)}
+.next{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:48px;padding-top:24px;border-top:1px solid var(--line)}
+.next a{min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:12px;background:var(--panel);color:var(--ink);text-decoration:none}
+.empty{padding:28px;border-radius:18px;background:var(--panel)}
+.foot{color:var(--mute);font-size:14px}
+.pv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:1px solid var(--line)}
+.pv textarea{width:100%;min-height:75vh;border:0;border-right:1px solid var(--line);padding:18px;background:var(--panel);color:var(--ink);font:14px/1.6 ui-monospace,Menlo,monospace;resize:none}
+.pv .out{overflow:auto;max-height:80vh;padding:20px}
+@media(max-width:800px){.pv{grid-template-columns:minmax(0,1fr)}.pv textarea{min-height:40vh;border-right:0;border-bottom:1px solid var(--line)}}
+@media(max-width:600px){.top .links{gap:0}.card .ic{width:52px;height:52px}.chs .st{display:none}.chs .ready .st{display:inline}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+
+/* ===== สีสัน ===== */
+:root{--l1:light-dark(#1f8a4c,#6fd39d);--l1bg:light-dark(#e4f5ea,#16301f);--l2:light-dark(#1f63c6,#8db8ff);--l2bg:light-dark(#e6effc,#172540);--l3:light-dark(#c46a00,#ffb35c);--l3bg:light-dark(#fdf0de,#352612);--l4:light-dark(#c8352b,#ff8a7a);--l4bg:light-dark(#fde8e6,#3a1c19);--tip:light-dark(#a66a00,#ffc85c);--tipbg:light-dark(#fff5d6,#33290f);--exp:light-dark(#3157b8,#9db5ff);--expbg:light-dark(#ebf0fd,#1a2340)}
+.ribbon{display:flex;gap:6px;margin:0 0 26px}.ribbon i{height:8px;flex:1;border-radius:99px}
+.card{background:var(--cbg);border-color:transparent}
+.card:hover{border-color:var(--c);box-shadow:0 8px 24px -12px var(--c)}
+.card .ic{box-shadow:0 6px 16px -8px var(--c)}
+.band{border-radius:22px;background:var(--c);color:#fff;padding:clamp(22px,4vw,36px);margin-bottom:22px;display:flex;gap:20px;align-items:center;position:relative;overflow:hidden}
+.band .ic{flex:none;width:72px;height:72px;border-radius:18px;background:rgba(255,255,255,.18);display:grid;place-items:center}.band .ic svg{width:42px;height:42px}
+.band .title{color:#fff;margin:0}.band .crumb,.band .crumb a{color:rgba(255,255,255,.85);margin:0}
+.band .lead{color:rgba(255,255,255,.9);margin:4px 0 0}.band .lead.wide{max-width:none}
+.band::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.08)}
+.grade{background:var(--c);color:#fff;box-shadow:0 8px 20px -14px var(--c)}
+.grade:nth-child(even){background:color-mix(in srgb,var(--c) 82%,#000)}
+.grade b{color:#fff}.grade span{color:rgba(255,255,255,.88)}
+.grade:hover{border-color:transparent;transform:translateY(-2px)}
+.chs .ready .no{background:var(--c);color:#fff}
+.chs a:hover{background:var(--cbg)}
+.topic .num{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:50%;background:var(--c);color:#fff;font-size:.8em;vertical-align:.12em;margin-right:10px}
+.box.goals{background:var(--cbg)}
+.box.explain{background:var(--expbg)}.box.explain>h4{color:var(--exp)}
+.box.tip{background:var(--tipbg)}.box.tip>h4{color:var(--tip)}
+.box>h4{display:flex;align-items:center;gap:8px}.box>h4::before{content:"";width:10px;height:10px;border-radius:3px;background:currentColor}
+.ex{border:0;border-left:5px solid var(--c);background:var(--cbg);border-radius:0 14px 14px 0}
+.toc a:hover{background:var(--cbg);color:var(--c)}
+.pb{border-top-width:5px}
+.pb.l1{border-top-color:var(--l1)}.pb.l2{border-top-color:var(--l2)}.pb.l3{border-top-color:var(--l3)}.pb.l4{border-color:var(--l4);background:var(--l4bg)}
+.lv.l1{background:var(--l1bg);color:var(--l1)}.lv.l2{background:var(--l2bg);color:var(--l2)}.lv.l3{background:var(--l3bg);color:var(--l3)}.lv.l4{background:var(--l4);color:#fff}
+.lv{font-weight:600}
+.filters button.f1{color:var(--l1);border-color:var(--l1bg)}.filters button.f2{color:var(--l2);border-color:var(--l2bg)}.filters button.f3{color:var(--l3);border-color:var(--l3bg)}.filters button.f4{color:var(--l4);border-color:var(--l4bg)}
+.filters button.f1.on{background:var(--l1);border-color:var(--l1);color:#fff}.filters button.f2.on{background:var(--l2);border-color:var(--l2);color:#fff}.filters button.f3.on{background:var(--l3);border-color:var(--l3);color:#fff}.filters button.f4.on{background:var(--l4);border-color:var(--l4);color:#fff}
+.prog .bar{height:10px}.prog .bar i{background:linear-gradient(90deg,var(--l1),var(--l2))}
+.acts button[data-ans]{border-color:var(--c);color:var(--c)}
+@media(max-width:600px){.band .ic{width:56px;height:56px}.band .ic svg{width:32px;height:32px}}
+
+/* ===== แล็บจำลองและรูปประกอบ ===== */
+.sim{margin:24px 0;border:2px solid var(--c);border-radius:18px;padding:16px 18px;background:var(--bg)}
+.simhead b{display:block;color:var(--c);font-family:Anuphan,"IBM Plex Sans Thai",sans-serif;font-size:18px}.simhead span{font-size:14px;color:var(--mute);display:block;line-height:1.5}
+.simgrid{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:16px;margin-top:12px;align-items:start}
+.sl{display:block;font-size:14px;margin-bottom:6px}.sl span{display:block}.sl input[type=range]{width:100%;accent-color:var(--c);height:30px;margin:0}
+.sl input[type=number],.sl select{font:inherit;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:40px;width:100%}
+.sim .acts{margin-top:8px}.sim .acts button{border-color:var(--c);color:var(--c);font-weight:600}
+.stage canvas{width:100%;display:block;background:var(--panel);border-radius:12px}
+.read{font-size:14px;margin-top:8px;color:var(--mute);line-height:1.6}.read b{color:var(--ink)}
+.simtab{border-collapse:collapse;font-size:14px;margin-top:12px;width:100%}.simtab td,.simtab th{border:1px solid var(--line);padding:4px 8px;text-align:right}.simtab td:first-child,.simtab th:first-child{text-align:left}
+.simextra .foot{margin:6px 0 0}
+.md img{display:block;max-width:min(100%,460px);width:100%;height:auto;margin:10px 0;border-radius:12px;background:#fff;border:1px solid var(--line)}
+@media(max-width:720px){.simgrid{grid-template-columns:minmax(0,1fr)}}
+
+/* ===== มาตรฐานใหม่: สีสัน ===== */
+body{background:light-dark(#fbfcfe,#0f171c)}
+.topic>h2{position:relative;isolation:isolate;display:inline-block;padding:14px 30px 14px 22px;margin:18px 0 18px 6px;background:var(--cbg);border-radius:46px;font-size:clamp(22px,3vw,28px)}
+.topic>h2::before,.topic>h2::after{content:"";position:absolute;z-index:-1;border-radius:50%;background:var(--cbg)}
+.topic>h2::before{width:52px;height:52px;top:-18px;left:34px}.topic>h2::after{width:34px;height:34px;top:-10px;left:78px}
+.topic>h2 .num{width:1.6em;height:1.6em}
+mark{color:inherit;padding:0 .2em;margin:0 -.05em;border-radius:.35em .25em .4em .2em;background:linear-gradient(104deg,transparent .4em,var(--hl) .5em,var(--hl) calc(100% - .5em),transparent calc(100% - .4em));-webkit-box-decoration-break:clone;box-decoration-break:clone}
+mark.h0{--hl:light-dark(#fff17699,#a1620766)}mark.h1{--hl:light-dark(#86efac99,#15803d66)}mark.h2{--hl:light-dark(#f9a8d499,#be185d66)}mark.h3{--hl:light-dark(#7dd3fc99,#0369a166)}
+.box>h4::before{display:none}.box>h4 svg{width:20px;height:20px;flex:none}
+.box.tip{position:relative;padding-left:86px;background:light-dark(#fff8db,#33290f)}
+.box.tip::before{content:"";position:absolute;left:12px;top:14px;width:62px;height:62px;background:url(img/robot-head.svg) center/contain no-repeat}
+.box.tip>h4{color:light-dark(#b45309,#ffc85c)}
+.box.explain{background:light-dark(#e8f0ff,#1a2340)}.box.explain>h4{color:light-dark(#3157b8,#9db5ff)}
+.box.goals{background:linear-gradient(120deg,var(--cbg),light-dark(#fff8db,#2a2412))}
+.ex{background:light-dark(#ffffff,#141f26);border:2px dashed var(--c);border-left:6px solid var(--c);border-radius:16px}
+.ex .lab{display:inline-flex;align-items:center;gap:6px;background:var(--c);color:#fff;padding:2px 12px;border-radius:99px}
+.ex .lab svg{width:16px;height:16px}
+.ex .think{margin-top:10px;min-height:42px;padding:0 16px;border-radius:12px;border:0;background:light-dark(#fef3c7,#3a2e10);color:light-dark(#92400e,#fcd34d);font-weight:600}
+.ex .solbox[hidden]{display:none}
+.hero{position:relative;overflow:hidden;background:radial-gradient(circle at 85% 20%,rgba(255,255,255,.18) 0 70px,transparent 71px),radial-gradient(circle at 70% 110%,rgba(255,255,255,.12) 0 90px,transparent 91px),var(--c)}
+.hero.withbot{padding-right:clamp(22px,22vw,200px)}
+.hero .bot{position:absolute;right:18px;bottom:-6px;width:clamp(90px,16vw,150px);filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}
+.hero .say{display:inline-block;margin-top:14px;background:#fff;color:#1e293b;border-radius:16px 16px 16px 4px;padding:8px 14px;font-size:14.5px;font-weight:500}
+.welcome{display:flex;gap:18px;align-items:center;margin:0 0 26px;padding:18px 22px;border-radius:22px;background:linear-gradient(120deg,light-dark(#ccfbf1,#123a36),light-dark(#e0e7ff,#1e2347))}
+.welcome img{width:96px;flex:none}.welcome b{font-family:Anuphan,"IBM Plex Sans Thai",sans-serif;font-size:20px;display:block}
+.boom{position:fixed;pointer-events:none;width:9px;height:14px;border-radius:2px;z-index:50;animation:boom .9s ease-out forwards}
+@keyframes boom{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+.badge{display:inline-flex;align-items:center;gap:6px;margin-left:8px;padding:2px 10px;border-radius:99px;background:light-dark(#fef3c7,#3a2e10);color:light-dark(#92400e,#fcd34d);font-weight:600}
+@media(max-width:600px){.hero.withbot{padding-right:22px;padding-bottom:120px}.box.tip{padding-left:20px;padding-top:70px}.box.tip::before{width:52px;height:52px}}
+@media(prefers-reduced-motion:reduce){.boom{display:none}}
+
+/* ---- แนวข้อสอบ ---- */
+.secth{font-family:Anuphan,"IBM Plex Sans Thai",sans-serif;font-size:22px;margin:30px 0 12px}
+.refs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}
+.refc{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:16px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none}
+.refc:hover{border-color:var(--c);transform:translateY(-2px)}
+.refc .ri{flex:none;width:44px;height:44px;border-radius:12px;background:var(--cbg);color:var(--c);display:grid;place-items:center;font-size:22px}
+.refc b{display:block;font-family:Anuphan,"IBM Plex Sans Thai",sans-serif;font-size:17.5px;color:var(--c);line-height:1.4}.refc span.d{display:block;font-size:14px;color:var(--mute);line-height:1.5;margin-top:2px}
+.refbtn{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:6px 14px;border-radius:99px;background:var(--cbg);color:var(--c);font-weight:600;font-size:14.5px;text-decoration:none;border:1px solid var(--c)}
+.refbtn:hover{background:var(--c);color:var(--bg)}
+.refnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}@media(max-width:640px){.refnav{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}.refnav a{white-space:nowrap;flex:none}}.refnav a{padding:6px 12px;border-radius:99px;background:var(--panel);color:var(--ink);text-decoration:none;font-size:14px}.refnav a.on{background:var(--c);color:var(--bg)}
+.exams{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:14px}
+.exam{display:flex;gap:14px;align-items:center;padding:18px 20px;border-radius:18px;border:2px dashed var(--c);background:var(--cbg);color:var(--ink);text-decoration:none}
+.exam:hover{border-style:solid;transform:translateY(-2px)}
+.exam .ei{flex:none;width:46px;height:46px;border-radius:12px;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:700;font-size:20px}
+.exam b{display:block;font-family:Anuphan,"IBM Plex Sans Thai",sans-serif;font-size:19px;color:var(--c)}.exam span{font-size:14px;color:var(--mute)}
+.exbar{position:sticky;top:64px;z-index:5;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:0 0 14px}
+.exbar .acts{display:flex;gap:8px;flex-wrap:wrap}
+.exbar button,.exbar a{font:inherit;font-size:14px;padding:7px 14px;border-radius:999px;border:1px solid var(--c);background:var(--bg);color:var(--c);cursor:pointer;text-decoration:none}
+.exbar button.pri{background:var(--c);color:#fff}
+.score{border-radius:14px;padding:14px 18px;margin-bottom:14px;background:var(--l1bg);color:var(--ink)}.score b{font-size:22px;color:var(--l1)}
+.eq{border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-top:12px;scroll-margin-top:130px}
+.eq .head{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.eq .n{font-family:Anuphan,"IBM Plex Sans Thai",sans-serif;font-weight:700;font-size:18px}
+.eq .tg{font-size:12px;color:var(--mute);background:var(--panel);border-radius:999px;padding:2px 10px}
+.eq .qt p{margin:6px 0}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px;margin-top:8px}
+.opts button{display:flex;gap:10px;align-items:flex-start;text-align:left;font:inherit;padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.opts button .L{flex:none;font-weight:700;color:var(--c)}
+.opts button.sel{border-color:var(--c);background:var(--cbg)}
+.opts button.ok{border-color:var(--l1);background:var(--l1bg)}.opts button.bad{border-color:var(--l4);background:var(--l4bg)}
+.eq.r .head::after{content:"✓ ถูก";color:var(--l1);font-weight:700;font-size:14px}.eq.w .head::after{content:"✗ ผิด";color:var(--l4);font-weight:700;font-size:14px}.eq.e .head::after{content:"ยังไม่ได้ตอบ";color:var(--mute);font-size:14px}
+.keygrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;margin:10px 0 20px}
+.keygrid a{display:block;text-align:center;padding:6px 0;border-radius:10px;background:var(--panel);color:var(--ink);text-decoration:none;font-size:14px}.keygrid a b{color:var(--c)}
+.ks{border-top:1px solid var(--line);padding:12px 0;scroll-margin-top:130px}.ks .ka{font-weight:700;color:var(--l1)}.ks ol{margin:6px 0 0;padding-left:22px}
+
+.band2{border:1px solid var(--line);border-radius:20px;padding:18px clamp(14px,3vw,24px) 22px;margin-bottom:20px}
+.bandh{display:flex;align-items:center;gap:12px;font-family:Anuphan,"IBM Plex Sans Thai",sans-serif;font-size:21px;margin:0 0 14px}
+.bandh .bt{background:var(--c);color:#fff;border-radius:999px;padding:3px 14px;font-size:16px}
+.band2 .grades{grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr))}
+@media (max-width:520px){.band2 .grades{grid-template-columns:repeat(3,1fr);gap:8px}.band2 .grade{padding:14px 10px}.band2 .grade b{font-size:26px}.band2 .grade span{font-size:12px}.bandh .bl,.band2 .rd{display:none}}
+.band2 .rd{font-style:normal}
+.subh{font-family:Anuphan,"IBM Plex Sans Thai",sans-serif;font-size:17px;margin:20px 0 10px;color:var(--mute)}
+
+/* ฝึกสอบเข้า */
+.mocksec{margin-top:40px}.mocksec .lead{color:var(--mute);margin:-2px 0 16px}
+.mocks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.mock{display:flex;gap:16px;align-items:flex-start;padding:20px;border-radius:18px;background:var(--mbg);border:2px solid transparent;color:var(--ink);text-decoration:none;transition:transform .15s,border-color .15s}
+.mock:hover{transform:translateY(-2px);border-color:var(--mc)}
+.mock .mi{flex:none;width:56px;height:56px;border-radius:16px;background:var(--mc);color:#fff;display:grid;place-items:center;font-size:26px}
+.mock h2{font-size:19px;line-height:1.3;margin:0 0 2px;color:var(--mc)}.mock .meta{display:block;font-size:14px;color:var(--mute)}
+.mock .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.mock .tags i{font-style:normal;font-size:12px;background:var(--bg);border-radius:99px;padding:2px 9px;color:var(--mute)}
+.mock .bs{display:inline-block;margin-top:8px;font-size:13px;font-weight:600;color:var(--mc)}
+.mock.soon{opacity:.6;pointer-events:none;border:2px dashed var(--line);background:var(--panel)}
+.band .mk-ic{font-size:38px}
+.mk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.mk-card{border:1px solid var(--line);border-radius:18px;padding:18px 20px;background:var(--bg);margin-bottom:16px}.mk-card h3{margin:0 0 10px;font-size:20px;color:var(--c)}
+.mk-l{font-weight:600;margin:14px 0 6px;font-size:15px}.mk-l a{font-weight:400;font-size:13px;color:var(--c)}
+.mk-ch{display:flex;flex-wrap:wrap;gap:6px}.mk-ch button{font:inherit;font-size:14px;padding:6px 13px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;min-height:36px}
+.mk-ch button.on{background:var(--c);border-color:var(--c);color:#fff}
+.mk-sum{color:var(--mute);font-size:14px;margin:14px 0 8px}
+.mk-go{font:inherit;font-weight:600;font-size:16px;padding:10px 24px;border-radius:99px;border:none;background:var(--c);color:#fff;cursor:pointer;min-height:44px}.mk-go:disabled{opacity:.4;cursor:default}
+.mk-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.mk-acts button:not(.mk-go){font:inherit;padding:9px 18px;border-radius:99px;border:1px solid var(--c);background:var(--bg);color:var(--c);cursor:pointer}
+.mk-kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:15px}.mk-kv dt{color:var(--mute)}.mk-kv dd{margin:0;font-weight:600}
+.mk-bar{display:grid;grid-template-columns:minmax(90px,1.3fr) 2fr auto auto;gap:10px;align-items:center;font-size:14px;margin:6px 0}.mk-bar i{height:10px;border-radius:99px;background:var(--panel);overflow:hidden}.mk-bar b{display:block;height:100%;border-radius:99px}.mk-bar em{font-style:normal;color:var(--mute)}.mk-bar a{color:var(--c);font-size:13px}
+.mk-h{width:100%;border-collapse:collapse;font-size:14px}.mk-h td{padding:5px 4px;border-top:1px solid var(--line)}
+.mk-note{font-size:14px;color:var(--mute);background:var(--panel);border-radius:14px;padding:12px 16px}
+.mk-bar2{position:sticky;top:64px;z-index:5;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:0 0 6px}
+.mk-t{font-family:Anuphan,"IBM Plex Sans Thai",sans-serif;font-size:24px;font-weight:700;color:var(--c);min-width:92px;font-variant-numeric:tabular-nums}.mk-t.low{color:var(--hot);animation:mkb 1s steps(2) infinite}
+@keyframes mkb{50%{opacity:.45}}@media(prefers-reduced-motion:reduce){.mk-t.low{animation:none}}
+#mkp{font-size:14px;color:var(--mute)}.mk-bar2 .mk-go{margin-left:auto;padding:8px 20px;min-height:40px;font-size:15px}
+.mk-dots{display:flex;flex-wrap:wrap;gap:4px;flex-basis:100%;order:5}.mk-dots a{min-width:30px;height:30px;display:grid;place-items:center;border-radius:8px;background:var(--panel);color:var(--ink);text-decoration:none;font-size:13px}.mk-dots a.on{background:var(--c);color:#fff}
+.mk-res{display:flex;gap:24px;align-items:center;flex-wrap:wrap;border-radius:18px;background:var(--cbg);padding:20px 24px;margin-bottom:16px}
+.mk-big b{font-family:Anuphan,"IBM Plex Sans Thai",sans-serif;font-size:64px;line-height:1;color:var(--c)}.mk-big span{font-size:24px;color:var(--mute)}
+.mk-pct{font-family:Anuphan,"IBM Plex Sans Thai",sans-serif;font-size:30px;font-weight:700}
+.mk-sol{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--panel);font-size:15px}.mk-sol ol{margin:6px 0 6px 20px;padding:0}
+.opts button:disabled{cursor:default;opacity:1}
+@media(max-width:600px){.mk-bar2{top:56px}.mk-t{font-size:20px;min-width:80px}.mk-bar{grid-template-columns:1fr 1.2fr auto}.mk-bar a{grid-column:1/-1;justify-self:start;margin-top:-4px}}
+
+/* สนับสนุน ความคิดเห็น */
+.top .links a.heart{color:light-dark(#9a6a00,#f5c451);font-weight:600;text-decoration:none}
+.sitefoot{max-width:980px;margin:28px auto 0;padding:18px 18px 28px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 10px;justify-content:center;font-size:14px;color:var(--mute)}
+.sitefoot a{color:var(--ink);text-decoration:none}.sitefoot a:hover{text-decoration:underline}.sitefoot .mut{color:var(--mute)}
+.thx{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;border:1px dashed var(--line);border-radius:14px;padding:12px 16px;margin:0 0 16px;font-size:15px;background:var(--bg)}
+.thx>div{flex:1 1 220px}.thx a{font:inherit;font-size:14px;font-weight:600;padding:7px 14px;border-radius:99px;border:1px solid var(--line);color:var(--ink);text-decoration:none;background:var(--panel);white-space:nowrap}
+.rptb{font-size:13px;color:var(--mute);padding:4px 0;text-decoration:underline;display:inline-block}
+.gform{width:100%;height:980px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.qrb{height:auto!important;aspect-ratio:auto!important}
+.rpt{border:none;border-radius:18px;padding:0;max-width:min(520px,92vw);width:100%;color:var(--ink);background:var(--bg)}.rpt::backdrop{background:rgba(0,0,0,.4)}
+.rpt form{padding:18px 20px}.rpt h3{margin:0 0 6px}.rpt textarea,.sp textarea,.sp input[type=text]{width:100%;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);color:var(--ink);box-sizing:border-box}
+.rpt .acts,.sp .acts{display:flex;gap:8px;margin-top:10px}.rpt button,.sp button{font:inherit;font-size:15px;padding:9px 18px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;min-height:42px}
+.rpt button.pri,.sp button.pri{background:var(--c,#0b5d7a);border-color:var(--c,#0b5d7a);color:#fff;font-weight:600}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.sp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-top:8px}
+.sp .bx{border:1px solid var(--line);border-radius:18px;padding:18px 20px;background:var(--bg)}.sp h3{margin:0 0 8px;font-size:20px}
+.qrb{display:block;width:min(240px,70vw);aspect-ratio:1;margin:6px auto 8px;border-radius:14px;background:#fff;padding:10px;box-sizing:border-box;object-fit:contain;border:1px solid var(--line)}
+.qrn{text-align:center;font-weight:600;margin-bottom:6px}
+.qre{display:grid;place-items:center;width:min(240px,70vw);aspect-ratio:1;margin:6px auto 8px;border:2px dashed var(--line);border-radius:14px;color:var(--mute);text-align:center;font-size:14px;padding:10px;box-sizing:border-box}
+.kinds{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}.kinds button{font-size:14px;min-height:36px;padding:6px 12px}.kinds button.on{background:var(--c,#0b5d7a);border-color:var(--c,#0b5d7a);color:#fff}
+.sp label{display:block;font-weight:600;margin:10px 0 4px;font-size:15px}.sp .ok{color:var(--ok);font-weight:600}.sp .er{color:var(--hot)}
+@media(max-width:600px){.top .links a.heart span{display:none}.top .links a.heart{font-size:22px;padding:4px 6px}}
+
+.sp .col{display:flex;flex-direction:column;gap:16px;min-width:0}.sp .col .who2{order:-1}
+@media(min-width:700px){.sp #fb{order:-1}}
+.who2 .wn{font-size:17px;font-weight:700;margin:2px 0 4px}
+.who2 .wa{margin:0 0 12px;color:var(--mute);font-size:15px;line-height:1.6}
+.wl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.wl a{display:flex;align-items:center;gap:12px;padding:9px 12px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);background:var(--bg);transition:background .15s}
+.wl a:hover{background:var(--panel)}
+.wl .off{display:flex;align-items:center;gap:12px;padding:9px 12px;border:1px dashed var(--line);border-radius:12px;color:var(--mute)}.wl .off .wi{opacity:.55}.wl .off .wt span{color:var(--mute)}
+.wl .wi{flex:none;width:34px;height:34px;border-radius:10px;background:var(--panel);display:grid;place-items:center}.wl .wi svg{width:20px;height:20px}
+.wl .wt{display:flex;flex-direction:column;min-width:0;line-height:1.35}.wl .wt b{font-size:13px;font-weight:600;color:var(--mute)}.wl .wt span{font-size:15px;overflow-wrap:anywhere}
+
+.qrsave{text-align:center;margin:0 0 14px}
+.qrdl{display:inline-block;font-size:15px;font-weight:600;padding:9px 20px;border-radius:99px;background:var(--c,#0b5d7a);color:#fff;text-decoration:none}
+.qrhow{display:none;text-align:left;margin:12px 0 0;padding:12px 14px;border-radius:12px;background:var(--panel);font-size:14.5px;line-height:1.6}
+.qrhow ol{margin:6px 0 0 20px;padding:0}.qrhow li{margin:3px 0}
+@media (max-width:820px),(pointer:coarse){.qrhow{display:block}}
+
+.mission{margin:4px 0 14px;padding:14px 16px;border-radius:14px;background:linear-gradient(135deg,light-dark(#fff6d6,#3a3014),light-dark(#ffe9b8,#40311a));border:1.5px solid light-dark(#f2c14e,#a07a1f)}
+.mission .mk{font-size:13px;font-weight:700;letter-spacing:.3px;color:light-dark(#9a6a00,#f5c451);margin-bottom:4px}
+.mission p{margin:0;font-size:17px;font-weight:700;line-height:1.55;color:light-dark(#4a3500,#ffe7a8)}
+.mission .mt{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.mission .mt span{font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:light-dark(#ffffffcc,#00000040);color:light-dark(#4a3500,#ffe7a8)}
+
+.brand{display:flex;align-items:baseline;gap:10px;min-width:0}
+.brand .slogan{font-family:"IBM Plex Sans Thai",sans-serif;font-weight:400;font-size:14.5px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+@media(max-width:600px){.brand .slogan{font-size:12.5px}.brand{gap:7px}}
+/* ภาษาอังกฤษ: คำศัพท์ + ฝึกฟัง */
+.say{border:1px solid var(--line);background:var(--cbg,#fff);color:var(--c);border-radius:99px;padding:1px 10px;font:inherit;font-size:.95em;cursor:pointer;line-height:1.6}
+.say.on,[data-play].on{outline:3px solid var(--c);outline-offset:1px}
+.say.sm{padding:0 6px;font-size:.8em}
+.vocab{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px;margin:14px 0}
+.vw{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--cbg)}
+.vw>.say{flex:none;width:38px;height:38px;padding:0;border-radius:50%;background:var(--c);color:#fff;border:0;font-size:17px}
+.vw b{font-size:18px;display:block}.vw .th{display:block;color:var(--mut,#666)}.vw .vx{display:block;font-style:italic;font-size:14px;margin-top:3px}
+.listen{margin:18px 0;padding:14px 16px;border-radius:14px;border:2px solid var(--c);background:var(--cbg)}
+.listen .lh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.listen .acts{display:flex;gap:6px;flex-wrap:wrap}
+.listen button{min-height:38px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:light-dark(#fff,#1b1b22);color:inherit;font:inherit;cursor:pointer}
+.listen button.pri{background:var(--c);color:#fff;border:0;font-weight:600}
+.listen button.on{background:var(--c);color:#fff}
+.listen .script{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)}.listen .script p{margin:4px 0}
+.listen .script[hidden]{display:none}
+</style>
+</head>
+<body>
+<script src="config.js"></script>
+<header class="top"><div class="in" id="bar"><a class="brand" href="#">คลังความรู้</a></div></header>
+<main class="page" id="main">กำลังโหลด…</main>
+<footer class="sitefoot"><a href="#support">💛 ให้กำลังใจผู้จัดทำ</a><span>·</span><a href="#feedback">💬 ส่งความคิดเห็น</a><span>·</span><span class="mut">คลังความรู้ ม.1–ม.6 · ใช้ฟรี</span></footer>
+<script>
+{
+/* ---------- โหลดไลบรารีแบบไม่บล็อกหน้าเว็บ ----------
+   หน้าแรกและรายชื่อบทแสดงได้ทันที ส่วนเนื้อหาบทจะรอ marked + KaTeX
+   ไฟล์แล็บ sims.js โหลดเฉพาะเมื่อบทนั้นมีแล็บ และใช้เลขเวอร์ชันจาก catalog.json (v.sims) */
+const CDN='https://cdnjs.cloudflare.com/ajax/libs/';
+const js=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+const LIBS=Promise.all([js(CDN+'marked/12.0.2/marked.min.js'),js(CDN+'KaTeX/0.16.11/katex.min.js').then(()=>js(CDN+'KaTeX/0.16.11/contrib/mhchem.min.js'))]).catch(()=>{});
+let SIMP=null,REFP=null;
+let MOCKP=null;const needMock=()=>MOCKP||(MOCKP=js('mock.js?v='+((window.CATV||{}).mock||'1')).catch(e=>{MOCKP=null;throw e}));
+const needRefs=()=>REFP||(REFP=js('refs.js?v='+((window.CATV||{}).refs||'1')).catch(e=>{REFP=null;throw e}));
+function needSims(root){const els=root.querySelectorAll('.sim[data-sim]:not([data-on])');if(!els.length)return;
+  els.forEach(e=>{if(!e.innerHTML.trim())e.innerHTML='<div class="foot" style="padding:14px">กำลังโหลดแล็บ…</div>'});
+  (SIMP||(SIMP=js('sims.js?v='+((window.CATV||{}).sims||'1')))).then(()=>window.mountSims&&mountSims(root)).catch(()=>{SIMP=null;els.forEach(e=>e.innerHTML='<div class="foot" style="padding:14px">โหลดแล็บไม่สำเร็จ ลองรีเฟรชหน้า</div>')})}
+const LEVELS=['ง่าย','ปานกลาง','ยาก','ท้าทาย'];
+/* สีและสัญลักษณ์ประจำวิชา (id ตรงกับ catalog.json) */
+const LOOK={
+ math:{c:'light-dark(#1f4e9c,#8fb3ff)',bg:'light-dark(#e9effa,#17233a)',ic:'<path d="M8 10h20M18 0v20M6 30l12 0M24 26l8 8M32 26l-8 8" transform="translate(0 2)"/>'},
+ sci:{c:'light-dark(#a34f0c,#f5a35c)',bg:'light-dark(#fbefe4,#33241a)',ic:'<circle cx="18" cy="18" r="4"/><ellipse cx="18" cy="18" rx="15" ry="6"/><ellipse cx="18" cy="18" rx="15" ry="6" transform="rotate(60 18 18)"/><ellipse cx="18" cy="18" rx="15" ry="6" transform="rotate(120 18 18)"/>'},
+ phy:{c:'light-dark(#0b5d7a,#5cc3e0)',bg:'light-dark(#e6f1f5,#13303b)',ic:'<path d="M3 32Q12 2 33 22"/><circle cx="33" cy="22" r="3" fill="#fff"/><path d="M3 33H33"/>'},
+ chem:{c:'light-dark(#743b96,#c99cf0)',bg:'light-dark(#f2eaf8,#2a1f35)',ic:'<path d="M13 3h10M15 3v11L5 31a2 2 0 0 0 2 3h22a2 2 0 0 0 2-3L21 14V3"/><path d="M9 25h18"/>'},
+ bio:{c:'light-dark(#2d7a39,#7fd18b)',bg:'light-dark(#e8f4ea,#18301d)',ic:'<path d="M6 30C6 14 16 5 31 5c0 15-9 25-25 25z"/><path d="M6 30L22 14"/>'},
+ en:{c:'light-dark(#b0234f,#ff8fb0)',bg:'light-dark(#fbe9ef,#35192a)',ic:'<path d="M4 6h28v18H16l-7 6v-6H4z"/><path d="M10 19l3.5-9 3.5 9M11.3 16h4.4M21 12.5v6.5M21 15.5c0-2 4-2 4 0v3.5"/>'}
+};
+/* ---------- เสียงอ่านภาษาอังกฤษ (ใช้เสียงของเครื่อง ไม่ต้องโหลดไฟล์เสียง) ---------- */
+const TTS={rate:1,voices:[],ok:'speechSynthesis' in window};
+if(TTS.ok){const lv=()=>{TTS.voices=speechSynthesis.getVoices().filter(v=>/^en[-_]/i.test(v.lang)).sort((a,b)=>(b.lang==='en-US')-(a.lang==='en-US'))};lv();speechSynthesis.onvoiceschanged=lv}
+function speak(lines,btn){
+  if(!TTS.ok){alert('เบราว์เซอร์นี้ไม่รองรับเสียงอ่าน ลองเปิดด้วย Chrome หรือ Safari');return}
+  if(speechSynthesis.speaking){speechSynthesis.cancel();if(btn&&btn.classList.contains('on')){btn.classList.remove('on');return}}
+  document.querySelectorAll('.on[data-say],.on[data-play]').forEach(b=>b.classList.remove('on'));
+  const who={};let last;
+  lines.forEach(l=>{const m=l.match(/^([A-Z][a-zA-Z]{0,9}):\s*(.*)$/),txt=(m?m[2]:l).replace(/[*_=]/g,'').trim();if(!txt)return;
+    const u=new SpeechSynthesisUtterance(txt);u.lang='en-US';u.rate=.92*TTS.rate;
+    if(m){if(!(m[1] in who))who[m[1]]=Object.keys(who).length;const k=who[m[1]];if(TTS.voices.length)u.voice=TTS.voices[k%TTS.voices.length];u.pitch=k%2?1.25:.9}
+    else if(TTS.voices[0])u.voice=TTS.voices[0];
+    speechSynthesis.speak(u);last=u});
+  if(btn&&last){btn.classList.add('on');last.onend=()=>btn.classList.remove('on')}
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-say]');if(b){e.preventDefault();speak(b.dataset.say.split(/\s(?=[A-Z][a-zA-Z]{0,9}:\s)/),b);return}
+  const p=e.target.closest('[data-play]');if(p){const box=p.closest('.listen');speak(box.querySelector('.script').dataset.lines.split('\n'),p);return}
+  const sl=e.target.closest('[data-slow]');if(sl){TTS.rate=TTS.rate===1?.7:1;document.querySelectorAll('[data-slow]').forEach(x=>{x.classList.toggle('on',TTS.rate<1);x.textContent=TTS.rate<1?'🐢 ช้า':'🐇 ปกติ'});return}
+  const sc=e.target.closest('[data-script]');if(sc){const s=sc.closest('.listen').querySelector('.script');s.hidden=!s.hidden;sc.textContent=s.hidden?'📄 ดูบทพูด':'🙈 ซ่อนบทพูด'}
+});
+window.addEventListener('hashchange',()=>{if(TTS.ok)speechSynthesis.cancel()});
+const main=document.getElementById('main'),bar=document.getElementById('bar');
+let CAT=null,filter=0,current=null;
+let done={};try{done=JSON.parse(localStorage.getItem('klang-done')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('klang-done',JSON.stringify(done))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const strip=h=>h.replace(/^\s*<p>|<\/p>\s*$/g,'');
+
+/* ---------- Markdown + สูตร ---------- */
+
+/* รูปประกอบ: โหลดจากไฟล์รวม fig/<บท>.json (บทละ 1 ไฟล์ ลดจำนวนไฟล์ที่ต้องอัปโหลด)
+   ถ้าในไฟล์รวมไม่มีรูปนั้น จะใช้ไฟล์ fig/<บท>/<ไฟล์>.svg ตามปกติ */
+const FIGB={},figb=c=>FIGB[c]||(FIGB[c]=fetch('fig/'+c+'.json'+(((window.CATV||{}).fig||{})[c]?'?v='+window.CATV.fig[c]:'')).then(r=>r.ok?r.json():{}).catch(()=>({})));
+const svgURI=t=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(t);
+function loadFigs(root){root.querySelectorAll('img[data-fig]').forEach(im=>{const[c,f]=im.dataset.fig.split('/');im.removeAttribute('data-fig');im.dataset.fb=1;
+  figb(c).then(b=>{im.src=b[f]?svgURI(b[f]):'fig/'+c+'/'+f})})}
+new MutationObserver(()=>loadFigs(document)).observe(document.documentElement,{childList:true,subtree:true});
+document.addEventListener('error',e=>{const im=e.target;if(!im||im.tagName!=='IMG'||im.dataset.fb)return;const m=(im.getAttribute('src')||'').match(/^fig\/([^/]+)\/([^/]+\.svg)$/);if(!m)return;im.dataset.fb=1;
+  figb(m[1]).then(b=>{if(b[m[2]])im.src=svgURI(b[m[2]])})},true);
+function mathOutput(){ // ตรวจว่า CSS ของ KaTeX ใช้งานได้จริง ถ้าไม่ได้ ใช้ MathML ของเบราว์เซอร์แทน (กันตัวเลขซ้ำสองชุด)
+  const p=document.createElement('span');p.className='katex';p.innerHTML='<span class="katex-mathml">x</span>';
+  p.style.visibility='hidden';document.body.appendChild(p);
+  const ok=getComputedStyle(p.firstChild).position==='absolute';p.remove();
+  return ok?'htmlAndMathml':'mathml';
+}
+function fixTex(m){ // แปลงอักขระพิเศษที่ KaTeX บางรุ่นไม่รับ: · และ °
+  return m.split(/(\\text\{[^{}]*\})/).map((seg,i)=>i%2?seg.replace(/·/g,'}\\cdot\\text{').replace(/°/g,'}^{\\circ}\\text{'):seg.replace(/·/g,'\\cdot ').replace(/°/g,'^{\\circ}')).join('');
+}
+let HN=0;
+function md(text){
+  const store=[];
+  let t=text.replace(/```[\s\S]*?```|`[^`\n]+`/g,c=>c.replace(/\$/g,'DOLLARX'));
+  t=t.replace(/\[\[(\?)?([^\]\n]+)\]\]/g,(_,h,w)=>`<button class="say" data-say="${esc(w)}" type="button">🔊${h?' ฟังประโยค':' '+esc(w)}</button>`);
+  t=t.replace(/==([^=\n]+?)==/g,(_,w)=>`<mark class="h${(HN++)%4}">${w}</mark>`);
+  t=t.replace(/\$\$([\s\S]+?)\$\$/g,(_,m)=>{store.push([m,true]);return`MATHX${store.length-1}X`});
+  t=t.replace(/(^|[^\\])\$([^$\n]+?)\$/g,(_,p,m)=>{store.push([m,false]);return`${p}MATHX${store.length-1}X`});
+  const html=(window.marked?marked.parse(t):'<p>'+esc(t)+'</p>').replace(/<img /g,'<img loading="lazy" ').replace(/<img([^>]*?) src="fig\/([^\/"]+)\/([^\/"]+\.svg)"/g,'<img$1 data-fig="$2/$3"'),out=mathOutput();
+  return html.replace(/DOLLARX/g,()=>'$').replace(/MATHX(\d+)X/g,(_,i)=>{let[m,d]=store[+i];
+    if(!window.katex)return esc(d?`$$${m}$$`:`$${m}$`);
+    m=fixTex(m);
+    try{return katex.renderToString(m,{displayMode:d,throwOnError:false,output:out})}catch(e){return esc(m)}});
+}
+function front(src){
+  src=src.replace(/\r\n/g,'\n');const meta={};
+  if(src.startsWith('---\n')){const end=src.indexOf('\n---',4);if(end>0){src.slice(4,end).split('\n').forEach(l=>{const i=l.indexOf(':');if(i>0)meta[l.slice(0,i).trim()]=l.slice(i+1).trim()});src=src.slice(src.indexOf('\n',end+1)+1)}}
+  return{meta,body:src};
+}
+function parse(src){
+  const{meta,body}=front(src),secs=[{title:null,parts:[]}];let buf=[],blk=null;
+  const flush=()=>{if(buf.join('').trim())secs.at(-1).parts.push({type:'md',text:buf.join('\n')});buf=[]};
+  for(const line of body.split('\n')){
+    if(blk){if(/^:::\s*$/.test(line)){secs.at(-1).parts.push(blk);blk=null}else blk.lines.push(line);continue}
+    const m=line.match(/^:::\s*([a-z]+)\s*(.*)$/);
+    if(m){flush();blk={type:m[1],arg:m[2].trim(),lines:[]};continue}
+    const h=line.match(/^##\s+(.+)$/);
+    if(h){flush();secs.push({title:h[1].trim(),parts:[]});continue}
+    buf.push(line);
+  }
+  if(blk)secs.at(-1).parts.push(blk);flush();
+  return{meta,secs};
+}
+function split(lines){
+  const r={q:[],ans:[],sol:[]};let cur='q';
+  for(const l of lines){
+    const a=l.match(/^\s*คำตอบ\s*[:：]\s*(.*)$/),s=l.match(/^\s*วิธีทำ\s*[:：]\s*(.*)$/);
+    if(a){cur='ans';if(a[1])r.ans.push(a[1]);continue}
+    if(s){cur='sol';if(s[1])r.sol.push(s[1]);continue}
+    r[cur].push(l);
+  }
+  return{q:r.q.join('\n'),ans:r.ans.join('\n'),sol:r.sol.join('\n')};
+}
+const BOX={goals:'จุดประสงค์การเรียนรู้',explain:'คำอธิบายเพิ่มเติม',tip:'รู้หรือไม่? (ควาร์กชวนคุย)'};
+const ICON={goals:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>',
+ explain:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>',
+ tip:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg>',
+ ex:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 20l4-1L19 8l-3-3L5 16z"/></svg>'};
+function renderParts(parts,sIdx,ctx){
+  let html='',grid=[];
+  const close=()=>{if(grid.length){html+=`<div class="duo">${grid.join('')}</div>`;grid=[]}};
+  for(const p of parts){
+    if(p.type==='explain'||p.type==='tip'){grid.push(`<div class="box ${p.type}"><h4>${p.type==='tip'?'':ICON[p.type]}${BOX[p.type]}</h4><div class="md">${md(p.lines.join('\n'))}</div></div>`);continue}
+    close();
+    if(p.type==='md')html+=`<div class="md">${md(p.text)}</div>`;
+    else if(p.type==='goals')html+=`<div class="box goals" style="margin:0 0 8px"><h4>${ICON.goals}${BOX.goals}</h4><div class="md">${md(p.lines.join('\n'))}</div></div>`;
+    else if(p.type==='example'){const x=split(p.lines);ctx.ex++;
+      html+=`<div class="ex"><div class="lab">${ICON.ex}ตัวอย่างที่ ${sIdx}.${ctx.ex}</div><div class="md">${md(x.q)}</div><button class="think" data-think>ลองคิดเองก่อน แล้วกดดูวิธีทำ</button><div class="solbox" hidden>${x.sol?`<div class="md"><b>วิธีทำ</b>${md(x.sol)}</div>`:''}${x.ans?`<div class="ans md">ตอบ: ${strip(md(x.ans))}</div>`:''}</div></div>`}
+    else if(p.type==='vocab')html+=`<div class="vocab">${p.lines.filter(l=>l.trim()).map(l=>{const[w,th,ex]=l.split('|').map(x=>(x||'').trim());return`<div class="vw"><button class="say" data-say="${esc(w)}" type="button" aria-label="ฟังเสียง ${esc(w)}">🔊</button><div><b lang="en">${esc(w)}</b><span class="th">${esc(th)}</span>${ex?`<span class="vx" lang="en">${esc(ex)} <button class="say sm" data-say="${esc(ex)}" type="button" aria-label="ฟังประโยคตัวอย่าง">🔊</button></span>`:''}</div></div>`}).join('')}</div>`;
+    else if(p.type==='listen'){const L=p.lines.filter(l=>l.trim());html+=`<div class="listen"><div class="lh"><b>🎧 ${esc(p.arg||'ฝึกฟัง')}</b><span class="acts"><button class="pri" data-play type="button">▶ ฟัง</button><button data-slow type="button" class="${TTS.rate<1?'on':''}">${TTS.rate<1?'🐢 ช้า':'🐇 ปกติ'}</button><button data-script type="button">📄 ดูบทพูด</button></span></div><div class="script" hidden data-lines="${esc(L.join('\n'))}">${L.map(l=>{const m=l.match(/^([A-Z][a-zA-Z]{0,9}):\s*(.*)$/);return m?`<p lang="en"><b>${esc(m[1])}:</b> ${strip(md(m[2]))}</p>`:`<p lang="en">${strip(md(l))}</p>`}).join('')}</div><p class="foot" style="margin:6px 0 0">ฟังก่อน 1–2 รอบ ลองจับใจความ แล้วค่อยเปิดบทพูดดู</p></div>`}
+    else if(p.type==='sim')html+=`<div class="sim" data-sim="${esc(p.arg)}"></div>`;
+    else if(p.type==='problem'){const x=split(p.lines);ctx.probs.push({lv:Math.max(1,LEVELS.indexOf(p.arg)+1),...x})}
+    else html+=`<div class="box" style="margin:18px 0"><div class="md">${md(p.lines.join('\n'))}</div></div>`;
+  }
+  close();return html;
+}
+function renderDoc(src,id,crumb){
+  HN=0;const{meta,secs}=parse(src);const probs=[];let n=0,toc=[],body='';
+  if(secs[0].parts.length)body+=renderParts(secs[0].parts,0,{ex:0,probs});
+  secs.slice(1).forEach((s,i)=>{
+    const before=probs.length,inner=renderParts(s.parts,++n,{ex:0,probs}),hasP=probs.length>before,sid=`${id}-s${i+1}`;
+    toc.push([sid,hasP?s.title:`${n}. ${s.title}`]);
+    body+=`<section class="topic" id="${sid}"><h2>${hasP?'':`<span class="num">${n}</span>`}${strip(md(s.title))}</h2>${inner}${hasP?`<div class="prog" id="prog"></div><div class="filters">${['ทั้งหมด',...LEVELS].map((l,k)=>`<button data-f="${k}" class="f${k} ${filter===k?'on':''}">${l}</button>`).join('')}</div><div id="plist"></div>`:''}</section>`;
+  });
+  current={id,probs};
+  return`<div class="hero withbot"><div class="crumb">${crumb||esc(meta.book||'')}</div><h1>${esc(meta.title||'')}</h1>${meta.summary?`<p>${esc(meta.summary)}</p>`:''}<span class="say">สวัสดี! ฉันควาร์ก มาเรียนบทนี้ด้วยกันนะ</span><img class="bot" src="img/robot.svg" alt=""></div>
+  ${toc.length>1?`<nav class="toc" aria-label="หัวข้อในบท">${toc.map(([s,t])=>`<a href="#${id}" data-go="${s}">${esc(t)}</a>`).join('')}</nav>`:''}${body}`;
+}
+function renderProblems(){
+  const box=document.getElementById('plist');if(!box||!current)return;const id=current.id,P=current.probs;
+  box.innerHTML=P.map((p,i)=>({...p,n:i+1})).filter(p=>!filter||p.lv===filter).map(p=>{const k=id+':'+p.n;return`<article class="pb l${p.lv}"><div class="head"><span class="n">ข้อ ${p.n}</span><span class="lv l${p.lv}">${LEVELS[p.lv-1]}</span></div>
+  <div class="q md">${md(p.q)}</div>
+  <div class="acts"><button data-ans="${p.n}" aria-expanded="false">ดูคำตอบ</button>${p.sol?`<button data-sol="${p.n}" aria-expanded="false">ดูวิธีทำ</button>`:''}<button data-done="${p.n}" class="${done[k]?'done':''}">${done[k]?'ทำแล้ว ✓':'ทำแล้ว'}</button></div>
+  <div class="sol md" id="a${p.n}" hidden><b>คำตอบ:</b> ${strip(md(p.ans))}</div>
+  <div class="sol md" id="s${p.n}" hidden><b>วิธีทำ</b>${md(p.sol)}</div></article>`}).join('')||'<p class="foot">ไม่มีโจทย์ระดับนี้</p>';
+  const c=P.filter((_,i)=>done[id+':'+(i+1)]).length,pct=P.length?Math.round(c/P.length*100):0;
+  document.getElementById('prog').innerHTML=`ทำแล้ว ${c} จาก ${P.length} ข้อ${c&&c===P.length?'<span class="badge">🏅 ครบทั้งบท เก่งมาก!</span>':c>=10?'<span class="badge">⭐ เกินครึ่งแล้ว</span>':''}<div class="bar"><i style="width:${pct}%"></i></div>`;
+}
+
+/* ---------- โครงหน้า: วิชา → ชั้น → บท ---------- */
+const gid=l=>l.chapters[0].id.replace(/-\d+$/,''); // เช่น math-m3
+function tree(){const r=[];for(const s of CAT.subjects)for(const l of s.levels)l.chapters.forEach((c,i)=>r.push({s,l,c,i}));return r}
+function setColor(sid){const L=LOOK[sid];if(L){main.style.setProperty('--c',L.c);main.style.setProperty('--cbg',L.bg)}else{main.style.removeProperty('--c');main.style.removeProperty('--cbg')}}
+function topbar(back,label){
+  bar.innerHTML=(back!=null?`<a class="back" href="#${back}" aria-label="กลับไป ${esc(label)}">← ${esc(label)}</a>`:`<a class="brand" href="#">คลังความรู้${(window.KLANG_CONFIG||{}).slogan?`<span class="slogan">${esc(KLANG_CONFIG.slogan)}</span>`:''}</a>`)+
+  `<nav class="links"><a class="heart" href="#feedback" title="แสดงความคิดเห็น / ให้กำลังใจผู้จัดทำ" aria-label="แสดงความคิดเห็น / ให้กำลังใจผู้จัดทำ">💬<span> แสดงความคิดเห็น / ให้กำลังใจผู้จัดทำ</span></a></nav>`;
+}
+function icon(sid){return`<svg viewBox="0 0 36 36" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${LOOK[sid]?.ic||''}</svg>`}
+function home(){
+  topbar(null);setColor(null);
+  main.innerHTML=`<div class="welcome"><img src="img/robot.svg" alt="ควาร์ก หุ่นยนต์ประจำคลังความรู้"><div><b>สวัสดี! ฉันชื่อควาร์ก</b>เลือกวิชาที่อยากเรียนได้เลย ทุกบทมีเนื้อหา แล็บให้ลองเล่น และโจทย์ 20 ข้อตั้งแต่ง่ายจนถึงท้าทาย</div></div><h1 class="title">เลือกวิชา</h1>
+  <div class="ribbon" aria-hidden="true">${CAT.subjects.map(s=>`<i style="background:${LOOK[s.id]?.c}"></i>`).join('')}</div>
+  <div class="subjects">${CAT.subjects.map(s=>{const ch=s.levels.flatMap(l=>l.chapters),k=ch.filter(c=>c.ready).length,L=LOOK[s.id]||{};
+    return`<a class="card" href="#${esc(s.id)}" style="--c:${L.c};--cbg:${L.bg}"><span class="ic">${icon(s.id)}</span><span style="flex:1"><h2>${esc(s.name)}</h2><span class="meta">${esc(s.levels[0].name)}–${esc(s.levels.at(-1).name)} · ${ch.length} บท</span><span class="meta">พร้อมเรียน ${k} บท</span><span class="bar"><i style="width:${ch.length?k/ch.length*100:0}%"></i></span></span></a>`}).join('')}</div>${mockSec()}`;
+  if((CAT.mocks||[]).length)needMock().then(()=>main.querySelectorAll('[data-best]').forEach(el=>{const b=MOCK.best(el.dataset.best);if(b)el.textContent=`ทำแล้ว ${b.n} รอบ · ดีที่สุด ${b.best}% · ล่าสุด ${b.last}%`})).catch(()=>{});
+}
+const MKC=['light-dark(#b42340,#ff8fa3)','light-dark(#fcebee,#3a1a22)'];
+function mockSec(){const M=CAT.mocks||[];if(!M.length)return'';
+  return`<section class="mocksec" style="--mc:${MKC[0]};--mbg:${MKC[1]}"><h1 class="title">ฝึกสอบเข้า</h1><p class="lead">สุ่มข้อสอบใหม่ทุกรอบ จับเวลา ตรวจคะแนนทันที พร้อมวิธีทำทุกข้อ และสรุปหัวข้อที่ควรทบทวน</p><div class="mocks">${M.map(m=>`<a class="mock${m.soon?' soon':''}" href="#mock-${esc(m.id)}"><span class="mi">${m.ic||'⏱'}</span><span style="flex:1"><h2>${esc(m.title)}</h2><span class="meta">${m.soon?'กำลังจัดทำ':`คลัง ${m.n} ข้อ + โจทย์สร้างอัตโนมัติ ${m.t} แบบ`}</span>${m.tags?`<span class="tags">${m.tags.map(t=>`<i>${esc(t)}</i>`).join('')}</span>`:''}${m.soon?'':`<span class="bs" data-best="${esc(m.id)}">ยังไม่เคยทำ · กดเพื่อเริ่ม</span>`}</span></a>`).join('')}</div></section>`}
+function subject(s){
+  topbar('','หน้าแรก');setColor(s.id);
+  const num=t=>+((String(t).match(/ม\.?\s*(\d)/)||[])[1]||0);
+  const card=l=>{const k=l.chapters.filter(c=>c.ready).length;return`<a class="grade" href="#${esc(gid(l))}"><b>${esc(l.name)}</b><span>${l.chapters.length} บท${k?`<i class="rd"> · พร้อมเรียน ${k}</i>`:''}</span></a>`};
+  const ex=e=>`<a class="exam" href="#${esc(e.id)}"><span class="ei">✎</span><div><b>${esc(e.title)}</b><span>${e.n} ข้อ · มีเฉลยและวิธีทำ</span></div></a>`;
+  const bands=[['ม.ต้น','<span class="bl">มัธยมศึกษาตอนต้น · </span>ม.1–ม.3',n=>n>=1&&n<=3],['ม.ปลาย','<span class="bl">มัธยมศึกษาตอนปลาย · </span>ม.4–ม.6',n=>n>=4&&n<=6]];
+  const secs=bands.map(([tag,name,inb])=>{const ls=s.levels.filter(l=>inb(num(l.name))),es=(s.exams||[]).filter(e=>inb(num(e.level||e.title||e.id.replace(/.*-m(\d).*/,'ม.$1'))));
+    if(!ls.length&&!es.length)return'';
+    return`<section class="band2"><h2 class="bandh"><span class="bt">${tag}</span>${name}</h2>${ls.length?`<div class="grades">${ls.map(card).join('')}</div>`:''}
+    <h3 class="subh">แนวข้อสอบ ${tag}</h3>${es.length?`<div class="exams">${es.map(ex).join('')}</div>`:`<p class="foot">กำลังจัดทำแนวข้อสอบของ ${tag}</p>`}</section>`}).join('');
+  const rs=s.refs||[];const refsec=rs.length?`<section class="band2" id="refs"><h2 class="bandh"><span class="bt">อ้างอิง</span>ข้อมูลอ้างอิง</h2><div class="refs">${rs.map(refCard(s)).join('')}</div></section>`:'';
+  main.innerHTML=`<div class="band"><span class="ic">${icon(s.id)}</span><div><h1 class="title">${esc(s.name)}</h1><p class="lead">เลือกระดับชั้น แนวข้อสอบ หรือข้อมูลอ้างอิง</p>${rs.length?`<a class="refbtn" href="#ref-${esc(s.id)}">📚 ข้อมูลอ้างอิง ${rs.length} รายการ</a>`:''}</div></div>${secs}${refsec}`;
+}
+function grade(s,l){
+  topbar(s.id,s.name);setColor(s.id);
+  main.innerHTML=`<div class="band"><span class="ic">${icon(s.id)}</span><div><div class="crumb"><a href="#${esc(s.id)}">${esc(s.name)}</a></div><h1 class="title">${esc(l.name)}</h1><p class="lead">เลือกบทเรียน · ${l.chapters.filter(c=>c.ready).length} จาก ${l.chapters.length} บทพร้อมเรียน</p></div></div>
+  <ol class="chs">${l.chapters.map((c,i)=>`<li class="${c.ready?'ready':'soon'}"><a href="#${esc(c.id)}"><span class="no">${i+1}</span><span class="t">${esc(c.title)}</span><span class="st">${c.ready?'พร้อมเรียน':'กำลังจัดทำ'}</span></a></li>`).join('')}</ol>`;
+}
+async function getText(url){const r=await fetch(url,{cache:'no-cache'});if(!r.ok)throw new Error(r.status);return r.text()}
+async function chapter(x){
+  const{s,l,c,i}=x;topbar(gid(l),`${s.name} ${l.name}`);setColor(s.id);
+  const crumb=`<a href="#${esc(s.id)}" style="color:inherit">${esc(s.name)}</a> › <a href="#${esc(gid(l))}" style="color:inherit">${esc(l.name)}</a> › บทที่ ${i+1}`;
+  const prev=l.chapters[i-1],next=l.chapters[i+1];
+  const nav=`<div class="next">${prev?`<a href="#${esc(prev.id)}">← ${esc(prev.title)}</a>`:'<span></span>'}${next?`<a href="#${esc(next.id)}">${esc(next.title)} →</a>`:`<a href="#${esc(gid(l))}">กลับรายชื่อบท</a>`}</div>`;
+  if(!c.ready){main.innerHTML=`<div class="hero"><div class="crumb">${crumb}</div><h1>${esc(c.title)}</h1></div><div class="empty"><b>บทนี้กำลังจัดทำ</b><p class="foot" style="margin:6px 0 0">สำหรับทีม: สร้างไฟล์ <code>content/${esc(c.id)}.md</code> แล้วแก้ <code>"ready": true</code> ใน catalog.json</p></div>${nav}`;return}
+  main.innerHTML='กำลังโหลดบทเรียน…';
+  try{const src=await getText(`content/${c.id}.md`);await LIBS;if(location.hash.slice(1)!==c.id)return;main.innerHTML=renderDoc(src,c.id,crumb)+nav;if((s.refs||[]).length)main.querySelector('.hero h1')?.insertAdjacentHTML('afterend',`<a class="refbtn" href="#ref-${esc(s.id)}">📚 ข้อมูลอ้างอิง${esc(s.name)}</a>`);renderProblems();needSims(main)}
+  catch(e){main.innerHTML=`<div class="empty"><b>เปิดบทนี้ไม่ได้</b><p class="foot">หาไฟล์ content/${esc(c.id)}.md ไม่เจอ</p></div>`}
+}
+async function guide(){
+  topbar('','หน้าแรก');setColor(null);
+  try{const t=await getText('content/guide.md');await LIBS;main.innerHTML=renderDoc(t,'guide','สำหรับคนเขียนเนื้อหา');needSims(main)}catch(e){main.innerHTML='<div class="empty">ไม่พบคู่มือ</div>'}
+}
+async function preview(){
+  topbar('','หน้าแรก');setColor(null);await LIBS;
+  let start='';try{start=localStorage.getItem('klang-draft')||''}catch(e){}
+  if(!start){try{start=await getText('content/_template.md')}catch(e){start='---\ntitle: ชื่อบท\n---\n\n## หัวข้อแรก\n$a^2+b^2=c^2$'}}
+  main.innerHTML=`<h1 class="title" style="font-size:30px">ลองเขียน</h1><p class="lead" style="margin-bottom:12px">พิมพ์ Markdown ช่องซ้าย ผลลัพธ์แสดงช่องขวาทันที งานร่างจำไว้ในเบราว์เซอร์นี้ เสร็จแล้วคัดลอกไปบันทึกเป็นไฟล์ .md</p><div class="acts" style="margin-bottom:14px"><button id="cp">คัดลอกทั้งหมด</button><button id="rs">เริ่มจากเทมเพลตใหม่</button></div><div class="pv"><textarea id="ed" spellcheck="false" aria-label="ช่องเขียน Markdown"></textarea><div class="out" id="out"></div></div>`;
+  const ed=document.getElementById('ed'),out=document.getElementById('out');ed.value=start;let tm;
+  const draw=()=>{try{out.innerHTML=renderDoc(ed.value,'preview','ตัวอย่าง');renderProblems();needSims(out)}catch(e){out.textContent=e.message}};
+  ed.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>{draw();try{localStorage.setItem('klang-draft',ed.value)}catch(e){}},300)});
+  document.getElementById('cp').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(ed.value);e.target.textContent='คัดลอกแล้ว ✓'}catch(_){ed.select();e.target.textContent='เลือกข้อความแล้ว กด Ctrl+C'}});
+  document.getElementById('rs').addEventListener('click',async()=>{try{ed.value=await getText('content/_template.md');draw()}catch(e){}});
+  draw();
+}
+/* ---------- แนวข้อสอบ ---------- */
+let EX=null,EXA={};const LET=['ก','ข','ค','ง'];
+const inl=t=>md(t).replace(/^\s*<p>|<\/p>\s*$/g,'');
+async function exam(s,e){
+  topbar(s.id,s.name);setColor(s.id);main.innerHTML='กำลังโหลดแนวข้อสอบ…';
+  try{EX=JSON.parse(await getText(`content/${e.id}.json`));await LIBS}catch(err){main.innerHTML=`<div class="empty"><b>เปิดแนวข้อสอบไม่ได้</b><p class="foot">หาไฟล์ content/${esc(e.id)}.json ไม่เจอ</p></div>`;return}
+  try{EXA=JSON.parse(localStorage.getItem('klang-ex:'+EX.id)||'{}')}catch(err){EXA={}}
+  const Q=EX.q,chips=EX.chs||[];
+  main.innerHTML=`<div class="band"><span class="ic">${icon(s.id)}</span><div><div class="crumb"><a href="#${esc(s.id)}">${esc(s.name)}</a></div><h1 class="title">${esc(EX.title)}</h1><p class="lead">${esc(EX.intro)}</p></div></div>
+  <div class="exbar"><span id="exprog"></span><div class="acts"><button class="pri" data-ex="check">ส่งคำตอบ ดูคะแนน</button><button data-ex="reset">ล้างคำตอบ</button><a href="#" data-go="key">ไปที่เฉลย ↓</a></div></div><div id="exscore"></div>
+  ${Q.map((q,i)=>`<article class="eq" id="q${i+1}"><div class="head"><span class="n">ข้อ ${i+1}</span><span class="tg">${esc(chips[q.ch-1]||'')}</span></div><div class="qt">${md(q.t)}</div><div class="opts">${q.c.map((c,j)=>`<button data-q="${i}" data-o="${j}"><span class="L">${LET[j]})</span><span>${inl(c)}</span></button>`).join('')}</div></article>`).join('')}
+  <h2 class="secth" id="key">เฉลยและวิธีทำ</h2><p class="foot">ลองทำให้ครบทุกข้อก่อนแล้วค่อยดูเฉลย แตะหมายเลขข้อเพื่อไปดูวิธีทำ</p>
+  <div class="keygrid">${Q.map((q,i)=>`<a href="#" data-go="k${i+1}">${i+1}. <b>${LET[q.a]}</b></a>`).join('')}</div>
+  ${Q.map((q,i)=>`<div class="ks" id="k${i+1}"><div><b>ข้อ ${i+1}</b> ตอบ <span class="ka">${LET[q.a]}) ${inl(q.c[q.a])}</span> <a href="#" data-go="q${i+1}" class="foot">↑ กลับไปที่โจทย์</a></div><ol>${q.s.map(x=>`<li>${inl(x)}</li>`).join('')}</ol>${KLANG.rptBtn(`${EX.id}:q${i+1}`,`${EX.title} ข้อ ${i+1}`)}</div>`).join('')}`;
+  exPaint(false);
+}
+function exPaint(chk){
+  if(!EX)return;const Q=EX.q;let n=0,ok=0;
+  Q.forEach((q,i)=>{const a=EXA[i],el=document.getElementById('q'+(i+1));if(!el)return;if(a!=null)n++;if(a===q.a)ok++;
+    el.classList.remove('r','w','e');if(chk)el.classList.add(a==null?'e':a===q.a?'r':'w');
+    el.querySelectorAll('[data-o]').forEach(b=>{const o=+b.dataset.o;b.classList.toggle('sel',o===a);b.classList.toggle('ok',chk&&o===q.a);b.classList.toggle('bad',chk&&o===a&&a!==q.a)})});
+  const p=document.getElementById('exprog');if(p)p.textContent=`ตอบแล้ว ${n} จาก ${Q.length} ข้อ`;
+  const sc=document.getElementById('exscore');if(sc)sc.innerHTML=chk?`<div class="score">ได้ <b>${ok}</b> จาก ${Q.length} คะแนน (${Math.round(ok*100/Q.length)}%)${n<Q.length?` · ยังไม่ได้ตอบ ${Q.length-n} ข้อ`:''} · ข้อที่ผิดดูวิธีทำได้ที่ส่วนเฉลยท้ายหน้า</div>${KLANG.card()}`:'';
+}
+main.addEventListener('click',e=>{
+  const b=e.target.closest('[data-q]');if(b&&EX){const i=+b.dataset.q,o=+b.dataset.o;EXA[i]=EXA[i]===o?undefined:o;if(EXA[i]===undefined)delete EXA[i];try{localStorage.setItem('klang-ex:'+EX.id,JSON.stringify(EXA))}catch(err){}exPaint(!!document.querySelector('.score'));return}
+  const x=e.target.closest('[data-ex]');if(x&&EX){if(x.dataset.ex==='check'){exPaint(true);KLANG.ev('exam-submit:'+EX.id);document.getElementById('exscore').scrollIntoView({behavior:'smooth',block:'center'})}else if(confirm('ล้างคำตอบทั้งหมดของชุดนี้?')){EXA={};try{localStorage.removeItem('klang-ex:'+EX.id)}catch(err){}exPaint(false)}}
+});
+/* ---------- ข้อมูลอ้างอิง ---------- */
+const refCard=s=>r=>`<a class="refc" href="#ref-${esc(s.id)}-${esc(r.id)}"><span class="ri">${r.ic||'📘'}</span><span><b>${esc(r.title)}</b><span class="d">${esc(r.desc||'')}</span></span></a>`;
+function refList(s){
+  topbar(s.id,s.name);setColor(s.id);
+  main.innerHTML=`<div class="band"><span class="ic">${icon(s.id)}</span><div><div class="crumb"><a href="#${esc(s.id)}">${esc(s.name)}</a></div><h1 class="title">ข้อมูลอ้างอิง</h1><p class="lead">ตาราง ข้อมูล และเครื่องมือที่ใช้ประกอบการเรียน${esc(s.name)} กดเลือกเพื่อเปิดดู</p></div></div><div class="refs">${s.refs.map(refCard(s)).join('')}</div>`;
+}
+async function refItem(s,r){
+  topbar('ref-'+s.id,'ข้อมูลอ้างอิง');setColor(s.id);
+  main.innerHTML=`<div class="crumb"><a href="#${esc(s.id)}">${esc(s.name)}</a> › <a href="#ref-${esc(s.id)}">ข้อมูลอ้างอิง</a></div><h1 class="title" style="font-size:clamp(26px,5vw,36px)">${esc(r.title)}</h1><p class="lead" style="margin-bottom:14px">${esc(r.desc||'')}</p><nav class="refnav">${s.refs.map(x=>`<a href="#ref-${esc(s.id)}-${esc(x.id)}" class="${x.id===r.id?'on':''}">${esc(x.title)}</a>`).join('')}</nav><div id="refbox"><div class="foot">กำลังโหลด…</div></div>`;
+  try{await needRefs();await LIBS;const box=document.getElementById('refbox');if(!box||location.hash.slice(1)!==`ref-${s.id}-${r.id}`)return;const f=window.REFS&&REFS[`${s.id}-${r.id}`];box.innerHTML='';if(!f)throw new Error('no ref');await f(box,{s,r,md,v:window.CATV||{}})}
+  catch(e){const b=document.getElementById('refbox');if(b)b.innerHTML='<div class="empty"><b>เปิดข้อมูลนี้ไม่ได้</b><p class="foot">ลองรีเฟรชหน้า</p></div>'}
+}
+async function mockPage(m){
+  topbar('','หน้าแรก');setColor(null);main.style.setProperty('--c',MKC[0]);main.style.setProperty('--cbg',MKC[1]);main.innerHTML='<div class="foot">กำลังโหลดข้อสอบ…</div>';
+  try{const [bank]=await Promise.all([getText(`mock/${m.id}.json`+(((window.CATV||{}).mk||{})[m.id]?'?v='+CATV.mk[m.id]:'')).then(JSON.parse),needMock(),LIBS]);if(location.hash.slice(1)!=='mock-'+m.id)return;MOCK.page(main,m,bank,{md,esc})}
+  catch(e){console.error(e);main.innerHTML='<div class="empty"><b>เปิดชุดข้อสอบไม่ได้</b><p class="foot">ลองรีเฟรชหน้า</p></div>'}
+}
+function route(){
+  if(!CAT)return;const h=location.hash.slice(1);main.onclick=null;filter=0;current=null;window.scrollTo(0,0);main.style.removeProperty('--c');main.style.removeProperty('--cbg');TRK.view(h);
+  if(h==='support')return support(false);if(h==='feedback')return support(true);
+  if(h==='guide')return guide();if(h==='preview')return preview();
+  if(h.startsWith('mock-')){const m=(CAT.mocks||[]).find(x=>'mock-'+x.id===h&&!x.soon);if(m)return mockPage(m)}
+  if(h.startsWith('ref-')){for(const x of CAT.subjects){if(h==='ref-'+x.id&&(x.refs||[]).length)return refList(x);for(const r of x.refs||[])if(h===`ref-${x.id}-${r.id}`)return refItem(x,r)}}
+  const s=CAT.subjects.find(x=>x.id===h);if(s)return subject(s);
+  for(const x of CAT.subjects)for(const l of x.levels)if(gid(l)===h)return grade(x,l);
+  for(const x of CAT.subjects)for(const e of x.exams||[])if(e.id===h)return exam(x,e);
+  EX=null;
+  const c=tree().find(x=>x.c.id===h);if(c)return chapter(c);
+  home();
+}
+main.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]');if(g){e.preventDefault();document.getElementById(g.dataset.go)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return}
+  const f=e.target.closest('[data-f]');if(f){filter=+f.dataset.f;main.querySelectorAll('[data-f]').forEach(x=>x.classList.toggle('on',x===f));renderProblems();return}
+  const a=e.target.closest('[data-ans],[data-sol]');if(a){const el=a.closest('.pb').querySelector('#'+(a.dataset.ans?'a'+a.dataset.ans:'s'+a.dataset.sol));el.hidden=!el.hidden;a.setAttribute('aria-expanded',String(!el.hidden));a.textContent=(el.hidden?'ดู':'ซ่อน')+(a.dataset.ans?'คำตอบ':'วิธีทำ');return}
+  const th=e.target.closest('[data-think]');if(th){const b=th.nextElementSibling;b.hidden=!b.hidden;th.textContent=b.hidden?'ลองคิดเองก่อน แล้วกดดูวิธีทำ':'ซ่อนวิธีทำ';return}
+  const dn=e.target.closest('[data-done]');if(dn&&current){const k=current.id+':'+dn.dataset.done;const on=!done[k];if(on){done[k]=1;burst(dn)}else delete done[k];save();renderProblems()}
+});
+function burst(el){const r=el.getBoundingClientRect(),cols=['#f97316','#14b8a6','#facc15','#ec4899','#3b82f6'];for(let i=0;i<22;i++){const d=document.createElement('i');d.className='boom';d.style.left=r.left+r.width/2+'px';d.style.top=r.top+'px';d.style.background=cols[i%5];const a=Math.random()*Math.PI*2,v=60+Math.random()*90;d.style.setProperty('--dx',Math.cos(a)*v+'px');d.style.setProperty('--dy',Math.sin(a)*v-40+'px');d.style.setProperty('--r',Math.random()*540+'deg');document.body.appendChild(d);setTimeout(()=>d.remove(),950)}}
+
+/* ---------- สถิติการใช้งาน (ไม่เก็บข้อมูลส่วนตัว นับเฉพาะหน้าและเวลา) ---------- */
+const CFG=window.KLANG_CONFIG||{};
+if(CFG.cfBeacon){const sc=document.createElement('script');sc.defer=true;sc.src='https://static.cloudflareinsights.com/beacon.min.js';sc.dataset.cfBeacon=JSON.stringify({token:CFG.cfBeacon});document.head.appendChild(sc)}
+const TRK=(()=>{const on=CFG.track!==false&&/^https?:$/.test(location.protocol);let sid='';try{sid=localStorage.getItem('klang-sid')||'';if(!/^[a-z0-9]{6,32}$/.test(sid)){sid=(Math.random().toString(36).slice(2,10)+Date.now().toString(36)).replace(/[^a-z0-9]/g,'');localStorage.setItem('klang-sid',sid)}}catch(e){sid='t'+Math.random().toString(36).slice(2,12)}
+  let cur=null,t0=0,acc=0;
+  const send=o=>{if(!on)return;try{const d=JSON.stringify(Object.assign({sid},o));if(navigator.sendBeacon&&navigator.sendBeacon('/api/t',new Blob([d],{type:'application/json'})))return;fetch('/api/t',{method:'POST',body:d,keepalive:true,headers:{'content-type':'application/json'}}).catch(()=>{})}catch(e){}};
+  const flush=()=>{if(t0){acc+=Date.now()-t0;t0=0}const s=Math.round(acc/1000);acc=0;if(cur&&s>=2)send({k:'t',p:cur,s:Math.min(s,1800)})};
+  const norm=h=>(h||'home').toLowerCase().replace(/[^a-z0-9:\-_.]/g,'').slice(0,80)||'home';
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush();else if(cur)t0=Date.now()});
+  addEventListener('pagehide',flush);
+  return{view(h){const p=norm(h);if(p===cur)return;flush();cur=p;t0=document.visibilityState==='visible'?Date.now():0;send({k:'v',p})},ev(name){send({k:'x',p:norm(name)})}};
+})();
+const FF=CFG.feedbackForm||null;
+const formUrl=(type,page,embed)=>{if(!FF)return'#feedback';const q=new URLSearchParams();q.set('usp','pp_url');if(embed)q.set('embedded','true');if(type)q.set(FF.typeEntry,type);if(page)q.set(FF.pageEntry,page);return FF.url+'?'+q.toString()};
+const KLANG=window.KLANG={ev:TRK.ev,formUrl,
+  card:()=>`<div class="thx"><div><b>เว็บนี้ช่วยได้ไหม?</b> ถ้าชอบ ให้กำลังใจหรือบอกความเห็นเราได้นะ</div><a href="#support">💛 ให้กำลังใจผู้จัดทำ</a><a href="#feedback">💬 บอกความเห็น</a></div>`,
+  rptBtn:(where,label)=>FF?`<a class="rptb" href="${esc(formUrl(FF.typeError,String(where).slice(0,300)))}" target="_blank" rel="noopener" title="${esc(label||'')}">⚑ แจ้งข้อผิดพลาด</a>`:''};
+
+const SVGI={
+ facebook:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg>',
+ line:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 5.64 2 10.13c0 4.02 3.56 7.39 8.37 8.03.33.07.77.22.88.5.1.25.07.65.03.9l-.14.86c-.04.25-.2.99.87.54 1.07-.45 5.77-3.4 7.87-5.82C21.33 13.55 22 11.92 22 10.13 22 5.64 17.52 2 12 2zM8.1 12.6H6.1a.53.53 0 0 1-.53-.53V8.1a.53.53 0 1 1 1.06 0v3.44H8.1a.53.53 0 1 1 0 1.06zm2.06-.53a.53.53 0 1 1-1.06 0V8.1a.53.53 0 1 1 1.06 0v3.97zm4.78 0a.53.53 0 0 1-.95.32l-2.03-2.77v2.45a.53.53 0 1 1-1.06 0V8.1a.53.53 0 0 1 .95-.32l2.03 2.77V8.1a.53.53 0 1 1 1.06 0v3.97zm3.21-2.51a.53.53 0 1 1 0 1.06h-1.47v.92h1.47a.53.53 0 1 1 0 1.06h-2a.53.53 0 0 1-.53-.53V8.1c0-.29.24-.53.53-.53h2a.53.53 0 1 1 0 1.06h-1.47v.93h1.47z"/></svg>',
+ instagram:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16zM12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.31-1.46.72-2.13 1.38A5.9 5.9 0 0 0 .63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.31.79.72 1.46 1.38 2.13a5.9 5.9 0 0 0 2.13 1.38c.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.9 5.9 0 0 0 2.13-1.38 5.9 5.9 0 0 0 1.38-2.13c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.9 5.9 0 0 0-1.38-2.13A5.9 5.9 0 0 0 19.86.63C19.1.33 18.22.13 16.95.07 15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg>',
+ tiktok:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 0h-3.95v16.26a3.42 3.42 0 1 1-2.4-3.27V8.97a7.37 7.37 0 1 0 6.35 7.29V8.06a9.3 9.3 0 0 0 5.4 1.72V5.83A5.42 5.42 0 0 1 16.6 0z"/></svg>',
+ email:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 5h18v14H3z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="m3 6 9 7 9-7"/></svg>'};
+function creatorCard(){const C=CFG.creator;if(!C)return'';const v=x=>{const t=String(x||'').trim();return t==='-'?'':t};
+  const fb=v(C.facebook),ln=v(C.line),ig=v(C.instagram).replace(/^@/,''),tt=v(C.tiktok).replace(/^@/,''),em=v(C.email);
+  const L=[
+    ['facebook','Facebook Page',fb&&fb.replace(/^https?:\/\/(www\.)?/,''),fb&&(/^https?:/.test(fb)?fb:'https://facebook.com/'+fb),'#1877f2'],
+    ['line','LINE',ln,ln&&(/^https?:/.test(ln)?ln:'https://line.me/R/ti/p/'+encodeURIComponent(ln.startsWith('@')?ln:'@'+ln)),'#06c755'],
+    ['instagram','Instagram',ig&&'@'+ig,ig&&'https://instagram.com/'+encodeURIComponent(ig),'#e1306c'],
+    ['tiktok','TikTok',tt&&'@'+tt,tt&&'https://www.tiktok.com/@'+encodeURIComponent(tt),'currentColor'],
+    ['email','อีเมล',em,em&&'mailto:'+em,'#0b5d7a']];
+  const row=([k,lab,show,href,col])=>{const inner=`<span class="wi" style="color:${col}">${SVGI[k]}</span><span class="wt"><b>${lab}</b><span>${show?esc(show):'-'}</span></span>`;
+    return`<li>${show?`<a href="${esc(href)}" ${k==='email'?'':'target="_blank" rel="noopener"'}>${inner}</a>`:`<div class="off">${inner}</div>`}</li>`};
+  return`<div class="bx who2"><h3>👋 ผู้จัดทำ</h3>${v(C.name)?`<div class="wn">${esc(v(C.name))}</div>`:''}${v(C.about)?`<div class="mission"><div class="mk">🎯 เป้าหมายของเรา</div><p>📚 ${esc(v(C.about))}</p><div class="mt"><span>✅ ฟรีทุกบท</span><span>✅ ไม่ต้องสมัคร</span><span>✅ ไม่มีโฆษณา</span></div></div>`:''}<ul class="wl">${L.map(row).join('')}</ul></div>`}
+/* ---------- หน้าสนับสนุนและความคิดเห็น ---------- */
+function support(toForm){
+  topbar('','หน้าแรก');setColor(null);main.style.setProperty('--c','light-dark(#0b5d7a,#7cc8e3)');main.style.setProperty('--cbg','light-dark(#e6f1f5,#13303b)');
+  const qr=CFG.donateQR||'';
+  main.innerHTML=`<div class="band"><span class="ic" style="font-size:34px">💬</span><div><div class="crumb"><a href="#">หน้าแรก</a></div><h1 class="title">แสดงความคิดเห็นและให้กำลังใจ</h1><p class="lead wide">บอกเราได้ว่าชอบอะไร อยากให้ปรับตรงไหน หรือเจอข้อผิดพลาดที่ไหน ทุกความเห็นช่วยให้เว็บดีขึ้น</p></div></div>
+  <div class="sp"><div class="col"><div class="bx"><h3>💛 ให้กำลังใจผู้จัดทำ</h3>
+    ${qr?`<img class="qrb" src="${esc(qr)}" alt="QR สำหรับสนับสนุน" onerror="this.outerHTML='<div class=qre>ยังไม่ได้ใส่รูป QR<br>(วางไฟล์ที่ public/${esc(qr)})</div>'">`:'<div class="qre">ยังไม่ได้ตั้งค่ารูป QR</div>'}
+    ${CFG.donateName?`<div class="qrn">${esc(CFG.donateName)}</div>`:''}
+    <p class="foot" style="text-align:center;margin:0 0 10px">สแกนด้วยแอปธนาคารหรือวอลเล็ตใดก็ได้ จำนวนเท่าไรก็ได้</p>
+    ${qr?`<div class="qrsave"><a class="qrdl" href="${esc(qr)}" download="QR-ให้กำลังใจ-คลังความรู้.png">📥 บันทึกรูป QR</a>
+    <div class="qrhow"><b>เปิดเว็บจากมือถืออยู่ใช่ไหม?</b><ol><li>กด <b>บันทึกรูป QR</b> หรือกดค้างที่รูปแล้วเลือก "บันทึกรูปภาพ" (แคปหน้าจอก็ได้)</li><li>เปิดแอปธนาคารหรือทรูมันนี่ แล้วไปที่ <b>สแกน</b></li><li>กด <b>ไอคอนรูปภาพ</b> ในหน้าสแกน แล้วเลือกรูป QR ที่บันทึกไว้</li></ol></div></div>`:''}
+    <p style="margin:0 0 8px">ทุกกำลังใจนำไปใช้เป็นค่าโดเมน ค่าเซิร์ฟเวอร์ และเวลาในการทำเนื้อหาและข้อสอบเพิ่ม</p>
+    <p class="foot" style="margin:0">ไม่สะดวกโอนก็ไม่เป็นไร การแชร์เว็บให้เพื่อนหรือคุณครูก็ช่วยเราได้มาก</p>
+    <div class="acts"><button type="button" id="share">🔗 แชร์เว็บนี้</button></div><p class="foot" id="sharest"></p></div>${creatorCard()}</div>
+  <div class="bx" id="fb"><h3>💬 ส่งความคิดเห็น</h3>
+    ${FF?`<p class="foot" style="margin:0 0 8px">ชม ติ แจ้งข้อผิดพลาด หรือขอเนื้อหาเพิ่ม กรอกในแบบฟอร์มด้านล่างได้เลย ไม่ต้องใส่ชื่อ</p><iframe class="gform" src="${esc(formUrl(FF.typeChat,'support',true))}" title="แบบฟอร์มความคิดเห็น" loading="lazy">กำลังโหลด…</iframe><p class="foot" style="margin:8px 0 0">แบบฟอร์มไม่ขึ้น? <a href="${esc(formUrl(FF.typeChat,'support'))}" target="_blank" rel="noopener">เปิดในหน้าใหม่</a></p>`:'<p class="foot">ยังไม่ได้ตั้งค่าแบบฟอร์ม</p>'}</div></div>`;
+  main.onclick=async e=>{
+    if(e.target.closest('#share')){const u=location.origin+location.pathname,st=main.querySelector('#sharest');try{if(navigator.share){await navigator.share({title:'คลังความรู้ ม.1–ม.6',text:'เว็บเรียนคณิต–วิทย์ ม.1–ม.6 ฟรี',url:u})}else{await navigator.clipboard.writeText(u);st.textContent='คัดลอกลิงก์แล้ว นำไปวางแชร์ได้เลย'}}catch(err){}return}
+};
+  if(toForm)setTimeout(()=>main.querySelector('#fb')?.scrollIntoView({behavior:'smooth',block:'start'}),50);
+}
+window.addEventListener('hashchange',route);
+getText('catalog.json').then(t=>{CAT=JSON.parse(t);window.CATV=CAT.v||{};route()}).catch(()=>{main.innerHTML='<div class="empty"><b>โหลดสารบัญไม่ได้</b><p class="foot">ไฟล์ catalog.json หายไป หรือเปิดไฟล์ตรงจากเครื่อง (ต้องเปิดผ่านเว็บ เช่น Cloudflare)</p></div>'});
+}
+</script>
+</body>
+</html>

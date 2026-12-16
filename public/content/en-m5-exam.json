@@ -1,0 +1,632 @@
+{
+"id": "en-m5-exam",
+"title": "แนวข้อสอบภาษาอังกฤษ ม.5",
+"intro": "ข้อสอบปรนัย 4 ตัวเลือก 44 ข้อ ครอบคลุมทั้ง 6 บทของ ม.5 และพาร์ท Reading (รีวิวและบทความ) · ข้อที่มีข้อความให้อ่าน อ่านทั้งหมดก่อนแล้วค่อยตอบ",
+"chs": [
+"Cause & Effect",
+"Contrast",
+"too / enough",
+"Conditionals 2–3",
+"Charts Across Subjects",
+"Idioms & Proverbs",
+"Reading"
+],
+"q": [
+{
+"ch": 1,
+"t": "The match was cancelled ___ the heavy rain.",
+"c": [
+"because",
+"because of",
+"so",
+"therefore"
+],
+"a": 1,
+"s": [
+"the heavy rain เป็นคำนาม"
+]
+},
+{
+"ch": 1,
+"t": "The flight was delayed ___ it was foggy.",
+"c": [
+"because",
+"owing to",
+"as a result of",
+"due to"
+],
+"a": 0,
+"s": [
+"ตามด้วยประโยค ใช้ because"
+]
+},
+{
+"ch": 1,
+"t": "He didn't train. ___, he lost the race.",
+"c": [
+"Although",
+"Because",
+"As a result",
+"Due to"
+],
+"a": 2,
+"s": [
+"ผลขึ้นประโยคใหม่"
+]
+},
+{
+"ch": 1,
+"t": "Deforestation can ___ floods and landslides.",
+"c": [
+"due to",
+"result from",
+"result in",
+"be caused by"
+],
+"a": 2,
+"s": [
+"เหตุ result in ผล"
+]
+},
+{
+"ch": 1,
+"t": "Lung disease often ___ smoking.",
+"c": [
+"results from",
+"leads to",
+"causes",
+"results in"
+],
+"a": 0,
+"s": [
+"ผล result from เหตุ"
+]
+},
+{
+"ch": 1,
+"t": "___ your help, we finished on time.",
+"c": [
+"Thanks to",
+"Despite",
+"Although",
+"Because"
+],
+"a": 0,
+"s": [
+"thanks to + คำนาม (ผลดี)"
+]
+},
+{
+"ch": 2,
+"t": "___ the rain, we went for a walk.",
+"c": [
+"Despite",
+"However",
+"But",
+"Although"
+],
+"a": 0,
+"s": [
+"despite + คำนาม"
+]
+},
+{
+"ch": 2,
+"t": "___ she was tired, she kept working.",
+"c": [
+"Despite",
+"In spite of",
+"Although",
+"However"
+],
+"a": 2,
+"s": [
+"although + ประโยค"
+]
+},
+{
+"ch": 2,
+"t": "The plan was good. ___, it failed.",
+"c": [
+"Despite",
+"However",
+"Because",
+"Although"
+],
+"a": 1,
+"s": [
+"ขึ้นประโยคใหม่ ใช้ However"
+]
+},
+{
+"ch": 2,
+"t": "I like the mountains, ___ my sister prefers the beach.",
+"c": [
+"because",
+"so",
+"despite",
+"whereas"
+],
+"a": 3,
+"s": [
+"เปรียบเทียบความต่าง"
+]
+},
+{
+"ch": 2,
+"t": "In spite ___ his injury, he finished the race.",
+"c": [
+"the",
+"of",
+"that",
+"to"
+],
+"a": 1,
+"s": [
+"in spite of"
+]
+},
+{
+"ch": 2,
+"t": "Which sentence is correct?",
+"c": [
+"Despite it was cold, we swam.",
+"Despite the cold, we swam.",
+"In spite the cold, we swam.",
+"Although it was cold, but we swam."
+],
+"a": 1,
+"s": [
+"despite + คำนาม"
+]
+},
+{
+"ch": 3,
+"t": "The coffee is ___ hot to drink.",
+"c": [
+"very",
+"too",
+"enough",
+"so"
+],
+"a": 1,
+"s": [
+"too … to"
+]
+},
+{
+"ch": 3,
+"t": "She is ___ to vote.",
+"c": [
+"enough old",
+"old enough",
+"too old",
+"so old"
+],
+"a": 1,
+"s": [
+"adj + enough"
+]
+},
+{
+"ch": 3,
+"t": "We don't have ___ to finish the project today.",
+"c": [
+"so time",
+"time enough",
+"enough time",
+"too time"
+],
+"a": 2,
+"s": [
+"enough + noun"
+]
+},
+{
+"ch": 3,
+"t": "The box is so heavy that I can't lift it. = The box is too heavy ___.",
+"c": [
+"that I lift",
+"to lift it for me",
+"for me to lift it",
+"for me to lift"
+],
+"a": 3,
+"s": [
+"ไม่ใส่กรรมซ้ำ"
+]
+},
+{
+"ch": 3,
+"t": "I have two brothers. One is a doctor, and ___ is a pilot.",
+"c": [
+"others",
+"another",
+"other",
+"the other"
+],
+"a": 3,
+"s": [
+"คนที่เหลือของสอง"
+]
+},
+{
+"ch": 3,
+"t": "Some students walk to school; ___ take the bus.",
+"c": [
+"others",
+"the other",
+"other",
+"another"
+],
+"a": 0,
+"s": [
+"others แทนนามพหูพจน์"
+]
+},
+{
+"ch": 4,
+"t": "If I ___ you, I would accept the offer.",
+"c": [
+"will be",
+"am",
+"was being",
+"were"
+],
+"a": 3,
+"s": [
+"Type 2 ใช้ were"
+]
+},
+{
+"ch": 4,
+"t": "If she had left earlier, she ___ the train.",
+"c": [
+"caught",
+"would catch",
+"would have caught",
+"will catch"
+],
+"a": 2,
+"s": [
+"Type 3"
+]
+},
+{
+"ch": 4,
+"t": "If I had a car, I ___ you to the airport.",
+"c": [
+"drove",
+"would have driven",
+"will drive",
+"would drive"
+],
+"a": 3,
+"s": [
+"Type 2: would + V1"
+]
+},
+{
+"ch": 4,
+"t": "I wish I ___ harder last year.",
+"c": [
+"had studied",
+"would study",
+"study",
+"studied"
+],
+"a": 0,
+"s": [
+"เสียดายอดีต: wish + had V3"
+]
+},
+{
+"ch": 4,
+"t": "If I had eaten breakfast, I ___ hungry now.",
+"c": [
+"wouldn't have been",
+"am not",
+"wouldn't be",
+"won't be"
+],
+"a": 2,
+"s": [
+"mixed: อดีต → ผลปัจจุบัน"
+]
+},
+{
+"ch": 4,
+"t": "\"If I won the lottery, I would travel.\" The speaker ___.",
+"c": [
+"probably won't win the lottery",
+"won last year",
+"will win tomorrow",
+"has won the lottery"
+],
+"a": 0,
+"s": [
+"Type 2 = ไม่น่าเกิด"
+]
+},
+{
+"ch": 5,
+"t": "\"Sales fluctuated\" means sales ___.",
+"c": [
+"went up and down",
+"fell to zero",
+"doubled",
+"stayed the same"
+],
+"a": 0,
+"s": [
+"fluctuate = ขึ้นลง"
+]
+},
+{
+"ch": 5,
+"t": "Rice sales ___ 40% of the farm's total income. (คิดเป็น)",
+"c": [
+"consisted",
+"followed by",
+"levelled off",
+"accounted for"
+],
+"a": 3,
+"s": [
+"account for = คิดเป็น"
+]
+},
+{
+"ch": 5,
+"t": "Water vapour cools and ___ into clouds.",
+"c": [
+"condenses",
+"melts",
+"boils",
+"evaporates"
+],
+"a": 0,
+"s": [
+"ควบแน่น"
+]
+},
+{
+"ch": 5,
+"t": "From 5% to 15% means the figure ___.",
+"c": [
+"tripled",
+"doubled",
+"stayed stable",
+"halved"
+],
+"a": 0,
+"s": [
+"15 = 3 × 5"
+]
+},
+{
+"ch": 5,
+"t": "A steeper slope on a distance–time graph shows ___.",
+"c": [
+"no movement",
+"a stop",
+"a lower speed",
+"a higher speed"
+],
+"a": 3,
+"s": [
+"ชันมาก = เร็วมาก"
+]
+},
+{
+"ch": 5,
+"t": "The course ___ three modules: grammar, reading and writing.",
+"c": [
+"results from",
+"is proportional",
+"consists of",
+"follows by"
+],
+"a": 2,
+"s": [
+"consist of = ประกอบด้วย"
+]
+},
+{
+"ch": 6,
+"t": "\"The exam was a piece of cake.\" The exam was ___.",
+"c": [
+"cancelled",
+"delicious",
+"very easy",
+"very hard"
+],
+"a": 2,
+"s": [
+"a piece of cake = ง่ายมาก"
+]
+},
+{
+"ch": 6,
+"t": "\"Don't spill the beans!\" means ___.",
+"c": [
+"อย่าทำถั่วหก",
+"อย่าเปิดเผยความลับ",
+"อย่ากินถั่ว",
+"อย่าซื้อถั่ว"
+],
+"a": 1,
+"s": [
+"spill the beans = เผยความลับ"
+]
+},
+{
+"ch": 6,
+"t": "Which Thai expression matches \"When in Rome, do as the Romans do\"?",
+"c": [
+"น้ำขึ้นให้รีบตัก",
+"ช้า ๆ ได้พร้าเล่มงาม",
+"ยิงปืนนัดเดียวได้นกสองตัว",
+"เข้าเมืองตาหลิ่ว ต้องหลิ่วตาตาม"
+],
+"a": 3,
+"s": [
+"ปรับตัวตามธรรมเนียม"
+]
+},
+{
+"ch": 6,
+"t": "\"She is as busy as a bee.\" This is a ___.",
+"c": [
+"question",
+"metaphor",
+"simile",
+"proverb"
+],
+"a": 2,
+"s": [
+"ใช้ as … as = simile"
+]
+},
+{
+"ch": 6,
+"t": "\"I go to the cinema once in a blue moon.\" The speaker goes ___.",
+"c": [
+"every day",
+"never",
+"every week",
+"very rarely"
+],
+"a": 3,
+"s": [
+"นาน ๆ ครั้ง"
+]
+},
+{
+"ch": 6,
+"t": "Which idiom means \"very expensive\"?",
+"c": [
+"break the ice",
+"cost an arm and a leg",
+"hit the books",
+"under the weather"
+],
+"a": 1,
+"s": [
+"cost an arm and a leg"
+]
+},
+{
+"ch": 7,
+"t": "> **Read the review.** ⭐⭐⭐ **Review: CityRide e-Scooters** — I used CityRide scooters for a week during my trip to Bangkok. The app is easy to use: you simply scan the QR code, and the scooter unlocks. Prices are reasonable at 5 baht to unlock plus 3 baht per minute. However, finding a scooter was sometimes difficult, especially in the evening. Twice, the battery was too low to complete my journey, so I had to walk the rest of the way. Despite these problems, I would use CityRide again for short trips, as it is much faster than walking and cheaper than a taxi. — Lena, Germany\n\nHow much does a 10-minute ride cost?",
+"c": [
+"50 baht",
+"8 baht",
+"30 baht",
+"35 baht"
+],
+"a": 3,
+"s": [
+"5 + (3 × 10) = 35 บาท"
+]
+},
+{
+"ch": 7,
+"t": "> **Read the review.** ⭐⭐⭐ **Review: CityRide e-Scooters** — I used CityRide scooters for a week during my trip to Bangkok. The app is easy to use: you simply scan the QR code, and the scooter unlocks. Prices are reasonable at 5 baht to unlock plus 3 baht per minute. However, finding a scooter was sometimes difficult, especially in the evening. Twice, the battery was too low to complete my journey, so I had to walk the rest of the way. Despite these problems, I would use CityRide again for short trips, as it is much faster than walking and cheaper than a taxi. — Lena, Germany\n\nWhat problem did Lena have twice?",
+"c": [
+"The app did not work.",
+"The battery was too low to finish the trip.",
+"The price was too high.",
+"The scooter was stolen."
+],
+"a": 1,
+"s": [
+"the battery was too low to complete my journey"
+]
+},
+{
+"ch": 7,
+"t": "> **Read the review.** ⭐⭐⭐ **Review: CityRide e-Scooters** — I used CityRide scooters for a week during my trip to Bangkok. The app is easy to use: you simply scan the QR code, and the scooter unlocks. Prices are reasonable at 5 baht to unlock plus 3 baht per minute. However, finding a scooter was sometimes difficult, especially in the evening. Twice, the battery was too low to complete my journey, so I had to walk the rest of the way. Despite these problems, I would use CityRide again for short trips, as it is much faster than walking and cheaper than a taxi. — Lena, Germany\n\nWhat is Lena's overall opinion?",
+"c": [
+"She prefers taxis.",
+"She thinks it is too expensive.",
+"She will never use it again.",
+"She would use it again for short trips."
+],
+"a": 3,
+"s": [
+"Despite these problems, I would use CityRide again for short trips"
+]
+},
+{
+"ch": 7,
+"t": "> **Read the review.** ⭐⭐⭐ **Review: CityRide e-Scooters** — I used CityRide scooters for a week during my trip to Bangkok. The app is easy to use: you simply scan the QR code, and the scooter unlocks. Prices are reasonable at 5 baht to unlock plus 3 baht per minute. However, finding a scooter was sometimes difficult, especially in the evening. Twice, the battery was too low to complete my journey, so I had to walk the rest of the way. Despite these problems, I would use CityRide again for short trips, as it is much faster than walking and cheaper than a taxi. — Lena, Germany\n\nWhy does Lena give three stars instead of five?",
+"c": [
+"It was more expensive than a taxi.",
+"It was slower than walking.",
+"The scooters were hard to find sometimes and batteries were low.",
+"The app was hard to use."
+],
+"a": 2,
+"s": [
+"ข้อเสียที่กล่าวไว้"
+]
+},
+{
+"ch": 7,
+"t": "> **Read the article.** Microplastics are tiny pieces of plastic less than 5 millimetres long. They come from larger plastic items that break down over time, as well as from products such as synthetic clothing, which releases fibres when washed. Because microplastics are so small, they easily enter rivers and oceans, where fish and other animals swallow them. As a result, microplastics have been found in seafood, salt and even drinking water. Scientists are still studying how they affect human health. Nevertheless, many countries have already banned microbeads in cosmetics, and researchers are developing washing-machine filters to catch fibres before they reach the water.\n\nHow small are microplastics?",
+"c": [
+"bigger than a fish",
+"more than 5 cm",
+"less than 5 mm",
+"exactly 1 m"
+],
+"a": 2,
+"s": [
+"less than 5 millimetres"
+]
+},
+{
+"ch": 7,
+"t": "> **Read the article.** Microplastics are tiny pieces of plastic less than 5 millimetres long. They come from larger plastic items that break down over time, as well as from products such as synthetic clothing, which releases fibres when washed. Because microplastics are so small, they easily enter rivers and oceans, where fish and other animals swallow them. As a result, microplastics have been found in seafood, salt and even drinking water. Scientists are still studying how they affect human health. Nevertheless, many countries have already banned microbeads in cosmetics, and researchers are developing washing-machine filters to catch fibres before they reach the water.\n\nWhich is NOT mentioned as a source of microplastics?",
+"c": [
+"synthetic clothing",
+"glass bottles",
+"microbeads in cosmetics",
+"larger plastic items breaking down"
+],
+"a": 1,
+"s": [
+"บทความไม่ได้กล่าวถึงขวดแก้ว"
+]
+},
+{
+"ch": 7,
+"t": "> **Read the article.** Microplastics are tiny pieces of plastic less than 5 millimetres long. They come from larger plastic items that break down over time, as well as from products such as synthetic clothing, which releases fibres when washed. Because microplastics are so small, they easily enter rivers and oceans, where fish and other animals swallow them. As a result, microplastics have been found in seafood, salt and even drinking water. Scientists are still studying how they affect human health. Nevertheless, many countries have already banned microbeads in cosmetics, and researchers are developing washing-machine filters to catch fibres before they reach the water.\n\nThe word \"Nevertheless\" introduces ___.",
+"c": [
+"actions being taken although research is not finished",
+"an example of seafood",
+"a definition",
+"a cause"
+],
+"a": 0,
+"s": [
+"nevertheless = อย่างไรก็ตาม"
+]
+},
+{
+"ch": 7,
+"t": "> **Read the article.** Microplastics are tiny pieces of plastic less than 5 millimetres long. They come from larger plastic items that break down over time, as well as from products such as synthetic clothing, which releases fibres when washed. Because microplastics are so small, they easily enter rivers and oceans, where fish and other animals swallow them. As a result, microplastics have been found in seafood, salt and even drinking water. Scientists are still studying how they affect human health. Nevertheless, many countries have already banned microbeads in cosmetics, and researchers are developing washing-machine filters to catch fibres before they reach the water.\n\nWhat is the main purpose of the article?",
+"c": [
+"to sell washing machines",
+"to explain what microplastics are, their effects and responses",
+"to advertise cosmetics",
+"to describe fishing in Thailand"
+],
+"a": 1,
+"s": [
+"ภาพรวมของบทความ"
+]
+}
+]
+}

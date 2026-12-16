@@ -1,0 +1,902 @@
+{
+"id": "en-m1-exam",
+"title": "แนวข้อสอบภาษาอังกฤษ ม.1",
+"intro": "ข้อสอบปรนัย 4 ตัวเลือก 63 ข้อ ครอบคลุมทั้ง 10 บทของ ม.1 และพาร์ท Reading (อ่านโปสเตอร์และเรื่องสั้น) · ข้อที่มีป้ายหรือเรื่องให้อ่าน อ่านทั้งหมดก่อนแล้วค่อยตอบ",
+"chs": [
+"Hello & Me",
+"Daily Routine",
+"What's Happening?",
+"Food & Shopping",
+"Directions",
+"Comparing",
+"Last Weekend",
+"Plans & Invitations",
+"Likes & Opinions",
+"Festivals",
+"Reading"
+],
+"q": [
+{
+"ch": 1,
+"t": "A: Nice to meet you. B: ___",
+"c": [
+"See you.",
+"I'm fine.",
+"Nice to meet you, too.",
+"You're welcome."
+],
+"a": 2,
+"s": [
+"ตอบ Nice to meet you ด้วย Nice to meet you, too."
+]
+},
+{
+"ch": 1,
+"t": "My sister and I ___ students at Ban Suan School.",
+"c": [
+"are",
+"be",
+"am",
+"is"
+],
+"a": 0,
+"s": [
+"My sister and I = we ใช้ are"
+]
+},
+{
+"ch": 1,
+"t": "Ken ___ two brothers and one sister.",
+"c": [
+"has",
+"is",
+"are",
+"have"
+],
+"a": 0,
+"s": [
+"Ken = he ใช้ has"
+]
+},
+{
+"ch": 1,
+"t": "You step on someone's foot by accident. What do you say?",
+"c": [
+"Good luck.",
+"Excuse me.",
+"Thank you.",
+"I'm sorry."
+],
+"a": 3,
+"s": [
+"ทำผิดไปแล้วใช้ I'm sorry"
+]
+},
+{
+"ch": 1,
+"t": "A: ___ B: I'm from Udon Thani.",
+"c": [
+"Where do you live now?",
+"Where are you from?",
+"How are you?",
+"What's your name?"
+],
+"a": 1,
+"s": [
+"คำตอบบอกที่มา ถามด้วย Where are you from?"
+]
+},
+{
+"ch": 1,
+"t": "A: Is Mr. Brown your teacher? B: Yes, ___",
+"c": [
+"he is.",
+"he's.",
+"I am.",
+"she is."
+],
+"a": 0,
+"s": [
+"ตอบ Yes ห้ามย่อ he's และ Mr. ใช้ he"
+]
+},
+{
+"ch": 2,
+"t": "My father ___ to work by train every day.",
+"c": [
+"go",
+"goes",
+"going",
+"is go"
+],
+"a": 1,
+"s": [
+"father = he, every day → Present Simple เติม es"
+]
+},
+{
+"ch": 2,
+"t": "Mai ___ like spicy food.",
+"c": [
+"isn't",
+"not",
+"don't",
+"doesn't"
+],
+"a": 3,
+"s": [
+"Mai = she ใช้ doesn't"
+]
+},
+{
+"ch": 2,
+"t": "Which sentence is correct?",
+"c": [
+"Always he is late.",
+"He is late always.",
+"He always is late.",
+"He is always late."
+],
+"a": 3,
+"s": [
+"adverb of frequency อยู่หลัง verb to be"
+]
+},
+{
+"ch": 2,
+"t": "\"A quarter to nine\" is ___.",
+"c": [
+"8:45",
+"9:45",
+"9:15",
+"8:15"
+],
+"a": 0,
+"s": [
+"อีก 15 นาทีจะ 9 โมง = 8:45"
+]
+},
+{
+"ch": 2,
+"t": "___ your brother play the piano?",
+"c": [
+"Are",
+"Do",
+"Does",
+"Is"
+],
+"a": 2,
+"s": [
+"brother = he ใช้ Does"
+]
+},
+{
+"ch": 2,
+"t": "We have English lessons ___ Mondays and Thursdays.",
+"c": [
+"to",
+"in",
+"at",
+"on"
+],
+"a": 3,
+"s": [
+"วันในสัปดาห์ใช้ on"
+]
+},
+{
+"ch": 3,
+"t": "Look! The boys ___ football in the rain.",
+"c": [
+"play",
+"plays",
+"are playing",
+"is playing"
+],
+"a": 2,
+"s": [
+"Look! = กำลังเกิดขึ้น, boys พหูพจน์ → are playing"
+]
+},
+{
+"ch": 3,
+"t": "Which -ing form is spelled correctly?",
+"c": [
+"sitting",
+"swiming",
+"writting",
+"makeing"
+],
+"a": 0,
+"s": [
+"sit ซ้ำ t → sitting, swim → swimming, write → writing, make → making"
+]
+},
+{
+"ch": 3,
+"t": "A: What is Dad doing? B: He ___ the car.",
+"c": [
+"washing",
+"washes",
+"is washing",
+"wash"
+],
+"a": 2,
+"s": [
+"ถามด้วย Present Continuous ตอบด้วย is + V-ing"
+]
+},
+{
+"ch": 3,
+"t": "Which sentence is NOT correct?",
+"c": [
+"She is reading now.",
+"They are eating lunch.",
+"We are waiting for you.",
+"I am wanting a new bag."
+],
+"a": 3,
+"s": [
+"want ไม่ใช้รูป -ing"
+]
+},
+{
+"ch": 3,
+"t": "Grandma usually ___ TV in the evening, but tonight she ___ a book.",
+"c": [
+"is watching / reads",
+"watches / is reading",
+"watch / is reading",
+"watches / reads"
+],
+"a": 1,
+"s": [
+"usually → Present Simple, tonight (ตอนนี้) → Present Continuous"
+]
+},
+{
+"ch": 3,
+"t": "\"A cat is sleeping under the table.\" Where is the cat?",
+"c": [
+"หลังโต๊ะ",
+"บนโต๊ะ",
+"ใต้โต๊ะ",
+"ข้างโต๊ะ"
+],
+"a": 2,
+"s": [
+"under = ใต้"
+]
+},
+{
+"ch": 4,
+"t": "I'd like ___ apple and ___ banana, please.",
+"c": [
+"a / an",
+"a / a",
+"an / a",
+"an / an"
+],
+"a": 2,
+"s": [
+"apple เสียงสระ → an, banana → a"
+]
+},
+{
+"ch": 4,
+"t": "How ___ sugar do you want in your coffee?",
+"c": [
+"few",
+"any",
+"many",
+"much"
+],
+"a": 3,
+"s": [
+"sugar นับไม่ได้ ใช้ much"
+]
+},
+{
+"ch": 4,
+"t": "There are only ___ eggs in the fridge. Let's buy more.",
+"c": [
+"a few",
+"any",
+"a little",
+"much"
+],
+"a": 0,
+"s": [
+"eggs นับได้ จำนวนน้อย"
+]
+},
+{
+"ch": 4,
+"t": "Can I have a ___ of bread, please?",
+"c": [
+"cup",
+"bottle",
+"slice",
+"glass"
+],
+"a": 2,
+"s": [
+"ขนมปังนับเป็นแผ่น = slice"
+]
+},
+{
+"ch": 4,
+"t": "A: How much ___ these sunglasses? B: 350 baht.",
+"c": [
+"is",
+"are",
+"do",
+"does"
+],
+"a": 1,
+"s": [
+"sunglasses พหูพจน์ใช้ are"
+]
+},
+{
+"ch": 4,
+"t": "A: Anything else? B: ___",
+"c": [
+"Here you are.",
+"No, thank you. That's all.",
+"You're welcome.",
+"Yes, I'm fine."
+],
+"a": 1,
+"s": [
+"ปฏิเสธสุภาพว่าไม่ต้องการอะไรเพิ่ม"
+]
+},
+{
+"ch": 5,
+"t": "The sign says \"No swimming\". What does it mean?",
+"c": [
+"ห้ามว่ายน้ำ",
+"สอนว่ายน้ำ",
+"สระปิด",
+"ว่ายน้ำได้"
+],
+"a": 0,
+"s": [
+"No + V-ing = ห้าม…"
+]
+},
+{
+"ch": 5,
+"t": "___ forget your homework tomorrow.",
+"c": [
+"Don't",
+"Doesn't",
+"Not",
+"No"
+],
+"a": 0,
+"s": [
+"ประโยคห้ามใช้ Don't + V1"
+]
+},
+{
+"ch": 5,
+"t": "The bank is ___ the post office and the school.",
+"c": [
+"behind of",
+"between",
+"next",
+"opposite"
+],
+"a": 1,
+"s": [
+"between … and … = ระหว่าง"
+]
+},
+{
+"ch": 5,
+"t": "A: Excuse me. How can I get to the station? B: ___",
+"c": [
+"It's 7 o'clock.",
+"I'm sorry, I'm busy.",
+"Yes, I can.",
+"Go straight and turn left at the lights."
+],
+"a": 3,
+"s": [
+"ถามทางตอบด้วยการบอกทาง"
+]
+},
+{
+"ch": 5,
+"t": "I wanted to go out, ___ it was raining.",
+"c": [
+"so",
+"and",
+"or",
+"but"
+],
+"a": 3,
+"s": [
+"ขัดแย้งกันใช้ but"
+]
+},
+{
+"ch": 5,
+"t": "First, wash the rice. ___, put it in the rice cooker. Finally, press the button.",
+"c": [
+"Finally",
+"Next",
+"First",
+"Before"
+],
+"a": 1,
+"s": [
+"ขั้นกลางใช้ Next / Then"
+]
+},
+{
+"ch": 6,
+"t": "An elephant is ___ than a tiger.",
+"c": [
+"big",
+"bigger",
+"biggest",
+"more big"
+],
+"a": 1,
+"s": [
+"มี than ใช้ขั้นกว่า big → bigger"
+]
+},
+{
+"ch": 6,
+"t": "This is ___ book in the library.",
+"c": [
+"the oldest",
+"oldest",
+"the older",
+"older"
+],
+"a": 0,
+"s": [
+"in the library เทียบกับทั้งหมด ใช้ the + ขั้นสุด"
+]
+},
+{
+"ch": 6,
+"t": "My phone is ___ expensive than yours.",
+"c": [
+"most",
+"much",
+"more",
+"the more"
+],
+"a": 2,
+"s": [
+"expensive ยาว ใช้ more"
+]
+},
+{
+"ch": 6,
+"t": "Tom is 160 cm. Ben is 160 cm. Tom is ___ Ben.",
+"c": [
+"the tallest",
+"shorter than",
+"taller than",
+"as tall as"
+],
+"a": 3,
+"s": [
+"สูงเท่ากันใช้ as … as"
+]
+},
+{
+"ch": 6,
+"t": "___ the hotel was cheap, it was very clean.",
+"c": [
+"Because",
+"But",
+"Although",
+"So"
+],
+"a": 2,
+"s": [
+"แม้ว่า… ใช้ although หน้าประโยคย่อย"
+]
+},
+{
+"ch": 6,
+"t": "Which is correct?",
+"c": [
+"gooder",
+"more good",
+"better",
+"best than"
+],
+"a": 2,
+"s": [
+"good – better – best"
+]
+},
+{
+"ch": 7,
+"t": "We ___ to Hua Hin last weekend.",
+"c": [
+"going",
+"go",
+"goes",
+"went"
+],
+"a": 3,
+"s": [
+"last weekend → อดีต go → went"
+]
+},
+{
+"ch": 7,
+"t": "I ___ my homework yesterday because I was sick.",
+"c": [
+"didn't do",
+"didn't did",
+"don't do",
+"not did"
+],
+"a": 0,
+"s": [
+"didn't + V1"
+]
+},
+{
+"ch": 7,
+"t": "___ you at school yesterday?",
+"c": [
+"Did",
+"Was",
+"Were",
+"Are"
+],
+"a": 2,
+"s": [
+"you ใช้ were ในอดีต"
+]
+},
+{
+"ch": 7,
+"t": "The past form of \"stop\" is ___.",
+"c": [
+"stoped",
+"stopped",
+"stoping",
+"stops"
+],
+"a": 1,
+"s": [
+"สระสั้น + p ซ้ำ p แล้ว + ed"
+]
+},
+{
+"ch": 7,
+"t": "A: What did you eat for dinner? B: I ___ som tam.",
+"c": [
+"eaten",
+"eats",
+"eat",
+"ate"
+],
+"a": 3,
+"s": [
+"ตอบอดีต eat → ate"
+]
+},
+{
+"ch": 7,
+"t": "Which word is a past time expression?",
+"c": [
+"next year",
+"tomorrow",
+"last month",
+"now"
+],
+"a": 2,
+"s": [
+"last month = เดือนที่แล้ว"
+]
+},
+{
+"ch": 8,
+"t": "Look at those black clouds! It ___ rain.",
+"c": [
+"goes to",
+"is going",
+"will",
+"is going to"
+],
+"a": 3,
+"s": [
+"เห็นหลักฐาน ใช้ be going to"
+]
+},
+{
+"ch": 8,
+"t": "A: The phone is ringing. B: I ___ get it.",
+"c": [
+"will",
+"am going to",
+"going",
+"goes"
+],
+"a": 0,
+"s": [
+"ตัดสินใจทันที ใช้ will"
+]
+},
+{
+"ch": 8,
+"t": "A: Would you like to come to my party? B: ___",
+"c": [
+"No, I'm not.",
+"Yes, please, I'm fine.",
+"Yes, I'd love to.",
+"Yes, I like."
+],
+"a": 2,
+"s": [
+"ตอบรับคำชวนด้วย I'd love to"
+]
+},
+{
+"ch": 8,
+"t": "How about ___ to the cinema tonight?",
+"c": [
+"to go",
+"goes",
+"go",
+"going"
+],
+"a": 3,
+"s": [
+"How about + V-ing"
+]
+},
+{
+"ch": 8,
+"t": "\"Shall I help you with the box?\" The speaker is ___.",
+"c": [
+"asking for help",
+"offering help",
+"saying sorry",
+"saying no"
+],
+"a": 1,
+"s": [
+"Shall I … = เสนอช่วย"
+]
+},
+{
+"ch": 8,
+"t": "A: Let's play basketball after school. B: ___ I have a piano lesson.",
+"c": [
+"Me too.",
+"Good idea!",
+"Sorry, I can't.",
+"Why not?"
+],
+"a": 2,
+"s": [
+"เหตุผลข้างหลังเป็นการปฏิเสธ"
+]
+},
+{
+"ch": 9,
+"t": "I enjoy ___ comics in my free time.",
+"c": [
+"to read",
+"reading",
+"reads",
+"read"
+],
+"a": 1,
+"s": [
+"enjoy + V-ing"
+]
+},
+{
+"ch": 9,
+"t": "The movie was very long and ___.",
+"c": [
+"boring",
+"bore",
+"boredom",
+"bored"
+],
+"a": 0,
+"s": [
+"หนัง (สิ่งที่ทำให้รู้สึก) ใช้ -ing"
+]
+},
+{
+"ch": 9,
+"t": "I was hungry, ___ I made a sandwich.",
+"c": [
+"but",
+"so",
+"or",
+"because"
+],
+"a": 1,
+"s": [
+"ประโยคหลังเป็นผล ใช้ so"
+]
+},
+{
+"ch": 9,
+"t": "A: I think English is fun. B: ___ (agree)",
+"c": [
+"I don't think so.",
+"I agree.",
+"No way.",
+"I'm not sure."
+],
+"a": 1,
+"s": [
+"เห็นด้วยใช้ I agree"
+]
+},
+{
+"ch": 9,
+"t": "She is ___ about the exam tomorrow.",
+"c": [
+"worrying",
+"worry",
+"worries",
+"worried"
+],
+"a": 3,
+"s": [
+"ความรู้สึกของคน ใช้ -ed"
+]
+},
+{
+"ch": 10,
+"t": "Christmas Day is ___ 25 December.",
+"c": [
+"to",
+"in",
+"on",
+"at"
+],
+"a": 2,
+"s": [
+"วันที่ใช้ on"
+]
+},
+{
+"ch": 10,
+"t": "Your friend won a prize. You say: ___",
+"c": [
+"Never mind.",
+"Good luck!",
+"Congratulations!",
+"Happy New Year!"
+],
+"a": 2,
+"s": [
+"แสดงความยินดีใช้ Congratulations"
+]
+},
+{
+"ch": 10,
+"t": "Which question has a RISING tone at the end?",
+"c": [
+"Do you like cats?",
+"How old are you?",
+"What is your name?",
+"Where do you live?"
+],
+"a": 0,
+"s": [
+"คำถาม Yes/No เสียงขึ้น"
+]
+},
+{
+"ch": 10,
+"t": "\"รถคันใหม่ของพ่อ\" in English is ___.",
+"c": [
+"my father's new car",
+"new my father car",
+"father car new",
+"car new of father"
+],
+"a": 0,
+"s": [
+"ผู้เป็นเจ้าของ + คุณศัพท์ + คำนาม"
+]
+},
+{
+"ch": 11,
+"t": "> **Read the poster.** 🎨 **Art Camp for Kids** — Learn to draw and paint with Teacher Joy! · Ages 10–14 · 3–5 April, 9 a.m. – 12 p.m. · City Library, 2nd floor · Fee: 300 baht (art materials included) · Call 081-234-5678 to join. Only 20 seats!\n\nWho can join the camp?",
+"c": [
+"adults only",
+"everyone",
+"children aged 5–9",
+"children aged 10–14"
+],
+"a": 3,
+"s": [
+"Ages 10–14"
+]
+},
+{
+"ch": 11,
+"t": "> **Read the poster.** 🎨 **Art Camp for Kids** — Learn to draw and paint with Teacher Joy! · Ages 10–14 · 3–5 April, 9 a.m. – 12 p.m. · City Library, 2nd floor · Fee: 300 baht (art materials included) · Call 081-234-5678 to join. Only 20 seats!\n\nHow many days is the camp?",
+"c": [
+"2 days",
+"3 days",
+"5 days",
+"1 day"
+],
+"a": 1,
+"s": [
+"3–5 April = วันที่ 3, 4, 5 รวม 3 วัน"
+]
+},
+{
+"ch": 11,
+"t": "> **Read the poster.** 🎨 **Art Camp for Kids** — Learn to draw and paint with Teacher Joy! · Ages 10–14 · 3–5 April, 9 a.m. – 12 p.m. · City Library, 2nd floor · Fee: 300 baht (art materials included) · Call 081-234-5678 to join. Only 20 seats!\n\nWhich sentence is TRUE?",
+"c": [
+"The camp is in the afternoon.",
+"Students don't pay for art materials.",
+"There are 30 seats.",
+"You must buy your own paint."
+],
+"a": 1,
+"s": [
+"art materials included = รวมค่าอุปกรณ์แล้ว"
+]
+},
+{
+"ch": 11,
+"t": "> **Read the story.** Last Sunday, Ploy and her brother Pete went to the market with their mother. Ploy bought a pink umbrella because the rainy season was coming. Pete wanted a toy robot, but it was too expensive, so he bought a book about robots instead. On the way home, it started to rain. Ploy was happy because she had her new umbrella.\n\nWhy did Ploy buy an umbrella?",
+"c": [
+"It was her birthday.",
+"The rainy season was coming.",
+"Her umbrella was broken.",
+"Pete asked her."
+],
+"a": 1,
+"s": [
+"because the rainy season was coming"
+]
+},
+{
+"ch": 11,
+"t": "> **Read the story.** Last Sunday, Ploy and her brother Pete went to the market with their mother. Ploy bought a pink umbrella because the rainy season was coming. Pete wanted a toy robot, but it was too expensive, so he bought a book about robots instead. On the way home, it started to rain. Ploy was happy because she had her new umbrella.\n\nWhat did Pete buy?",
+"c": [
+"a book about robots",
+"nothing",
+"a toy robot",
+"an umbrella"
+],
+"a": 0,
+"s": [
+"he bought a book about robots instead"
+]
+},
+{
+"ch": 11,
+"t": "> **Read the story.** Last Sunday, Ploy and her brother Pete went to the market with their mother. Ploy bought a pink umbrella because the rainy season was coming. Pete wanted a toy robot, but it was too expensive, so he bought a book about robots instead. On the way home, it started to rain. Ploy was happy because she had her new umbrella.\n\nWhat is the main idea of the story?",
+"c": [
+"A family trip to the market and what they bought",
+"How to make an umbrella",
+"The rainy season in Thailand",
+"Pete likes robots."
+],
+"a": 0,
+"s": [
+"เรื่องทั้งหมดเล่าการไปตลาดและของที่แต่ละคนซื้อ"
+]
+}
+]
+}

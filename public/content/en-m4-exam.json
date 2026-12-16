@@ -1,0 +1,660 @@
+{
+"id": "en-m4-exam",
+"title": "แนวข้อสอบภาษาอังกฤษ ม.4",
+"intro": "ข้อสอบปรนัย 4 ตัวเลือก 46 ข้อ ครอบคลุมทั้ง 6 บทของ ม.4 และพาร์ท Reading (ประกาศและบทความ) · ข้อที่มีข้อความให้อ่าน อ่านทั้งหมดก่อนแล้วค่อยตอบ",
+"chs": [
+"Modals",
+"Reported Speech",
+"Paired Conjunctions",
+"Formal & Informal",
+"Manuals & Announcements",
+"Skimming & Scanning",
+"Reading"
+],
+"q": [
+{
+"ch": 1,
+"t": "You ___ use your phone during the exam. It's against the rules.",
+"c": [
+"might",
+"mustn't",
+"don't have to",
+"needn't"
+],
+"a": 1,
+"s": [
+"ผิดกฎ = ห้าม mustn't"
+]
+},
+{
+"ch": 1,
+"t": "Lunch is provided, so you ___ bring any food.",
+"c": [
+"mustn't",
+"don't have to",
+"must",
+"had better"
+],
+"a": 1,
+"s": [
+"ไม่จำเป็นต้อง"
+]
+},
+{
+"ch": 1,
+"t": "Yesterday I ___ stay late to finish my project.",
+"c": [
+"must",
+"had to",
+"have to",
+"musted"
+],
+"a": 1,
+"s": [
+"อดีตของ must คือ had to"
+]
+},
+{
+"ch": 1,
+"t": "She has been studying for ten hours. She ___ be exhausted.",
+"c": [
+"mustn't",
+"shouldn't",
+"can't",
+"must"
+],
+"a": 3,
+"s": [
+"อนุมานว่าใช่แน่ ๆ"
+]
+},
+{
+"ch": 1,
+"t": "That ___ be Tom. He's in London this week.",
+"c": [
+"should",
+"has to",
+"must",
+"can't"
+],
+"a": 3,
+"s": [
+"อนุมานว่าไม่ใช่แน่ ๆ"
+]
+},
+{
+"ch": 1,
+"t": "It's getting dark. You ___ go home now, or your parents will worry.",
+"c": [
+"don't have to",
+"might not",
+"'d better",
+"mustn't"
+],
+"a": 2,
+"s": [
+"แนะนำหนักพร้อมผลเสีย"
+]
+},
+{
+"ch": 1,
+"t": "___ I leave early today, sir? I have a dentist appointment.",
+"c": [
+"Ought",
+"Must",
+"May",
+"Should"
+],
+"a": 2,
+"s": [
+"ขออนุญาตแบบสุภาพ"
+]
+},
+{
+"ch": 2,
+"t": "She said, \"I am tired.\" → She said that she ___ tired.",
+"c": [
+"has been",
+"will be",
+"is",
+"was"
+],
+"a": 3,
+"s": [
+"am → was"
+]
+},
+{
+"ch": 2,
+"t": "He told me, \"I will call you tomorrow.\" → He told me that he would call me ___.",
+"c": [
+"the day before",
+"tomorrow",
+"the next day",
+"yesterday"
+],
+"a": 2,
+"s": [
+"tomorrow → the next day"
+]
+},
+{
+"ch": 2,
+"t": "\"Where do you live?\" she asked. → She asked me ___.",
+"c": [
+"where did I live",
+"where I live?",
+"where do I live",
+"where I lived"
+],
+"a": 3,
+"s": [
+"ไม่สลับประธานกริยา และเลื่อน Tense"
+]
+},
+{
+"ch": 2,
+"t": "\"Are you ready?\" he asked. → He asked ___ I was ready.",
+"c": [
+"that",
+"if",
+"what",
+"do"
+],
+"a": 1,
+"s": [
+"Yes/No question ใช้ if / whether"
+]
+},
+{
+"ch": 2,
+"t": "\"Don't be late,\" Mom said. → Mom told me ___ late.",
+"c": [
+"not to be",
+"to not",
+"not be",
+"don't be"
+],
+"a": 0,
+"s": [
+"tell + คน + not to + V1"
+]
+},
+{
+"ch": 2,
+"t": "He ___ me that he had lost his key.",
+"c": [
+"said",
+"told",
+"asked",
+"spoke"
+],
+"a": 1,
+"s": [
+"tell + คน"
+]
+},
+{
+"ch": 2,
+"t": "\"Let's take a taxi,\" said Ann. → Ann suggested ___ a taxi.",
+"c": [
+"taking",
+"take",
+"took",
+"to take"
+],
+"a": 0,
+"s": [
+"suggest + V-ing"
+]
+},
+{
+"ch": 3,
+"t": "Both my brother and my sister ___ engineers.",
+"c": [
+"are",
+"was",
+"has",
+"is"
+],
+"a": 0,
+"s": [
+"both … and ใช้พหูพจน์"
+]
+},
+{
+"ch": 3,
+"t": "Neither the students nor the teacher ___ ready.",
+"c": [
+"have",
+"were",
+"was",
+"are"
+],
+"a": 2,
+"s": [
+"ตามคำใกล้ (teacher)"
+]
+},
+{
+"ch": 3,
+"t": "The captain as well as the players ___ excited.",
+"c": [
+"is",
+"are",
+"were",
+"have"
+],
+"a": 0,
+"s": [
+"as well as ตามคำแรก"
+]
+},
+{
+"ch": 3,
+"t": "You can pay ___ by cash or by credit card.",
+"c": [
+"either",
+"not only",
+"both",
+"neither"
+],
+"a": 0,
+"s": [
+"either … or"
+]
+},
+{
+"ch": 3,
+"t": "She is not only intelligent but also ___.",
+"c": [
+"works hard",
+"hard-working",
+"to work hard",
+"she works hard"
+],
+"a": 1,
+"s": [
+"ขนาน: คุณศัพท์ + คุณศัพท์"
+]
+},
+{
+"ch": 3,
+"t": "Not only ___ the race, but she also broke the record.",
+"c": [
+"she won",
+"did she win",
+"she did win",
+"won she"
+],
+"a": 1,
+"s": [
+"ขึ้นต้น Not only ต้อง inversion"
+]
+},
+{
+"ch": 4,
+"t": "The formal word for \"put off\" is ___.",
+"c": [
+"postpone",
+"receive",
+"discover",
+"increase"
+],
+"a": 0,
+"s": [
+"put off = postpone"
+]
+},
+{
+"ch": 4,
+"t": "Which is the best opening for a formal email?",
+"c": [
+"Yo!",
+"Hey, what's up?",
+"I am writing to enquire about the course.",
+"Just wanna ask something."
+],
+"a": 2,
+"s": [
+"I am writing to … ทางการ"
+]
+},
+{
+"ch": 4,
+"t": "An email starting with \"Dear Sir or Madam\" usually ends with ___.",
+"c": [
+"Yours faithfully,",
+"Cheers,",
+"Love,",
+"See ya,"
+],
+"a": 0,
+"s": [
+"ไม่รู้ชื่อผู้รับ"
+]
+},
+{
+"ch": 4,
+"t": "Which is the MOST polite request?",
+"c": [
+"Help me.",
+"Can you help me?",
+"I was wondering if you could help me.",
+"Help me, OK?"
+],
+"a": 2,
+"s": [
+"I was wondering if … สุภาพที่สุด"
+]
+},
+{
+"ch": 4,
+"t": "\"Please find attached my CV.\" means ___.",
+"c": [
+"กรุณาส่งประวัติให้ฉัน",
+"กรุณาค้นหาประวัติของฉัน",
+"ฉันได้แนบประวัติย่อมาด้วย",
+"ประวัติของฉันหายไป"
+],
+"a": 2,
+"s": [
+"Please find attached = แนบมาด้วย"
+]
+},
+{
+"ch": 4,
+"t": "\"Lots of people came.\" Formal version: ___",
+"c": [
+"A large number of people attended.",
+"Tons of people showed up.",
+"Many guys came.",
+"Loads of folks came."
+],
+"a": 0,
+"s": [
+"ภาษาทางการ"
+]
+},
+{
+"ch": 5,
+"t": "\"Unplug the device before cleaning.\" You should ___.",
+"c": [
+"buy a new plug",
+"plug it in again",
+"clean it while it is on",
+"remove the plug first"
+],
+"a": 3,
+"s": [
+"unplug = ถอดปลั๊ก"
+]
+},
+{
+"ch": 5,
+"t": "\"Batteries not included\" means ___.",
+"c": [
+"ถ่านหมด",
+"มีถ่านแถม",
+"ไม่ได้แถมถ่าน",
+"ห้ามใช้ถ่าน"
+],
+"a": 2,
+"s": [
+"not included = ไม่รวม"
+]
+},
+{
+"ch": 5,
+"t": "\"The pool is closed until further notice.\" The pool ___.",
+"c": [
+"is closed forever",
+"is open at night",
+"opens tomorrow",
+"is closed with no known reopening date yet"
+],
+"a": 3,
+"s": [
+"until further notice = จนกว่าจะประกาศใหม่"
+]
+},
+{
+"ch": 5,
+"t": "\"In case of fire, use the stairs.\" means ___.",
+"c": [
+"ห้ามใช้บันได",
+"บันไดไฟไหม้",
+"ใช้ลิฟต์เมื่อไฟไหม้",
+"ในกรณีที่เกิดไฟไหม้ ให้ใช้บันได"
+],
+"a": 3,
+"s": [
+"in case of = ในกรณีที่"
+]
+},
+{
+"ch": 5,
+"t": "Flight departure: 09:30 → new time 11:00. The delay is ___.",
+"c": [
+"1 hour 30 minutes",
+"2 hours",
+"30 minutes",
+"1 hour"
+],
+"a": 0,
+"s": [
+"09:30 ถึง 11:00 = 1 ชม. 30 นาที"
+]
+},
+{
+"ch": 5,
+"t": "\"The warranty does not cover water damage.\" If your phone falls into water, ___.",
+"c": [
+"you get a new phone",
+"nothing happens",
+"the shop will fix it for free",
+"you may have to pay for the repair"
+],
+"a": 3,
+"s": [
+"ไม่ครอบคลุม = อาจต้องจ่ายเอง"
+]
+},
+{
+"ch": 6,
+"t": "To find the main idea quickly, you should ___.",
+"c": [
+"read backwards",
+"scan",
+"skim",
+"translate every word"
+],
+"a": 2,
+"s": [
+"skimming = จับใจความ"
+]
+},
+{
+"ch": 6,
+"t": "To find a date in a long article, you should ___.",
+"c": [
+"skim",
+"scan",
+"read the title only",
+"guess"
+],
+"a": 1,
+"s": [
+"scanning = หาข้อมูลเฉพาะ"
+]
+},
+{
+"ch": 6,
+"t": "\"He was famished, or extremely hungry.\" Famished means ___.",
+"c": [
+"โกรธ",
+"หิวมาก",
+"อิ่มมาก",
+"เหนื่อย"
+],
+"a": 1,
+"s": [
+"context clue แบบคำเหมือน"
+]
+},
+{
+"ch": 6,
+"t": "\"Unlike her generous brother, Ann is stingy.\" Stingy means ___.",
+"c": [
+"ขยัน",
+"ขี้อาย",
+"ใจกว้าง",
+"ขี้เหนียว"
+],
+"a": 3,
+"s": [
+"ตรงข้ามกับ generous"
+]
+},
+{
+"ch": 6,
+"t": "\"Citrus fruits, such as lemons and oranges, contain vitamin C.\" The phrase \"such as\" gives ___.",
+"c": [
+"examples",
+"a contrast",
+"a result",
+"a definition"
+],
+"a": 0,
+"s": [
+"such as = ยกตัวอย่าง"
+]
+},
+{
+"ch": 6,
+"t": "A topic sentence is usually ___.",
+"c": [
+"the sentence that states the main idea of a paragraph",
+"a question",
+"a quote",
+"the last word"
+],
+"a": 0,
+"s": [
+"topic sentence = ประโยคใจความสำคัญ"
+]
+},
+{
+"ch": 7,
+"t": "> **Read the notice.** 🏫 **ENGLISH SPEECH CONTEST 2027** — Open to Grade 10–12 students. Each speaker has 3–5 minutes to talk about \"A Better Future for My Community\". Speakers who go over 5 minutes will lose points. Registration closes on 20 January. Please submit your form to Room 305 or register online via the school website. The top three winners will receive certificates, and the first-prize winner will represent the school at the provincial contest in March. Dictionaries may not be used on stage.\n\nWho can take part in the contest?",
+"c": [
+"everyone",
+"Grade 7–9 students",
+"Grade 10–12 students",
+"teachers only"
+],
+"a": 2,
+"s": [
+"Open to Grade 10–12 students"
+]
+},
+{
+"ch": 7,
+"t": "> **Read the notice.** 🏫 **ENGLISH SPEECH CONTEST 2027** — Open to Grade 10–12 students. Each speaker has 3–5 minutes to talk about \"A Better Future for My Community\". Speakers who go over 5 minutes will lose points. Registration closes on 20 January. Please submit your form to Room 305 or register online via the school website. The top three winners will receive certificates, and the first-prize winner will represent the school at the provincial contest in March. Dictionaries may not be used on stage.\n\nWhat happens if a speaker talks for 6 minutes?",
+"c": [
+"They will lose points.",
+"They will win.",
+"They must start again.",
+"Nothing happens."
+],
+"a": 0,
+"s": [
+"go over 5 minutes will lose points"
+]
+},
+{
+"ch": 7,
+"t": "> **Read the notice.** 🏫 **ENGLISH SPEECH CONTEST 2027** — Open to Grade 10–12 students. Each speaker has 3–5 minutes to talk about \"A Better Future for My Community\". Speakers who go over 5 minutes will lose points. Registration closes on 20 January. Please submit your form to Room 305 or register online via the school website. The top three winners will receive certificates, and the first-prize winner will represent the school at the provincial contest in March. Dictionaries may not be used on stage.\n\nWhat does the first-prize winner get?",
+"c": [
+"money only",
+"a certificate and the chance to represent the school",
+"a new dictionary",
+"a trip abroad"
+],
+"a": 1,
+"s": [
+"certificates + represent the school at the provincial contest"
+]
+},
+{
+"ch": 7,
+"t": "> **Read the notice.** 🏫 **ENGLISH SPEECH CONTEST 2027** — Open to Grade 10–12 students. Each speaker has 3–5 minutes to talk about \"A Better Future for My Community\". Speakers who go over 5 minutes will lose points. Registration closes on 20 January. Please submit your form to Room 305 or register online via the school website. The top three winners will receive certificates, and the first-prize winner will represent the school at the provincial contest in March. Dictionaries may not be used on stage.\n\nWhich statement is TRUE?",
+"c": [
+"The topic is free choice.",
+"Students can use dictionaries on stage.",
+"Registration closes in March.",
+"Students can register online."
+],
+"a": 3,
+"s": [
+"register online via the school website"
+]
+},
+{
+"ch": 7,
+"t": "> **Read the article.** Sleep is not just rest for the body; it is also essential for the brain. While we sleep, the brain organises information from the day and stores it as long-term memories. This is why students who sleep well often remember lessons better. Scientists recommend that teenagers get 8 to 10 hours of sleep a night. However, a growing number of teens sleep fewer than seven hours, mainly because of screens. The blue light from phones can delay the release of melatonin, a hormone that makes us feel sleepy. As a result, many teens find it difficult to fall asleep. Experts suggest putting phones away at least an hour before bed and keeping a regular sleep schedule, even at weekends.\n\nWhat does the brain do while we sleep?",
+"c": [
+"It stops working.",
+"It organises information and stores memories.",
+"It produces blue light.",
+"It forgets everything."
+],
+"a": 1,
+"s": [
+"organises information … stores it as long-term memories"
+]
+},
+{
+"ch": 7,
+"t": "> **Read the article.** Sleep is not just rest for the body; it is also essential for the brain. While we sleep, the brain organises information from the day and stores it as long-term memories. This is why students who sleep well often remember lessons better. Scientists recommend that teenagers get 8 to 10 hours of sleep a night. However, a growing number of teens sleep fewer than seven hours, mainly because of screens. The blue light from phones can delay the release of melatonin, a hormone that makes us feel sleepy. As a result, many teens find it difficult to fall asleep. Experts suggest putting phones away at least an hour before bed and keeping a regular sleep schedule, even at weekends.\n\nThe word \"melatonin\" refers to ___.",
+"c": [
+"a type of phone",
+"a hormone that makes us sleepy",
+"a sleep schedule",
+"a scientist"
+],
+"a": 1,
+"s": [
+"context clue แบบนิยาม"
+]
+},
+{
+"ch": 7,
+"t": "> **Read the article.** Sleep is not just rest for the body; it is also essential for the brain. While we sleep, the brain organises information from the day and stores it as long-term memories. This is why students who sleep well often remember lessons better. Scientists recommend that teenagers get 8 to 10 hours of sleep a night. However, a growing number of teens sleep fewer than seven hours, mainly because of screens. The blue light from phones can delay the release of melatonin, a hormone that makes us feel sleepy. As a result, many teens find it difficult to fall asleep. Experts suggest putting phones away at least an hour before bed and keeping a regular sleep schedule, even at weekends.\n\nWhy do many teens find it hard to fall asleep?",
+"c": [
+"They eat too late.",
+"Their beds are uncomfortable.",
+"They exercise too much.",
+"Blue light from phones delays melatonin."
+],
+"a": 3,
+"s": [
+"blue light … delay the release of melatonin"
+]
+},
+{
+"ch": 7,
+"t": "> **Read the article.** Sleep is not just rest for the body; it is also essential for the brain. While we sleep, the brain organises information from the day and stores it as long-term memories. This is why students who sleep well often remember lessons better. Scientists recommend that teenagers get 8 to 10 hours of sleep a night. However, a growing number of teens sleep fewer than seven hours, mainly because of screens. The blue light from phones can delay the release of melatonin, a hormone that makes us feel sleepy. As a result, many teens find it difficult to fall asleep. Experts suggest putting phones away at least an hour before bed and keeping a regular sleep schedule, even at weekends.\n\nWhat is the main idea of the passage?",
+"c": [
+"Melatonin is a medicine.",
+"Phones are bad.",
+"Sleep is important for the brain, and teens should improve their sleep habits.",
+"Scientists sleep a lot."
+],
+"a": 2,
+"s": [
+"ใจความครอบคลุมทั้งเรื่อง"
+]
+}
+]
+}

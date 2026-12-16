@@ -1,0 +1,930 @@
+{
+"id": "en-m3-exam",
+"title": "แนวข้อสอบภาษาอังกฤษ ม.3",
+"intro": "ข้อสอบปรนัย 4 ตัวเลือก 65 ข้อ ครอบคลุมทั้ง 10 บทของ ม.3 และพาร์ท Reading (โฆษณาและบทความ) · ข้อที่มีข้อความให้อ่าน อ่านทั้งหมดก่อนแล้วค่อยตอบ",
+"chs": [
+"Sounds of English",
+"Indefinite Pronouns",
+"If-clauses",
+"So / Such … that",
+"Complex Sentences",
+"Step by Step",
+"Compare & Comment",
+"Issues Today",
+"Ways of Life",
+"Local Guide",
+"Reading"
+],
+"q": [
+{
+"ch": 1,
+"t": "Which word has a LONG vowel sound?",
+"c": [
+"bit",
+"ship",
+"sit",
+"seat"
+],
+"a": 3,
+"s": [
+"seat /iː/ เสียงยาว"
+]
+},
+{
+"ch": 1,
+"t": "Which word has the diphthong /aʊ/?",
+"c": [
+"day",
+"boy",
+"go",
+"house"
+],
+"a": 3,
+"s": [
+"house ออกเสียง อา-อุ"
+]
+},
+{
+"ch": 1,
+"t": "Which pair rhymes?",
+"c": [
+"boy / bay",
+"grow / below",
+"rain / ran",
+"light / let"
+],
+"a": 1,
+"s": [
+"grow / below ลงท้ายเสียง /əʊ/"
+]
+},
+{
+"ch": 1,
+"t": "The word \"think\" begins with the sound ___.",
+"c": [
+"/t/",
+"/s/",
+"/θ/",
+"/ð/"
+],
+"a": 2,
+"s": [
+"th ไม่ก้อง = /θ/"
+]
+},
+{
+"ch": 1,
+"t": "The -ed in \"stopped\" sounds like ___.",
+"c": [
+"/d/",
+"/id/",
+"silent",
+"/t/"
+],
+"a": 3,
+"s": [
+"หลังเสียง /p/ ไม่ก้อง ออกเสียง /t/"
+]
+},
+{
+"ch": 1,
+"t": "Which word is stressed on the FIRST syllable?",
+"c": [
+"hotel",
+"yellow",
+"begin",
+"about"
+],
+"a": 1,
+"s": [
+"YEL-low"
+]
+},
+{
+"ch": 2,
+"t": "There isn't ___ in the fridge. Let's go shopping.",
+"c": [
+"anything",
+"nothing",
+"everything",
+"something"
+],
+"a": 0,
+"s": [
+"ประโยคปฏิเสธใช้ any-"
+]
+},
+{
+"ch": 2,
+"t": "Everyone ___ excited about the trip.",
+"c": [
+"be",
+"are",
+"is",
+"were"
+],
+"a": 2,
+"s": [
+"everyone ใช้กริยาเอกพจน์"
+]
+},
+{
+"ch": 2,
+"t": "Would you like ___ to eat?",
+"c": [
+"nothing",
+"anywhere",
+"anything",
+"something"
+],
+"a": 3,
+"s": [
+"เสนอให้ใช้ some- ในคำถาม"
+]
+},
+{
+"ch": 2,
+"t": "I don't like the red shoes. I prefer the black ___.",
+"c": [
+"it",
+"them",
+"one",
+"ones"
+],
+"a": 3,
+"s": [
+"แทน shoes พหูพจน์"
+]
+},
+{
+"ch": 2,
+"t": "Which sentence is correct?",
+"c": [
+"Nobody didn't come.",
+"I didn't see nobody.",
+"I saw nobody.",
+"I didn't see nothing."
+],
+"a": 2,
+"s": [
+"ไม่ใช้ปฏิเสธซ้ำ"
+]
+},
+{
+"ch": 2,
+"t": "Let's go ___ quiet to study.",
+"c": [
+"somewhere",
+"anywhere",
+"nowhere",
+"everywhere"
+],
+"a": 0,
+"s": [
+"บอกเล่า ที่ไหนสักแห่ง"
+]
+},
+{
+"ch": 3,
+"t": "If you heat ice, it ___.",
+"c": [
+"melted",
+"melt",
+"melts",
+"will melting"
+],
+"a": 2,
+"s": [
+"Type 0: Present Simple"
+]
+},
+{
+"ch": 3,
+"t": "If it ___ tomorrow, we will cancel the match.",
+"c": [
+"rained",
+"raining",
+"rains",
+"will rain"
+],
+"a": 2,
+"s": [
+"if-clause ใช้ Present Simple"
+]
+},
+{
+"ch": 3,
+"t": "___ you hurry, you'll miss the bus.",
+"c": [
+"If",
+"Unless",
+"When",
+"Because"
+],
+"a": 1,
+"s": [
+"unless = if … not"
+]
+},
+{
+"ch": 3,
+"t": "If I were you, I ___ see a doctor.",
+"c": [
+"will",
+"would",
+"am",
+"was"
+],
+"a": 1,
+"s": [
+"If I were you, I'd …"
+]
+},
+{
+"ch": 3,
+"t": "If you see Tom, ___ him to call me.",
+"c": [
+"tell",
+"will tell",
+"told",
+"telling"
+],
+"a": 0,
+"s": [
+"main clause เป็นคำสั่งได้"
+]
+},
+{
+"ch": 3,
+"t": "You can't enter ___ you have a ticket.",
+"c": [
+"so",
+"because",
+"if",
+"unless"
+],
+"a": 3,
+"s": [
+"เข้าไม่ได้ เว้นแต่มีตั๋ว"
+]
+},
+{
+"ch": 4,
+"t": "It was ___ hot day that we stayed inside.",
+"c": [
+"so",
+"such",
+"such a",
+"so a"
+],
+"a": 2,
+"s": [
+"such + a + adj + noun"
+]
+},
+{
+"ch": 4,
+"t": "She sang ___ beautifully that everyone cried.",
+"c": [
+"very",
+"so",
+"such",
+"such a"
+],
+"a": 1,
+"s": [
+"so + adverb"
+]
+},
+{
+"ch": 4,
+"t": "There were so ___ people that we couldn't get in.",
+"c": [
+"many",
+"such",
+"a lot",
+"much"
+],
+"a": 0,
+"s": [
+"people นับได้ ใช้ many"
+]
+},
+{
+"ch": 4,
+"t": "The box is ___ heavy to lift.",
+"c": [
+"too",
+"enough",
+"so",
+"such"
+],
+"a": 0,
+"s": [
+"too + adj + to"
+]
+},
+{
+"ch": 4,
+"t": "\"The film was so boring that I fell asleep.\" Why did the speaker fall asleep?",
+"c": [
+"The film was very boring.",
+"He was hungry.",
+"The film was too short.",
+"The film was exciting."
+],
+"a": 0,
+"s": [
+"so boring that = น่าเบื่อมากจน…"
+]
+},
+{
+"ch": 4,
+"t": "They are ___ kind people that everyone likes them.",
+"c": [
+"such a",
+"too",
+"so",
+"such"
+],
+"a": 3,
+"s": [
+"such + adj + นามพหูพจน์"
+]
+},
+{
+"ch": 5,
+"t": "The girl ___ sits next to me is from Laos.",
+"c": [
+"who",
+"where",
+"what",
+"which"
+],
+"a": 0,
+"s": [
+"คนใช้ who"
+]
+},
+{
+"ch": 5,
+"t": "This is the house ___ I was born.",
+"c": [
+"when",
+"which",
+"who",
+"where"
+],
+"a": 3,
+"s": [
+"สถานที่ใช้ where"
+]
+},
+{
+"ch": 5,
+"t": "___ I was reading, the lights went out.",
+"c": [
+"Unless",
+"Although",
+"So",
+"While"
+],
+"a": 3,
+"s": [
+"while + เหตุการณ์ที่กำลังดำเนิน"
+]
+},
+{
+"ch": 5,
+"t": "___ he was tired, he finished his homework.",
+"c": [
+"Although",
+"If",
+"When",
+"Because"
+],
+"a": 0,
+"s": [
+"ขัดแย้ง ใช้ although"
+]
+},
+{
+"ch": 5,
+"t": "Which is a COMPLEX sentence?",
+"c": [
+"Tea is nice.",
+"I like tea.",
+"I like tea, and she likes coffee.",
+"I like tea because it's healthy."
+],
+"a": 3,
+"s": [
+"มีอนุประโยค because"
+]
+},
+{
+"ch": 5,
+"t": "I lost the book ___ you lent me.",
+"c": [
+"which",
+"where",
+"whose",
+"who"
+],
+"a": 0,
+"s": [
+"สิ่งของใช้ which"
+]
+},
+{
+"ch": 6,
+"t": "___ the water boils, add the noodles.",
+"c": [
+"Until",
+"Once",
+"Unless",
+"Although"
+],
+"a": 1,
+"s": [
+"once = เมื่อ…แล้ว ทันทีที่"
+]
+},
+{
+"ch": 6,
+"t": "Stir the mixture ___ it turns brown.",
+"c": [
+"until",
+"unless",
+"while",
+"so"
+],
+"a": 0,
+"s": [
+"until = จนกระทั่ง"
+]
+},
+{
+"ch": 6,
+"t": "As soon as you ___, call me.",
+"c": [
+"arriving",
+"will arrive",
+"arrive",
+"arrived"
+],
+"a": 2,
+"s": [
+"หลัง as soon as ใช้ Present Simple"
+]
+},
+{
+"ch": 6,
+"t": "In a lab report: \"The solution ___ for 5 minutes.\"",
+"c": [
+"is heated",
+"heating",
+"heated it",
+"heats"
+],
+"a": 0,
+"s": [
+"รายงานการทดลองใช้ Passive"
+]
+},
+{
+"ch": 6,
+"t": "\"Make sure the lid is closed.\" means ___.",
+"c": [
+"ตรวจให้แน่ใจว่าปิดฝาแล้ว",
+"เปิดฝาไว้",
+"ทำฝาใหม่",
+"ห้ามปิดฝา"
+],
+"a": 0,
+"s": [
+"make sure = ตรวจให้แน่ใจ"
+]
+},
+{
+"ch": 6,
+"t": "___ the rice is cooking, cut the vegetables.",
+"c": [
+"After that",
+"While",
+"Until",
+"Unless"
+],
+"a": 1,
+"s": [
+"while = ขณะที่"
+]
+},
+{
+"ch": 7,
+"t": "A plane is ___ faster than a train.",
+"c": [
+"much",
+"more",
+"most",
+"very"
+],
+"a": 0,
+"s": [
+"much + comparative"
+]
+},
+{
+"ch": 7,
+"t": "Lao is similar ___ Thai.",
+"c": [
+"from",
+"to",
+"with",
+"as"
+],
+"a": 1,
+"s": [
+"similar to"
+]
+},
+{
+"ch": 7,
+"t": "My bag is the same ___ yours.",
+"c": [
+"as",
+"to",
+"from",
+"with"
+],
+"a": 0,
+"s": [
+"the same as"
+]
+},
+{
+"ch": 7,
+"t": "The more you practise, ___ you get.",
+"c": [
+"more better",
+"better",
+"the better",
+"the best"
+],
+"a": 2,
+"s": [
+"the + comparative, the + comparative"
+]
+},
+{
+"ch": 7,
+"t": "\"It depends on the weather.\" means ___.",
+"c": [
+"อากาศดีมาก",
+"ไม่สนใจอากาศ",
+"พยากรณ์อากาศ",
+"ขึ้นอยู่กับสภาพอากาศ"
+],
+"a": 3,
+"s": [
+"depend on = ขึ้นอยู่กับ"
+]
+},
+{
+"ch": 7,
+"t": "Hotel A: ฿2,000. Hotel B: ฿1,900. Hotel B is ___ cheaper.",
+"c": [
+"a lot",
+"much",
+"far",
+"slightly"
+],
+"a": 3,
+"s": [
+"ต่างกันเพียงเล็กน้อย"
+]
+},
+{
+"ch": 8,
+"t": "Which sentence is an OPINION?",
+"c": [
+"Thailand has 77 provinces.",
+"The government should ban plastic bags.",
+"The survey asked 500 students.",
+"Water boils at 100 °C."
+],
+"a": 1,
+"s": [
+"should แสดงความคิดเห็น"
+]
+},
+{
+"ch": 8,
+"t": "\"Cyberbullying\" means ___.",
+"c": [
+"การเล่นเกม",
+"การเรียนออนไลน์",
+"การกลั่นแกล้งทางออนไลน์",
+"การซื้อของออนไลน์"
+],
+"a": 2,
+"s": [
+"cyberbullying = การกลั่นแกล้งทางออนไลน์"
+]
+},
+{
+"ch": 8,
+"t": "Plastic in the sea ___ to the death of many animals.",
+"c": [
+"because",
+"leads",
+"causes by",
+"results"
+],
+"a": 1,
+"s": [
+"lead to = นำไปสู่"
+]
+},
+{
+"ch": 8,
+"t": "Which is a FACT?",
+"c": [
+"Everyone should exercise.",
+"Bangkok is the most beautiful city.",
+"PM2.5 reached 90 µg/m³ yesterday.",
+"Games are terrible."
+],
+"a": 2,
+"s": [
+"ตัวเลขที่วัดได้"
+]
+},
+{
+"ch": 8,
+"t": "\"This is mainly caused by forest fires.\" The writer is giving ___.",
+"c": [
+"a cause",
+"an example",
+"a greeting",
+"a solution"
+],
+"a": 0,
+"s": [
+"caused by = สาเหตุ"
+]
+},
+{
+"ch": 9,
+"t": "Which is the most FORMAL?",
+"c": [
+"Thank you very much. I really appreciate it.",
+"Thanks a lot, mate!",
+"Hey, what's up?",
+"See ya!"
+],
+"a": 0,
+"s": [
+"ภาษาทางการ"
+]
+},
+{
+"ch": 9,
+"t": "A formal email to a teacher should start with ___.",
+"c": [
+"Yo,",
+"Dear Ms. Lee,",
+"Hey!",
+"Hi buddy,"
+],
+"a": 1,
+"s": [
+"ขึ้นต้นด้วย Dear"
+]
+},
+{
+"ch": 9,
+"t": "In the USA, people usually tip about ___ in restaurants.",
+"c": [
+"0%",
+"5%",
+"15–20%",
+"50%"
+],
+"a": 2,
+"s": [
+"15–20%"
+]
+},
+{
+"ch": 9,
+"t": "In Western culture, eye contact usually shows ___.",
+"c": [
+"fear",
+"disrespect",
+"anger",
+"honesty and interest"
+],
+"a": 3,
+"s": [
+"สบตาแสดงความจริงใจ"
+]
+},
+{
+"ch": 9,
+"t": "Which question is impolite when you first meet a Westerner?",
+"c": [
+"Where are you from?",
+"How much do you earn?",
+"Do you like Thai food?",
+"How long are you staying?"
+],
+"a": 1,
+"s": [
+"ถามรายได้ไม่สุภาพ"
+]
+},
+{
+"ch": 10,
+"t": "Chiang Mai is famous ___ its temples.",
+"c": [
+"of",
+"for",
+"in",
+"at"
+],
+"a": 1,
+"s": [
+"be famous for"
+]
+},
+{
+"ch": 10,
+"t": "\"Souvenir\" means ___.",
+"c": [
+"ค่าเข้าชม",
+"ทิวทัศน์",
+"ของที่ระลึก",
+"อาหารพื้นเมือง"
+],
+"a": 2,
+"s": [
+"souvenir = ของที่ระลึก"
+]
+},
+{
+"ch": 10,
+"t": "These baskets ___ by local villagers.",
+"c": [
+"are making",
+"make",
+"are made",
+"made"
+],
+"a": 2,
+"s": [
+"Passive: are + V3"
+]
+},
+{
+"ch": 10,
+"t": "The festival ___ next Saturday. Everyone is welcome!",
+"c": [
+"will hold",
+"will be held",
+"holds",
+"held"
+],
+"a": 1,
+"s": [
+"งานจะถูกจัด = will be held"
+]
+},
+{
+"ch": 10,
+"t": "\"Don't miss the walking street.\" means ___.",
+"c": [
+"ถนนคนเดินปิด",
+"เดินถนนไม่ได้",
+"ห้ามไปถนนคนเดิน",
+"อย่าพลาดถนนคนเดิน"
+],
+"a": 3,
+"s": [
+"don't miss = อย่าพลาด"
+]
+},
+{
+"ch": 11,
+"t": "> **Read the advertisement.** 🏕️ **Green Valley Eco Camp** — Escape the city! Enjoy 2 days and 1 night in the mountains of Nan. **Activities:** hiking, bird-watching, and making bamboo crafts with local villagers. **Price:** ฿1,800 per person (meals and tent included). Students with a student card get **20% off**. Groups of 10 or more get one free place. **Not included:** transport to the camp. Book at least 7 days in advance at greenvalleycamp.example or call 054-123-456.\n\nHow long is the camp?",
+"c": [
+"2 days and 1 night",
+"1 week",
+"3 days and 2 nights",
+"1 day"
+],
+"a": 0,
+"s": [
+"2 days and 1 night"
+]
+},
+{
+"ch": 11,
+"t": "> **Read the advertisement.** 🏕️ **Green Valley Eco Camp** — Escape the city! Enjoy 2 days and 1 night in the mountains of Nan. **Activities:** hiking, bird-watching, and making bamboo crafts with local villagers. **Price:** ฿1,800 per person (meals and tent included). Students with a student card get **20% off**. Groups of 10 or more get one free place. **Not included:** transport to the camp. Book at least 7 days in advance at greenvalleycamp.example or call 054-123-456.\n\nHow much does a student with a student card pay?",
+"c": [
+"฿360",
+"฿1,800",
+"฿1,440",
+"฿1,600"
+],
+"a": 2,
+"s": [
+"ลด 20%: 1,800 × 0.8 = 1,440"
+]
+},
+{
+"ch": 11,
+"t": "> **Read the advertisement.** 🏕️ **Green Valley Eco Camp** — Escape the city! Enjoy 2 days and 1 night in the mountains of Nan. **Activities:** hiking, bird-watching, and making bamboo crafts with local villagers. **Price:** ฿1,800 per person (meals and tent included). Students with a student card get **20% off**. Groups of 10 or more get one free place. **Not included:** transport to the camp. Book at least 7 days in advance at greenvalleycamp.example or call 054-123-456.\n\nWhich is NOT included in the price?",
+"c": [
+"activities",
+"meals",
+"a tent",
+"transport to the camp"
+],
+"a": 3,
+"s": [
+"Not included: transport to the camp"
+]
+},
+{
+"ch": 11,
+"t": "> **Read the advertisement.** 🏕️ **Green Valley Eco Camp** — Escape the city! Enjoy 2 days and 1 night in the mountains of Nan. **Activities:** hiking, bird-watching, and making bamboo crafts with local villagers. **Price:** ฿1,800 per person (meals and tent included). Students with a student card get **20% off**. Groups of 10 or more get one free place. **Not included:** transport to the camp. Book at least 7 days in advance at greenvalleycamp.example or call 054-123-456.\n\nA group of 10 friends books the camp. What do they get?",
+"c": [
+"50% off",
+"a free T-shirt",
+"one free place",
+"free transport"
+],
+"a": 2,
+"s": [
+"Groups of 10 or more get one free place."
+]
+},
+{
+"ch": 11,
+"t": "> **Read the article.** Bees are tiny, but they are extremely important. About one third of the food we eat depends on pollination, and bees do much of this work. However, bee numbers have fallen in many countries. Scientists believe the main causes are pesticides, loss of habitat and climate change. If bees continue to disappear, the prices of fruit and vegetables may rise. Some farmers have started planting wild flowers around their fields, and many cities now have rooftop beehives. These small actions can make a big difference.\n\nAbout how much of our food depends on pollination?",
+"c": [
+"all of it",
+"one half",
+"one third",
+"one quarter"
+],
+"a": 2,
+"s": [
+"about one third"
+]
+},
+{
+"ch": 11,
+"t": "> **Read the article.** Bees are tiny, but they are extremely important. About one third of the food we eat depends on pollination, and bees do much of this work. However, bee numbers have fallen in many countries. Scientists believe the main causes are pesticides, loss of habitat and climate change. If bees continue to disappear, the prices of fruit and vegetables may rise. Some farmers have started planting wild flowers around their fields, and many cities now have rooftop beehives. These small actions can make a big difference.\n\nWhich is NOT given as a cause of falling bee numbers?",
+"c": [
+"pesticides",
+"loss of habitat",
+"climate change",
+"too many flowers"
+],
+"a": 3,
+"s": [
+"สาเหตุคือ pesticides, loss of habitat, climate change"
+]
+},
+{
+"ch": 11,
+"t": "> **Read the article.** Bees are tiny, but they are extremely important. About one third of the food we eat depends on pollination, and bees do much of this work. However, bee numbers have fallen in many countries. Scientists believe the main causes are pesticides, loss of habitat and climate change. If bees continue to disappear, the prices of fruit and vegetables may rise. Some farmers have started planting wild flowers around their fields, and many cities now have rooftop beehives. These small actions can make a big difference.\n\nWhat may happen if bees continue to disappear?",
+"c": [
+"Farmers will plant fewer flowers.",
+"Fruit and vegetables may become more expensive.",
+"There will be more honey.",
+"Cities will have no buildings."
+],
+"a": 1,
+"s": [
+"the prices of fruit and vegetables may rise"
+]
+},
+{
+"ch": 11,
+"t": "> **Read the article.** Bees are tiny, but they are extremely important. About one third of the food we eat depends on pollination, and bees do much of this work. However, bee numbers have fallen in many countries. Scientists believe the main causes are pesticides, loss of habitat and climate change. If bees continue to disappear, the prices of fruit and vegetables may rise. Some farmers have started planting wild flowers around their fields, and many cities now have rooftop beehives. These small actions can make a big difference.\n\nWhat is the main idea of the article?",
+"c": [
+"Bees make honey.",
+"Bees are important, their numbers are falling, and people are taking action to help.",
+"Farmers use pesticides.",
+"Cities have rooftops."
+],
+"a": 1,
+"s": [
+"ครอบคลุมความสำคัญ ปัญหา และทางแก้"
+]
+}
+]
+}

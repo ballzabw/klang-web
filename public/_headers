@@ -1,0 +1,25 @@
+# Cloudflare Pages : กำหนดการเก็บแคช
+# ไฟล์ที่มีเลขเวอร์ชัน (?v=...) เก็บได้นาน เพราะเมื่อไฟล์เปลี่ยน เลขเวอร์ชันใน catalog.json จะเปลี่ยนตาม
+/sims.js
+  Cache-Control: public, max-age=31536000, immutable
+/fig/*
+  Cache-Control: public, max-age=31536000, immutable
+/img/*
+  Cache-Control: public, max-age=604800
+# หน้าเว็บ สารบัญ และเนื้อหา ตรวจสอบกับเซิร์ฟเวอร์ทุกครั้ง (เปลี่ยนบ่อย)
+/
+  Cache-Control: public, max-age=0, must-revalidate
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+/catalog.json
+  Cache-Control: public, max-age=0, must-revalidate
+/content/*
+  Cache-Control: public, max-age=0, must-revalidate
+/refs.js
+  Cache-Control: public, max-age=31536000, immutable
+/ref/*
+  Cache-Control: public, max-age=31536000, immutable
+/mock.js
+  Cache-Control: public, max-age=31536000, immutable
+/mock/*
+  Cache-Control: public, max-age=31536000, immutable

@@ -1,0 +1,6 @@
+{
+  // ชื่อต้องตรงกับ Worker เดิม เพื่อให้ลิงก์ rapid-fog-66c3.ballza-bw.workers.dev ใช้ได้เหมือนเดิม
+  "name": "rapid-fog-66c3",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./public" }
+}
