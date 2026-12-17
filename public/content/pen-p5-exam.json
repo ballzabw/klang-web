@@ -1,0 +1,575 @@
+{
+"id": "pen-p5-exam",
+"title": "แนวข้อสอบภาษาอังกฤษ ป.5",
+"intro": "ข้อสอบปรนัย 4 ตัวเลือก 40 ข้อ ครอบคลุมทุกบทของภาษาอังกฤษ ป.5 มีเฉลยและคำอธิบาย",
+"chs": [
+"Time & Schedules · เวลาและตารางเรียน",
+"Directions · การบอกทาง",
+"Shopping · การซื้อของ",
+"Comparing · การเปรียบเทียบ",
+"Was & Were · อดีตของ verb to be",
+"Last Weekend · Past Simple"
+],
+"q": [
+{
+"ch": 1,
+"t": "7:15 ภาษาอังกฤษคือ",
+"c": [
+"a quarter to seven",
+"a quarter past seven",
+"half past seven",
+"seven fifty"
+],
+"a": 1,
+"s": [
+"past"
+]
+},
+{
+"ch": 1,
+"t": "quarter to five คือ",
+"c": [
+"5:45",
+"5:15",
+"4:45",
+"4:15"
+],
+"a": 2,
+"s": [
+"อีก 15 นาทีถึง 5"
+]
+},
+{
+"ch": 1,
+"t": "twenty past eight คือ",
+"c": [
+"20:08",
+"8:20",
+"8:40",
+"7:40"
+],
+"a": 1,
+"s": [
+"past = เลย"
+]
+},
+{
+"ch": 1,
+"t": "Math คือวิชา",
+"c": [
+"ศิลปะ",
+"วิทยาศาสตร์",
+"คณิตศาสตร์",
+"ดนตรี"
+],
+"a": 2,
+"s": [
+"คำศัพท์"
+]
+},
+{
+"ch": 1,
+"t": "P.E. คือวิชา",
+"c": [
+"สังคม",
+"พลศึกษา",
+"ศิลปะ",
+"ภาษาไทย"
+],
+"a": 1,
+"s": [
+"Physical Education"
+]
+},
+{
+"ch": 1,
+"t": "The class ___ at nine.",
+"c": [
+"is start",
+"starting",
+"start",
+"starts"
+],
+"a": 3,
+"s": [
+"it + s"
+]
+},
+{
+"ch": 1,
+"t": "10:50 ใช้คำใด",
+"c": [
+"ten past eleven",
+"ten to eleven",
+"ten past ten",
+"fifty to ten"
+],
+"a": 1,
+"s": [
+"to"
+]
+},
+{
+"ch": 2,
+"t": "turn right แปลว่า",
+"c": [
+"ตรงไป",
+"เลี้ยวขวา",
+"ย้อนกลับ",
+"เลี้ยวซ้าย"
+],
+"a": 1,
+"s": [
+"คำสั่ง"
+]
+},
+{
+"ch": 2,
+"t": "opposite แปลว่า",
+"c": [
+"ข้าง ๆ",
+"ระหว่าง",
+"ตรงข้าม",
+"ข้างหลัง"
+],
+"a": 2,
+"s": [
+"บุพบท"
+]
+},
+{
+"ch": 2,
+"t": "The bank is ___ the school and the park.",
+"c": [
+"behind",
+"between",
+"in",
+"opposite"
+],
+"a": 1,
+"s": [
+"between … and …"
+]
+},
+{
+"ch": 2,
+"t": "in front of ตรงข้ามกับ",
+"c": [
+"near",
+"behind",
+"next to",
+"between"
+],
+"a": 1,
+"s": [
+"หน้า ↔ หลัง"
+]
+},
+{
+"ch": 2,
+"t": "ถามทางอย่างสุภาพ",
+"c": [
+"Bank, please go.",
+"Excuse me. Where is the bank?",
+"Tell me the bank.",
+"Hey! Bank where?"
+],
+"a": 1,
+"s": [
+"Excuse me"
+]
+},
+{
+"ch": 2,
+"t": "near ตรงข้ามกับ",
+"c": [
+"next to",
+"behind",
+"between",
+"far from"
+],
+"a": 3,
+"s": [
+"ใกล้ ↔ ไกล"
+]
+},
+{
+"ch": 3,
+"t": "How much ___ these shoes?",
+"c": [
+"are",
+"be",
+"is",
+"am"
+],
+"a": 0,
+"s": [
+"พหูพจน์"
+]
+},
+{
+"ch": 3,
+"t": "expensive ตรงข้ามกับ",
+"c": [
+"new",
+"cheap",
+"big",
+"nice"
+],
+"a": 1,
+"s": [
+"แพง ↔ ถูก"
+]
+},
+{
+"ch": 3,
+"t": "___ socks are blue. (ใกล้)",
+"c": [
+"These",
+"That",
+"This",
+"It"
+],
+"a": 0,
+"s": [
+"พหูพจน์ใกล้"
+]
+},
+{
+"ch": 3,
+"t": "___ hat is red. (ไกล)",
+"c": [
+"These",
+"Those",
+"They",
+"That"
+],
+"a": 3,
+"s": [
+"เอกพจน์ไกล"
+]
+},
+{
+"ch": 3,
+"t": "350 ภาษาอังกฤษคือ",
+"c": [
+"thirty-five",
+"three hundred and fifty",
+"three fifty hundred",
+"three thousand fifty"
+],
+"a": 1,
+"s": [
+"หลักร้อย"
+]
+},
+{
+"ch": 3,
+"t": "ตกลงซื้อพูดว่า",
+"c": [
+"I take you.",
+"I'll take it.",
+"I'll go it.",
+"I'll make it."
+],
+"a": 1,
+"s": [
+"ตกลงซื้อ"
+]
+},
+{
+"ch": 3,
+"t": "try on แปลว่า",
+"c": [
+"ลองสวม",
+"ขาย",
+"ซื้อ",
+"ลองชิม"
+],
+"a": 0,
+"s": [
+"คำศัพท์"
+]
+},
+{
+"ch": 4,
+"t": "big ขั้นกว่า",
+"c": [
+"biggest",
+"more big",
+"bigger",
+"biger"
+],
+"a": 2,
+"s": [
+"เพิ่ม g"
+]
+},
+{
+"ch": 4,
+"t": "good ขั้นกว่า",
+"c": [
+"better",
+"gooder",
+"best",
+"more good"
+],
+"a": 0,
+"s": [
+"รูปพิเศษ"
+]
+},
+{
+"ch": 4,
+"t": "beautiful ขั้นกว่า",
+"c": [
+"beautifuller",
+"beautifuler",
+"most beautiful",
+"more beautiful"
+],
+"a": 3,
+"s": [
+"คำยาว"
+]
+},
+{
+"ch": 4,
+"t": "A cheetah is ___ than a dog.",
+"c": [
+"faster",
+"fastest",
+"fast",
+"more fast"
+],
+"a": 0,
+"s": [
+"ขั้นกว่า"
+]
+},
+{
+"ch": 4,
+"t": "happy ขั้นกว่า",
+"c": [
+"happiest",
+"happyer",
+"happier",
+"more happy"
+],
+"a": 2,
+"s": [
+"y → ier"
+]
+},
+{
+"ch": 4,
+"t": "bad ขั้นกว่า",
+"c": [
+"more bad",
+"worse",
+"badder",
+"worst"
+],
+"a": 1,
+"s": [
+"รูปพิเศษ"
+]
+},
+{
+"ch": 4,
+"t": "ข้อใดถูก",
+"c": [
+"Dad taller than Mom.",
+"Dad is taller than Mom.",
+"Dad is tall than Mom.",
+"Dad is more tall than Mom."
+],
+"a": 1,
+"s": [
+"taller than"
+]
+},
+{
+"ch": 5,
+"t": "I ___ at home yesterday.",
+"c": [
+"is",
+"am",
+"were",
+"was"
+],
+"a": 3,
+"s": [
+"I + was"
+]
+},
+{
+"ch": 5,
+"t": "They ___ happy last week.",
+"c": [
+"were",
+"is",
+"was",
+"are"
+],
+"a": 0,
+"s": [
+"they + were"
+]
+},
+{
+"ch": 5,
+"t": "Was he sick? (ไม่ใช่)",
+"c": [
+"No, he wasn't.",
+"No, he isn't.",
+"No, he didn't.",
+"No, he weren't."
+],
+"a": 0,
+"s": [
+"ตอบสั้น"
+]
+},
+{
+"ch": 5,
+"t": "yesterday แปลว่า",
+"c": [
+"สัปดาห์หน้า",
+"พรุ่งนี้",
+"วันนี้",
+"เมื่อวาน"
+],
+"a": 3,
+"s": [
+"คำศัพท์"
+]
+},
+{
+"ch": 5,
+"t": "ถามสุดสัปดาห์ที่ผ่านมา",
+"c": [
+"How is your weekend?",
+"How will your weekend?",
+"How were your weekend?",
+"How was your weekend?"
+],
+"a": 3,
+"s": [
+"How was"
+]
+},
+{
+"ch": 5,
+"t": "two days ago แปลว่า",
+"c": [
+"ทุกสองวัน",
+"สองวันต่อมา",
+"สองวันที่แล้ว",
+"อีกสองวัน"
+],
+"a": 2,
+"s": [
+"ago"
+]
+},
+{
+"ch": 6,
+"t": "go อดีตคือ",
+"c": [
+"goes",
+"goed",
+"went",
+"gone"
+],
+"a": 2,
+"s": [
+"ผิดปกติ"
+]
+},
+{
+"ch": 6,
+"t": "study อดีตคือ",
+"c": [
+"studid",
+"studyed",
+"studied",
+"studing"
+],
+"a": 2,
+"s": [
+"y → ied"
+]
+},
+{
+"ch": 6,
+"t": "I didn't ___ TV.",
+"c": [
+"watching",
+"watches",
+"watched",
+"watch"
+],
+"a": 3,
+"s": [
+"didn't + V1"
+]
+},
+{
+"ch": 6,
+"t": "Did you ___ lunch?",
+"c": [
+"eat",
+"ate",
+"eating",
+"eats"
+],
+"a": 0,
+"s": [
+"Did + V1"
+]
+},
+{
+"ch": 6,
+"t": "buy อดีตคือ",
+"c": [
+"buied",
+"buyed",
+"brought",
+"bought"
+],
+"a": 3,
+"s": [
+"ผิดปกติ"
+]
+},
+{
+"ch": 6,
+"t": "Did she swim? (ใช่)",
+"c": [
+"Yes, she did.",
+"Yes, she swam.",
+"Yes, she was.",
+"Yes, she does."
+],
+"a": 0,
+"s": [
+"ตอบสั้น"
+]
+},
+{
+"ch": 6,
+"t": "stop อดีตคือ",
+"c": [
+"stopping",
+"stopt",
+"stopped",
+"stoped"
+],
+"a": 2,
+"s": [
+"เพิ่ม p"
+]
+}
+]
+}

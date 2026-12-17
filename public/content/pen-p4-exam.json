@@ -1,0 +1,575 @@
+{
+"id": "pen-p4-exam",
+"title": "แนวข้อสอบภาษาอังกฤษ ป.4",
+"intro": "ข้อสอบปรนัย 4 ตัวเลือก 40 ข้อ ครอบคลุมทุกบทของภาษาอังกฤษ ป.4 มีเฉลยและคำอธิบาย",
+"chs": [
+"Months & Birthdays · เดือนและวันเกิด",
+"Places in Town · สถานที่ในชุมชน",
+"Food & Drinks · อาหารและเครื่องดื่ม",
+"Every Day · Present Simple",
+"Sports & Hobbies · กีฬาและงานอดิเรก",
+"Right Now · Present Continuous"
+],
+"q": [
+{
+"ch": 1,
+"t": "เดือนที่ 4 ของปีคือ",
+"c": [
+"August",
+"April",
+"May",
+"March"
+],
+"a": 1,
+"s": [
+"เมษายน"
+]
+},
+{
+"ch": 1,
+"t": "third คือลำดับที่",
+"c": [
+"30",
+"1",
+"13",
+"3"
+],
+"a": 3,
+"s": [
+"3rd"
+]
+},
+{
+"ch": 1,
+"t": "My birthday is ___ June.",
+"c": [
+"at",
+"to",
+"in",
+"on"
+],
+"a": 2,
+"s": [
+"in + เดือน"
+]
+},
+{
+"ch": 1,
+"t": "My birthday is ___ June 5th.",
+"c": [
+"on",
+"to",
+"at",
+"in"
+],
+"a": 0,
+"s": [
+"on + วันที่"
+]
+},
+{
+"ch": 1,
+"t": "ลำดับที่ 2 ภาษาอังกฤษคือ",
+"c": [
+"twice",
+"two",
+"second",
+"twoth"
+],
+"a": 2,
+"s": [
+"2nd"
+]
+},
+{
+"ch": 1,
+"t": "เดือนก่อน January คือ",
+"c": [
+"March",
+"February",
+"December",
+"November"
+],
+"a": 2,
+"s": [
+"ธันวาคม"
+]
+},
+{
+"ch": 1,
+"t": "ถามวันเกิด",
+"c": [
+"What is your birthday?",
+"When is your birthday?",
+"How is your birthday?",
+"Where is your birthday?"
+],
+"a": 1,
+"s": [
+"When"
+]
+},
+{
+"ch": 2,
+"t": "ไปที่ไหนเพื่อยืมหนังสือ",
+"c": [
+"market",
+"bank",
+"library",
+"hospital"
+],
+"a": 2,
+"s": [
+"ห้องสมุด"
+]
+},
+{
+"ch": 2,
+"t": "There ___ two banks.",
+"c": [
+"is",
+"am",
+"are",
+"be"
+],
+"a": 2,
+"s": [
+"พหูพจน์"
+]
+},
+{
+"ch": 2,
+"t": "There ___ a temple.",
+"c": [
+"am",
+"be",
+"is",
+"are"
+],
+"a": 2,
+"s": [
+"เอกพจน์"
+]
+},
+{
+"ch": 2,
+"t": "Is there a zoo? (ไม่มี)",
+"c": [
+"No, there aren't.",
+"No, it isn't.",
+"No, there isn't.",
+"No, there not."
+],
+"a": 2,
+"s": [
+"ตอบสั้น"
+]
+},
+{
+"ch": 2,
+"t": "ส่งจดหมายที่",
+"c": [
+"bank",
+"park",
+"temple",
+"post office"
+],
+"a": 3,
+"s": [
+"ไปรษณีย์"
+]
+},
+{
+"ch": 2,
+"t": "Are there any shops? (มี)",
+"c": [
+"Yes, there are.",
+"Yes, it is.",
+"Yes, there is.",
+"Yes, they are."
+],
+"a": 0,
+"s": [
+"ตอบสั้น"
+]
+},
+{
+"ch": 3,
+"t": "ข้อใดนับไม่ได้",
+"c": [
+"banana",
+"egg",
+"water",
+"apple"
+],
+"a": 2,
+"s": [
+"ไม่เติม s"
+]
+},
+{
+"ch": 3,
+"t": "a ___ of milk (แก้ว)",
+"c": [
+"piece",
+"slice",
+"bowl",
+"glass"
+],
+"a": 3,
+"s": [
+"a glass of"
+]
+},
+{
+"ch": 3,
+"t": "I don't have ___ bread.",
+"c": [
+"any",
+"some",
+"a",
+"many"
+],
+"a": 0,
+"s": [
+"ปฏิเสธใช้ any"
+]
+},
+{
+"ch": 3,
+"t": "I have ___ juice.",
+"c": [
+"an",
+"a",
+"any",
+"some"
+],
+"a": 3,
+"s": [
+"บอกเล่าใช้ some"
+]
+},
+{
+"ch": 3,
+"t": "Would you like some cake? (ปฏิเสธสุภาพ)",
+"c": [
+"No cake.",
+"No, I wouldn't like.",
+"No, thank you.",
+"No, I don't."
+],
+"a": 2,
+"s": [
+"ปฏิเสธสุภาพ"
+]
+},
+{
+"ch": 3,
+"t": "สั่งอาหารอย่างสุภาพ",
+"c": [
+"Fried rice me.",
+"I'd like fried rice, please.",
+"I want fried rice now.",
+"Give fried rice."
+],
+"a": 1,
+"s": [
+"I'd like"
+]
+},
+{
+"ch": 3,
+"t": "delicious แปลว่า",
+"c": [
+"หวาน",
+"อร่อย",
+"เปรี้ยว",
+"เผ็ด"
+],
+"a": 1,
+"s": [
+"คำศัพท์"
+]
+},
+{
+"ch": 4,
+"t": "She ___ to school by bus.",
+"c": [
+"goes",
+"going",
+"gos",
+"go"
+],
+"a": 0,
+"s": [
+"she + es"
+]
+},
+{
+"ch": 4,
+"t": "He ___ English every day.",
+"c": [
+"studys",
+"studies",
+"studying",
+"study"
+],
+"a": 1,
+"s": [
+"y → ies"
+]
+},
+{
+"ch": 4,
+"t": "___ you like cats?",
+"c": [
+"Is",
+"Do",
+"Does",
+"Are"
+],
+"a": 1,
+"s": [
+"you + Do"
+]
+},
+{
+"ch": 4,
+"t": "She doesn't ___ milk.",
+"c": [
+"drink",
+"drank",
+"drinking",
+"drinks"
+],
+"a": 0,
+"s": [
+"doesn't + V1"
+]
+},
+{
+"ch": 4,
+"t": "always แปลว่า",
+"c": [
+"บ่อย",
+"บางครั้ง",
+"ไม่เคย",
+"เสมอ"
+],
+"a": 3,
+"s": [
+"ความถี่"
+]
+},
+{
+"ch": 4,
+"t": "ข้อใดถูก",
+"c": [
+"Never he is late.",
+"He is late never.",
+"He never is late.",
+"He is never late."
+],
+"a": 3,
+"s": [
+"หลัง is"
+]
+},
+{
+"ch": 4,
+"t": "The sun ___ in the east.",
+"c": [
+"rise",
+"rising",
+"rose",
+"rises"
+],
+"a": 3,
+"s": [
+"ความจริง"
+]
+},
+{
+"ch": 5,
+"t": "___ football",
+"c": [
+"make",
+"play",
+"do",
+"go"
+],
+"a": 1,
+"s": [
+"กีฬาใช้ลูกบอล"
+]
+},
+{
+"ch": 5,
+"t": "___ swimming",
+"c": [
+"go",
+"do",
+"make",
+"play"
+],
+"a": 0,
+"s": [
+"go + -ing"
+]
+},
+{
+"ch": 5,
+"t": "___ yoga",
+"c": [
+"go",
+"play",
+"make",
+"do"
+],
+"a": 3,
+"s": [
+"do + กีฬาฝึก"
+]
+},
+{
+"ch": 5,
+"t": "I like ___.",
+"c": [
+"reading",
+"reads",
+"to reading",
+"read"
+],
+"a": 0,
+"s": [
+"like + V-ing"
+]
+},
+{
+"ch": 5,
+"t": "swim + ing =",
+"c": [
+"swimmming",
+"swimming",
+"swiming",
+"swimeing"
+],
+"a": 1,
+"s": [
+"เพิ่ม m"
+]
+},
+{
+"ch": 5,
+"t": "dance + ing =",
+"c": [
+"danceing",
+"danccing",
+"dancing",
+"dancting"
+],
+"a": 2,
+"s": [
+"ตัด e"
+]
+},
+{
+"ch": 5,
+"t": "ถามว่าเวลาว่างทำอะไร",
+"c": [
+"What do you do in your free time?",
+"Where do you free?",
+"What are you free?",
+"When is your free time?"
+],
+"a": 0,
+"s": [
+"free time"
+]
+},
+{
+"ch": 6,
+"t": "I ___ reading now.",
+"c": [
+"am",
+"be",
+"is",
+"are"
+],
+"a": 0,
+"s": [
+"I + am"
+]
+},
+{
+"ch": 6,
+"t": "Look! The birds ___.",
+"c": [
+"is flying",
+"are flying",
+"flies",
+"fly"
+],
+"a": 1,
+"s": [
+"กำลังเกิดขึ้น"
+]
+},
+{
+"ch": 6,
+"t": "What ___ you doing?",
+"c": [
+"does",
+"do",
+"is",
+"are"
+],
+"a": 3,
+"s": [
+"you + are"
+]
+},
+{
+"ch": 6,
+"t": "sit + ing =",
+"c": [
+"sitting",
+"sittting",
+"sitteing",
+"siting"
+],
+"a": 0,
+"s": [
+"เพิ่ม t"
+]
+},
+{
+"ch": 6,
+"t": "Is she cooking? (ไม่ใช่)",
+"c": [
+"No, she doesn't.",
+"No, she isn't.",
+"No, she not.",
+"No, she aren't."
+],
+"a": 1,
+"s": [
+"ตอบสั้น"
+]
+},
+{
+"ch": 6,
+"t": "Mai usually ___ to school.",
+"c": [
+"is walking",
+"walk",
+"walking",
+"walks"
+],
+"a": 3,
+"s": [
+"usually = ประจำ"
+]
+}
+]
+}

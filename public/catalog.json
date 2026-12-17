@@ -2329,35 +2329,258 @@
     {
      "id": "pen-p1",
      "name": "ป.1",
-     "chapters": []
+     "chapters": [
+      {
+       "id": "pen-p1-01",
+       "title": "Hello! · สวัสดีและแนะนำตัว",
+       "ready": true
+      },
+      {
+       "id": "pen-p1-02",
+       "title": "ABC · ตัวอักษรและเสียง",
+       "ready": true
+      },
+      {
+       "id": "pen-p1-03",
+       "title": "Numbers 1–10 · ตัวเลข",
+       "ready": true
+      },
+      {
+       "id": "pen-p1-04",
+       "title": "Colors & Shapes · สีและรูปทรง",
+       "ready": true
+      },
+      {
+       "id": "pen-p1-05",
+       "title": "My Body · ร่างกายของฉัน",
+       "ready": true
+      },
+      {
+       "id": "pen-p1-06",
+       "title": "Animals · สัตว์",
+       "ready": true
+      }
+     ]
     },
     {
      "id": "pen-p2",
      "name": "ป.2",
-     "chapters": []
+     "chapters": [
+      {
+       "id": "pen-p2-01",
+       "title": "My Family · ครอบครัวของฉัน",
+       "ready": true
+      },
+      {
+       "id": "pen-p2-02",
+       "title": "In the Classroom · ในห้องเรียน",
+       "ready": true
+      },
+      {
+       "id": "pen-p2-03",
+       "title": "Numbers 11–20 · ตัวเลข 11–20",
+       "ready": true
+      },
+      {
+       "id": "pen-p2-04",
+       "title": "Fruits & Food · ผลไม้และอาหาร",
+       "ready": true
+      },
+      {
+       "id": "pen-p2-05",
+       "title": "Toys & Clothes · ของเล่นและเสื้อผ้า",
+       "ready": true
+      },
+      {
+       "id": "pen-p2-06",
+       "title": "Actions & Feelings · การกระทำและความรู้สึก",
+       "ready": true
+      }
+     ]
     },
     {
      "id": "pen-p3",
      "name": "ป.3",
-     "chapters": []
+     "chapters": [
+      {
+       "id": "pen-p3-01",
+       "title": "Days of the Week · วันในสัปดาห์",
+       "ready": true
+      },
+      {
+       "id": "pen-p3-02",
+       "title": "My House · บ้านของฉัน",
+       "ready": true
+      },
+      {
+       "id": "pen-p3-03",
+       "title": "Jobs · อาชีพ",
+       "ready": true
+      },
+      {
+       "id": "pen-p3-04",
+       "title": "Weather · สภาพอากาศ",
+       "ready": true
+      },
+      {
+       "id": "pen-p3-05",
+       "title": "Daily Routine & Time · กิจวัตรและเวลา",
+       "ready": true
+      },
+      {
+       "id": "pen-p3-06",
+       "title": "I Can · ความสามารถ",
+       "ready": true
+      }
+     ]
     },
     {
      "id": "pen-p4",
      "name": "ป.4",
-     "chapters": []
+     "chapters": [
+      {
+       "id": "pen-p4-01",
+       "title": "Months & Birthdays · เดือนและวันเกิด",
+       "ready": true
+      },
+      {
+       "id": "pen-p4-02",
+       "title": "Places in Town · สถานที่ในชุมชน",
+       "ready": true
+      },
+      {
+       "id": "pen-p4-03",
+       "title": "Food & Drinks · อาหารและเครื่องดื่ม",
+       "ready": true
+      },
+      {
+       "id": "pen-p4-04",
+       "title": "Every Day · Present Simple",
+       "ready": true
+      },
+      {
+       "id": "pen-p4-05",
+       "title": "Sports & Hobbies · กีฬาและงานอดิเรก",
+       "ready": true
+      },
+      {
+       "id": "pen-p4-06",
+       "title": "Right Now · Present Continuous",
+       "ready": true
+      }
+     ]
     },
     {
      "id": "pen-p5",
      "name": "ป.5",
-     "chapters": []
+     "chapters": [
+      {
+       "id": "pen-p5-01",
+       "title": "Time & Schedules · เวลาและตารางเรียน",
+       "ready": true
+      },
+      {
+       "id": "pen-p5-02",
+       "title": "Directions · การบอกทาง",
+       "ready": true
+      },
+      {
+       "id": "pen-p5-03",
+       "title": "Shopping · การซื้อของ",
+       "ready": true
+      },
+      {
+       "id": "pen-p5-04",
+       "title": "Comparing · การเปรียบเทียบ",
+       "ready": true
+      },
+      {
+       "id": "pen-p5-05",
+       "title": "Was & Were · อดีตของ verb to be",
+       "ready": true
+      },
+      {
+       "id": "pen-p5-06",
+       "title": "Last Weekend · Past Simple",
+       "ready": true
+      }
+     ]
     },
     {
      "id": "pen-p6",
      "name": "ป.6",
-     "chapters": []
+     "chapters": [
+      {
+       "id": "pen-p6-01",
+       "title": "Health · สุขภาพและการเจ็บป่วย",
+       "ready": true
+      },
+      {
+       "id": "pen-p6-02",
+       "title": "Future Plans · will และ be going to",
+       "ready": true
+      },
+      {
+       "id": "pen-p6-03",
+       "title": "The Best · การเปรียบเทียบขั้นสูงสุด",
+       "ready": true
+      },
+      {
+       "id": "pen-p6-04",
+       "title": "Travel & Transportation · การเดินทาง",
+       "ready": true
+      },
+      {
+       "id": "pen-p6-05",
+       "title": "Thai Festivals & Culture · เทศกาลและวัฒนธรรมไทย",
+       "ready": true
+      },
+      {
+       "id": "pen-p6-06",
+       "title": "Reading & Writing · อ่านจับใจความและเขียน",
+       "ready": true
+      }
+     ]
     }
    ],
-   "exams": [],
+   "exams": [
+    {
+     "id": "pen-p1-exam",
+     "title": "แนวข้อสอบภาษาอังกฤษ ป.1",
+     "n": 40,
+     "level": "ป.1"
+    },
+    {
+     "id": "pen-p2-exam",
+     "title": "แนวข้อสอบภาษาอังกฤษ ป.2",
+     "n": 40,
+     "level": "ป.2"
+    },
+    {
+     "id": "pen-p3-exam",
+     "title": "แนวข้อสอบภาษาอังกฤษ ป.3",
+     "n": 40,
+     "level": "ป.3"
+    },
+    {
+     "id": "pen-p4-exam",
+     "title": "แนวข้อสอบภาษาอังกฤษ ป.4",
+     "n": 40,
+     "level": "ป.4"
+    },
+    {
+     "id": "pen-p5-exam",
+     "title": "แนวข้อสอบภาษาอังกฤษ ป.5",
+     "n": 40,
+     "level": "ป.5"
+    },
+    {
+     "id": "pen-p6-exam",
+     "title": "แนวข้อสอบภาษาอังกฤษ ป.6",
+     "n": 40,
+     "level": "ป.6"
+    }
+   ],
    "refs": []
   },
   {
@@ -2403,7 +2626,7 @@
   }
  ],
  "v": {
-  "sims": "113c826a",
+  "sims": "90c08b03",
   "refs": "c1417643",
   "refel": "ebca06ae",
   "mock": "6488006b",
@@ -2413,6 +2636,7 @@
    "alevel-eng": "2fc76105",
    "alevel-math1": "3b208e1e",
    "alevel-phy": "67bdac47",
+   "m1-entrance-eng": "c4ac1e77",
    "m1-entrance-sci": "fe9ec7bc",
    "m1-entrance": "dd293193",
    "m4-entrance-eng": "9e7da549",
@@ -2529,6 +2753,42 @@
    "pcs-p6-02": "45d79d2f",
    "pcs-p6-03": "39cdf683",
    "pcs-p6-04": "3eeb33a3",
+   "pen-p1-01": "58e0b555",
+   "pen-p1-02": "bf21a9e8",
+   "pen-p1-03": "1724d702",
+   "pen-p1-04": "008614b6",
+   "pen-p1-05": "37efd5a1",
+   "pen-p1-06": "54e94d14",
+   "pen-p2-01": "c45fa97d",
+   "pen-p2-02": "a51433c5",
+   "pen-p2-03": "bf21a9e8",
+   "pen-p2-04": "9e1a8b06",
+   "pen-p2-05": "4cede02e",
+   "pen-p2-06": "253847f7",
+   "pen-p3-01": "efd62d84",
+   "pen-p3-02": "b147aead",
+   "pen-p3-03": "50bdbf04",
+   "pen-p3-04": "7035554f",
+   "pen-p3-05": "06f95022",
+   "pen-p3-06": "9b4e78da",
+   "pen-p4-01": "bf21a9e8",
+   "pen-p4-02": "a3d3d370",
+   "pen-p4-03": "bf21a9e8",
+   "pen-p4-04": "811a6f56",
+   "pen-p4-05": "e0e97131",
+   "pen-p4-06": "e9bf638f",
+   "pen-p5-01": "562434df",
+   "pen-p5-02": "224e2218",
+   "pen-p5-03": "bf21a9e8",
+   "pen-p5-04": "362b52c7",
+   "pen-p5-05": "bf21a9e8",
+   "pen-p5-06": "bf21a9e8",
+   "pen-p6-01": "55274f66",
+   "pen-p6-02": "bf21a9e8",
+   "pen-p6-03": "b6bcc3da",
+   "pen-p6-04": "b8b5e053",
+   "pen-p6-05": "5759ed44",
+   "pen-p6-06": "bf21a9e8",
    "phy-m4-01": "4e7946dd",
    "phy-m4-02": "e0826035",
    "phy-m4-03": "e56064e3",
@@ -2716,6 +2976,20 @@
    "stage": "p"
   },
   {
+   "id": "m1-entrance-eng",
+   "title": "ฝึกสอบเข้า ม.1 (ภาษาอังกฤษ)",
+   "ic": "🗣",
+   "tags": [
+    "ป.4–ป.6",
+    "8 หัวข้อ",
+    "เลือกระดับได้"
+   ],
+   "n": 56,
+   "t": 0,
+   "desc": "ข้อสอบแนว ฝึกสอบเข้า ม.1 (ภาษาอังกฤษ) สุ่มจากคลัง 56 ข้อ · เลือกระดับได้ 3 แบบ: ผสมทุกระดับ พื้นฐาน–ปานกลาง หรือปานกลาง–ท้าทาย (แนวโรงเรียนที่มีการแข่งขันสูง)",
+   "stage": "p"
+  },
+  {
    "id": "nt-p3",
    "title": "เตรียมสอบ NT ป.3 (คณิตศาสตร์)",
    "ic": "📖",
@@ -2834,17 +3108,6 @@
    "t": 5,
    "desc": "ข้อสอบแนว สอบเข้า ม.4 (ภาษาอังกฤษ) สุ่มจากคลัง 71 ข้อ และโจทย์ที่ระบบสร้างใหม่ทุกครั้ง (สุ่มคำ ประโยค และสถานการณ์ใหม่) อีก 5 แบบ · เลือกระดับได้ 3 แบบ: ผสมทุกระดับ พื้นฐาน–ปานกลาง หรือปานกลาง–ท้าทาย (แนวโรงเรียนที่มีการแข่งขันสูง)",
    "stage": "m"
-  },
-  {
-   "id": "m1-entrance-eng",
-   "title": "สอบเข้า ม.1 (ภาษาอังกฤษ)",
-   "ic": "🗣",
-   "tags": [
-    "ป.4–ป.6",
-    "เลือกระดับได้"
-   ],
-   "soon": true,
-   "stage": "p"
   }
  ]
 }

@@ -4,6 +4,7 @@
    คณิตประถม: countgame, placevalue, tenframe, patterngame, measure, weigh, quickmath, pictograph, shapeface, clockset, arraymul, sharediv, moneycount, fracshape, symmetry, protractor, areagrid, decimalgrid, percent, plinegraph, circlepi, piechart, pbalance
    วิทย์ประถม: sortliving, sortmaterial, sortanimal, sortfood, mixsep, plantneeds, lifecycle, statechange, pshadow, pforce, pmagnet, daynight, springscale, foodchain, pitch, pcircuit, eclipse
    วิทยาการคำนวณประถม: robotgrid, password, fakenews, varbox, binsearch, sortalgo, sensorlab
+   อังกฤษประถม: abcgame, preposition, mapdir, pwcolor, pwbody, pwanimal, pwschool, pwfood, pwfeel, pwjob, pwweather, pwcan, pwplace, pwsport, pwhealth, pwtransport, verbsform, whatdoing, pastverb, futuresort, compare, moneyen, readquiz
    คณิต: numline, intmodel, construct, anglemeas, powgrow, scinot, fracbar, fracdec, solid3d, netfold, eqbalance, linegraph, percentbar, scalemap, coordplot, statsdata, histogram, pythag, sqrtapprox, volprism, transform, powlaws, algtiles, polyplot, congtri, parallel, anglesum, factorpair, ineqline, quadgraph, similar, shadow, boxplot, system2, circleangle, volcone, probsim, spinner, trigtri, clinometer */
 (function(){
 const SIMS={};
@@ -4048,6 +4049,93 @@ SIMS.sensorlab=el=>{
   S.draw();
 };
 /* ===== PCS-SIMS-END ===== */
+/* ===== PEN-SIMS-BEGIN : แล็บภาษาอังกฤษประถม ===== */
+const SAY=t=>{try{if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.85;speechSynthesis.speak(u)}catch(e){}};
+/* --- ชุดคำศัพท์ภาพ → คำ --- */
+const PWSETS={
+ pwcolor:['เกมสี','ดูสีแล้วเลือกคำภาษาอังกฤษ',[['🔴','red'],['🔵','blue'],['🟡','yellow'],['🟢','green'],['🟠','orange'],['🟣','purple'],['⚫','black'],['⚪','white'],['🟤','brown'],['🩷','pink']]],
+ pwbody:['เกมอวัยวะ','ดูภาพแล้วเลือกคำที่ถูก',[['👀','eyes'],['👂','ear'],['👃','nose'],['👄','mouth'],['✋','hand'],['🦵','leg'],['🦶','foot'],['🦷','tooth'],['💪','arm'],['🧠','head']]],
+ pwanimal:['เกมสัตว์','ดูภาพสัตว์แล้วเลือกชื่อภาษาอังกฤษ',[['🐱','cat'],['🐶','dog'],['🐦','bird'],['🐟','fish'],['🦆','duck'],['🐷','pig'],['🐮','cow'],['🐘','elephant'],['🐒','monkey'],['🐔','chicken'],['🐯','tiger'],['🐰','rabbit']]],
+ pwschool:['เกมของใช้ในห้องเรียน','ดูภาพแล้วเลือกคำที่ถูก',[['📕','book'],['✏️','pencil'],['🖊️','pen'],['📏','ruler'],['🎒','bag'],['🪑','chair'],['✂️','scissors'],['🖍️','crayon']]],
+ pwfood:['เกมผลไม้และอาหาร','ดูภาพแล้วเลือกคำที่ถูก',[['🍎','apple'],['🍌','banana'],['🍊','orange'],['🥭','mango'],['🍇','grapes'],['🍉','watermelon'],['🍚','rice'],['🥚','egg'],['🥛','milk'],['🍞','bread'],['🍜','noodles'],['🍓','strawberry']]],
+ pwfeel:['เกมความรู้สึก','ดูสีหน้าแล้วเลือกความรู้สึก',[['😀','happy'],['😢','sad'],['😠','angry'],['😫','tired'],['😋','hungry'],['😴','sleepy'],['😨','scared'],['🥵','hot']]],
+ pwjob:['เกมอาชีพ','ดูภาพแล้วเลือกอาชีพ',[['👩‍🏫','teacher'],['👨‍⚕️','doctor'],['👩‍⚕️','nurse'],['👮','police officer'],['🧑‍🌾','farmer'],['🧑‍🍳','cook'],['🧑‍🚒','firefighter'],['🧑‍✈️','pilot'],['🧑‍🔧','mechanic'],['🧑‍🎨','artist']]],
+ pwweather:['เกมสภาพอากาศ','ดูภาพแล้วเลือกคำบอกอากาศ',[['☀️','sunny'],['🌧️','rainy'],['☁️','cloudy'],['💨','windy'],['❄️','snowy'],['⛈️','stormy'],['🥵','hot'],['🥶','cold']]],
+ pwcan:['เกม can','ดูภาพแล้วเลือกการกระทำ',[['🏊','swim'],['🚴','ride a bike'],['🧗','climb'],['🎤','sing'],['💃','dance'],['🎹','play the piano'],['🧑‍🍳','cook'],['🏃','run']]],
+ pwplace:['เกมสถานที่','ดูภาพแล้วเลือกชื่อสถานที่',[['🏫','school'],['🏥','hospital'],['🛒','market'],['🛕','temple'],['🌳','park'],['🏦','bank'],['📮','post office'],['📚','library'],['🦁','zoo'],['🍽️','restaurant']]],
+ pwsport:['เกมกีฬา','ดูภาพแล้วเลือกชื่อกีฬา',[['⚽','football'],['🏀','basketball'],['🏸','badminton'],['🏐','volleyball'],['🏊','swimming'],['🚴','cycling'],['🎾','tennis'],['🏓','table tennis'],['🥋','taekwondo'],['🧘','yoga']]],
+ pwhealth:['เกมอาการเจ็บป่วย','ดูภาพแล้วเลือกอาการ',[['🤕','headache'],['🤢','stomachache'],['🦷','toothache'],['🤒','fever'],['🤧','a cold'],['😷','a cough'],['🩹','a cut'],['🗣️','sore throat']]],
+ pwtransport:['เกมยานพาหนะ','ดูภาพแล้วเลือกชื่อยานพาหนะ',[['🚗','car'],['🚌','bus'],['🚆','train'],['✈️','plane'],['⛴️','boat'],['🚲','bike'],['🏍️','motorcycle'],['🚕','taxi'],['🚁','helicopter'],['🚶','on foot']]]};
+Object.entries(PWSETS).forEach(([k,[ttl,desc,items]])=>{SIMS[k]=el=>{
+  const S=shell(el,ttl,desc+' · กด 🔊 เพื่อฟังเสียง','',btn('say','🔊 ฟังเสียง')+btn('nx','ข้อใหม่'),190);let q=null,last=-1;
+  const G=game(S,()=>nq());const nq=()=>{let i;do{i=rnd(0,items.length-1)}while(i===last&&items.length>1);last=i;q=items[i];G.set(choices(q[1],()=>items[rnd(0,items.length-1)][1]),q[1],`<span lang="en">${q[1]}</span>`);S.read.innerHTML='เลือกคำที่ตรงกับภาพ';S.draw()};
+  S.draw=()=>{const{ctx,W,H}=S;ctx.clearRect(0,0,W,H);if(q)EM(ctx,q[0],W/2,H/2,110)};
+  S.btn('say',()=>q&&SAY(q[1]));S.btn('nx',nq);setTimeout(nq,30)}});
+
+/* --- ตัวอักษร ABC --- */
+SIMS.abcgame=el=>{
+  const L='ABCDEFGHIJKLMNOPQRSTUVWXYZ',WD={A:'apple',B:'ball',C:'cat',D:'dog',E:'egg',F:'fish',G:'goat',H:'hat',I:'ink',J:'jam',K:'kite',L:'lion',M:'moon',N:'nest',O:'orange',P:'pig',Q:'queen',R:'rabbit',S:'sun',T:'tiger',U:'umbrella',V:'van',W:'watch',X:'box',Y:'yo-yo',Z:'zebra'};
+  const S=shell(el,'เกม ABC','เลือกโหมด แล้วตอบให้ถูก กด 🔊 ฟังชื่อตัวอักษรและคำ',`<label class="sl"><span>โหมด</span><select data-k2="m"><option value="0">ตัวใหญ่ → ตัวเล็ก</option><option value="1">ตัวอักษรถัดไป</option><option value="2">คำนี้ขึ้นต้นด้วยตัวอะไร</option></select></label>`,btn('say','🔊 ฟัง')+btn('nx','ข้อใหม่'),180);
+  let q=null;const G=game(S,()=>nq());const md=()=>+S.el.querySelector('[data-k2="m"]').value;
+  const nq=()=>{const i=rnd(0,md()===1?24:25),c=L[i];
+    if(md()===0)q={big:c,sub:'ตัวพิมพ์เล็กคือ?',ans:c.toLowerCase(),opts:choices(c.toLowerCase(),()=>L[rnd(0,25)].toLowerCase()),say:c};
+    else if(md()===1)q={big:c,sub:'ตัวถัดไปคือ?',ans:L[i+1],opts:choices(L[i+1],()=>L[rnd(0,25)]),say:c};
+    else{const w=WD[c];const ans=c==='X'?'B':c;q={big:w,sub:'ขึ้นต้นด้วยตัวอักษรใด?',ans,opts:choices(ans,()=>L[rnd(0,25)]),say:w}}
+    G.set(q.opts,q.ans,'');S.read.innerHTML='';S.draw()};
+  S.draw=()=>{const{ctx,W,H}=S;ctx.clearRect(0,0,W,H);if(!q)return;mtxt(ctx,q.big,W/2,H/2+20,'#1565c0',`700 ${q.big.length>1?54:96}px system-ui`,'center');mtxt(ctx,q.sub,W/2,H-12,'#607d8b','15px system-ui','center')};
+  S.el.querySelector('select').addEventListener('change',nq);S.btn('say',()=>q&&SAY(q.say));S.btn('nx',nq);setTimeout(nq,30);
+};
+
+/* --- คำบุพบทบอกตำแหน่ง --- */
+SIMS.preposition=el=>{
+  const P=['in','on','under','next to','behind','in front of','between'];
+  const S=shell(el,'แมวอยู่ที่ไหน? (Where is the cat?)','ดูภาพแล้วเลือกคำบุพบทที่ถูกต้อง','',btn('nx','ข้อใหม่'),200);let q;
+  const G=game(S,()=>nq());const nq=()=>{q=P[rnd(0,P.length-1)];G.set(shuf([q,...shuf(P.filter(x=>x!==q)).slice(0,3)]),q,`The cat is <b lang="en">${q}</b> the box.`);S.read.innerHTML='The cat is ___ the box.';S.draw()};
+  S.draw=()=>{const{ctx,W,H}=S;ctx.clearRect(0,0,W,H);if(!q)return;const cx=W/2,by=110,bw=110,bh=70;
+    const box=(x)=>{ctx.fillStyle='#d7a86e';ctx.fillRect(x-bw/2,by,bw,bh);ctx.strokeStyle='#8d6e63';ctx.lineWidth=2;ctx.strokeRect(x-bw/2,by,bw,bh)};
+    ctx.fillStyle='#e0e0e0';ctx.fillRect(0,by+bh,W,4);
+    if(q==='between'){box(cx-120);box(cx+120);EM(ctx,'🐱',cx,by+40,56);return}
+    if(q==='behind'){EM(ctx,'🐱',cx+30,by-2,56);box(cx);return}
+    if(q==='in'){EM(ctx,'🐱',cx,by+8,56);box(cx);return}
+    if(q==='under'){ctx.fillStyle='#a1887f';ctx.fillRect(cx-bw/2,by-10,bw,22);ctx.fillRect(cx-bw/2,by+12,8,bh-12);ctx.fillRect(cx+bw/2-8,by+12,8,bh-12);EM(ctx,'🐱',cx,by+48,48);return}
+    box(cx);if(q==='on')EM(ctx,'🐱',cx,by-28,56);if(q==='next to')EM(ctx,'🐱',cx+bw/2+40,by+40,56);if(q==='in front of')EM(ctx,'🐱',cx,by+bh-14,64)};
+  S.btn('nx',nq);setTimeout(nq,30);
+};
+
+/* --- แบบทดสอบข้อความ (ชุดคำถามสำเร็จรูป) --- */
+const ENQ={
+ verbsform:['เติม s / es ให้ถูก','เลือกรูปกริยาที่ถูกต้องในประโยค Present Simple',()=>{const V=[['play','plays'],['go','goes'],['watch','watches'],['study','studies'],['eat','eats'],['wash','washes'],['have','has'],['fly','flies'],['read','reads'],['fix','fixes']];const P=[['I',0],['She',1],['They',0],['He',1],['We',0],['My dad',1],['The cat',1],['You',0]];const v=V[rnd(0,V.length-1)],p=P[rnd(0,P.length-1)];const ans=v[p[1]];return{t:`${p[0]} ___ (${v[0]}) every day.`,ans,opts:shuf([v[0],v[1],v[0]+'ing',v[0]==='have'?'haves':v[0]+'ed'].filter((x,i,a)=>a.indexOf(x)===i)),ex:p[1]?'he / she / it / เอกพจน์ → เติม s / es':'I / you / we / they → ใช้รูปเดิม'}}],
+ whatdoing:['What is he / she doing?','ดูภาพแล้วเลือกประโยค Present Continuous ที่ถูก',()=>{const A=[['🏊','swimming'],['📖','reading'],['🧑‍🍳','cooking'],['🎤','singing'],['😴','sleeping'],['🏃','running'],['💃','dancing'],['🎨','drawing'],['⚽','playing football'],['📺','watching TV']];const a=A[rnd(0,A.length-1)],s=['He','She','They'][rnd(0,2)],be=s==='They'?'are':'is';const ans=`${s} ${be} ${a[1]}.`;const wrongBe=be==='is'?'are':'is';const other=A.filter(x=>x!==a)[rnd(0,A.length-2)][1];return{emo:a[0],t:'What '+(s==='They'?'are they':'is '+s.toLowerCase())+' doing?',ans,opts:shuf([ans,`${s} ${wrongBe} ${a[1]}.`,`${s} ${be} ${other}.`,`${s} ${a[1]}.`]),ex:'am / is / are + V-ing'}}],
+ pastverb:['กริยาช่องที่ 2 (อดีต)','เลือกรูปอดีตของคำกริยา',()=>{const V=[['go','went','goed'],['eat','ate','eated'],['see','saw','seed'],['have','had','haved'],['buy','bought','buyed'],['swim','swam','swimmed'],['play','played','plaied'],['study','studied','studyed'],['stop','stopped','stoped'],['dance','danced','danceed'],['drink','drank','drinked'],['come','came','comed'],['write','wrote','writed'],['make','made','maked'],['run','ran','runned']];const v=V[rnd(0,V.length-1)];return{t:`${v[0]} → ? (yesterday)`,ans:v[1],opts:shuf([v[1],v[2],v[0]+'s',v[0]+'ing'].filter((x,i,a)=>a.indexOf(x)===i)),ex:`${v[0]} → ${v[1]}`}}],
+ futuresort:['will หรือ be going to?','เลือกให้เหมาะกับสถานการณ์',()=>{const Q=[['The phone is ringing. I ___ answer it.','will','ตัดสินใจทันที'],['Look at the dark clouds! It ___ rain.','is going to','เห็นหลักฐาน'],['I bought a ticket. I ___ visit Phuket next week.','am going to','แผนที่วางไว้'],['I promise I ___ do my homework.','will','สัญญา'],['We have a plan. We ___ have a party on Sunday.','are going to','แผนที่วางไว้'],['I think robots ___ help people in the future.','will','คาดเดา'],['She is very hungry. She ___ eat a big lunch.','is going to','ตั้งใจไว้'],['Wait! I ___ help you carry the bag.','will','ตัดสินใจทันที']];const q=Q[rnd(0,Q.length-1)];const pool=['will','is going to','am going to','are going to','won\'t'];return{t:q[0],ans:q[1],opts:shuf([q[1],...shuf(pool.filter(x=>x!==q[1])).slice(0,3)]),ex:q[2]}}],
+ compare:['ขั้นกว่า และ ขั้นสูงสุด','เลือกรูปคำคุณศัพท์ที่ถูก',()=>{const A=[['tall','taller','the tallest'],['big','bigger','the biggest'],['fast','faster','the fastest'],['happy','happier','the happiest'],['good','better','the best'],['bad','worse','the worst'],['beautiful','more beautiful','the most beautiful'],['hot','hotter','the hottest'],['easy','easier','the easiest'],['expensive','more expensive','the most expensive']];const a=A[rnd(0,A.length-1)],sup=rnd(0,1);const t=sup?`This is ___ (${a[0]}) of all.`:`Tom is ___ (${a[0]}) than Ben.`;const ans=sup?a[2]:a[1];const w=[a[0],sup?a[1]:a[2],sup?'the '+a[0]+'er':'more '+a[1]];return{t,ans,opts:shuf([ans,...w].filter((x,i,arr)=>arr.indexOf(x)===i)),ex:sup?'สิ่งที่ "ที่สุด" ในกลุ่ม → the …est / the most':'เปรียบ 2 สิ่ง + than → …er / more'}}],
+ moneyen:['How much is it?','ฟัง/อ่านราคาเป็นภาษาอังกฤษ แล้วเลือกตัวเลขที่ถูก',()=>{const toW=n=>{const o=['','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'],t=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];const u=n%100,h=Math.floor(n/100);let s=h?o[h]+' hundred':'';if(u){s+=(s?' and ':'')+(u<20?o[u]:t[Math.floor(u/10)]+(u%10?'-'+o[u%10]:''))}return s};const it=[['👕','T-shirt'],['🧢','cap'],['👟','shoes'],['🎒','bag'],['📕','book'],['🧸','teddy bear']][rnd(0,5)];const n=rnd(2,99)*5+rnd(0,1)*4;const ans=String(n);return{emo:it[0],t:`It is ${toW(n)} baht.`,ans,say:`It is ${toW(n)} baht.`,opts:choices(ans,()=>String(n+[10,-10,100,-100,5,50,90][rnd(0,6)])),ex:`${toW(n)} = ${n}`}}],
+ readquiz:['อ่านแล้วตอบ (A Day at the Zoo)','อ่านเรื่องในบทเรียน แล้วตอบคำถาม Wh-',()=>{const Q=[['Who went to the zoo?','Nida and her family',['Nida\'s teacher','Nida\'s friends','Only Nida']],['When did they go?','Last Saturday',['Last Sunday','Next year','Yesterday']],['How did they go there?','By car',['By bus','By train','On foot']],['What did Nida feed the elephants?','Bananas',['Apples','Rice','Grass']],['What show did they watch?','A seal show',['A bird show','A dolphin show','A tiger show']],['Where did they eat lunch?','Under a big tree',['In a restaurant','At home','In the car']],['How did Nida feel?','Tired but happy',['Sad','Angry','Scared']]];const q=Q[rnd(0,Q.length-1)];return{t:q[0],ans:q[1],opts:shuf([q[1],...q[2]]),ex:'ดูจากเรื่อง A Day at the Zoo'}}]};
+Object.entries(ENQ).forEach(([k,[ttl,desc,gen]])=>{SIMS[k]=el=>{
+  const S=shell(el,ttl,desc,'',btn('say','🔊 ฟัง')+btn('nx','ข้อใหม่'),150);let q=null;
+  const G=game(S,()=>nq());const nq=()=>{q=gen();G.set(q.opts,q.ans,q.ex||'');S.read.innerHTML='';S.draw()};
+  S.draw=()=>{const{ctx,W,H}=S;ctx.clearRect(0,0,W,H);if(!q)return;let y=H/2+8;if(q.emo){EM(ctx,q.emo,W/2,52,64);y=H-26}
+    ctx.font='600 19px system-ui';const words=q.t.split(' ');let line='',lines=[];for(const w of words){const t=line?line+' '+w:w;if(ctx.measureText(t).width>W-30){lines.push(line);line=w}else line=t}lines.push(line);
+    lines.forEach((l,i)=>mtxt(ctx,l,W/2,y+(i-(lines.length-1)/2)*26,'#1d2a33','600 19px system-ui','center'))};
+  S.btn('say',()=>q&&SAY((q.say||q.t).replace(/___/g,'blank').replace(/\(.*?\)/g,'')));S.btn('nx',nq);setTimeout(nq,30)}});
+
+/* --- แผนที่บอกทาง --- */
+SIMS.mapdir=el=>{
+  const PL=[['🏫','school'],['🏥','hospital'],['🏦','bank'],['🛕','temple'],['🛒','market'],['📮','post office'],['📚','library'],['🌳','park']];
+  const S=shell(el,'Follow the directions · เดินตามคำบอกทาง','อ่านคำบอกทาง แล้วเลือกสถานที่ที่ไปถึง (เริ่มที่ 🧒 หันหน้าขึ้นด้านบน)','',btn('say','🔊 ฟัง')+btn('nx','ข้อใหม่'),260);
+  let q=null;const G=game(S,()=>nq());
+  /* ถนนรูปตัว + : จุดเริ่มล่างสุด ทางแยกกลาง อาคาร 6 แห่ง */
+  const spots={L1:[-1,0],L2:[-2,0],R1:[1,0],R2:[2,0],U1:[0,1],U2:[0,2]};
+  const nq=()=>{const pl=shuf(PL.slice()).slice(0,6);const keys=Object.keys(spots);const map={};keys.forEach((k,i)=>map[k]=pl[i]);
+    const k=keys[rnd(0,5)];const dir=k[0]==='L'?'Go straight and turn left.':k[0]==='R'?'Go straight and turn right.':'Go straight. Don\'t turn.';const n=k[1]==='1'?'It is the first building.':'It is the second building.';
+    q={map,ans:map[k][1],text:`${dir} ${n}`};const names=pl.map(p=>p[1]);G.set(shuf([q.ans,...shuf(names.filter(x=>x!==q.ans)).slice(0,3)]),q.ans,'');S.read.innerHTML=`<b lang="en">${q.text}</b>`;S.draw()};
+  S.draw=()=>{const{ctx,W,H}=S;ctx.clearRect(0,0,W,H);if(!q)return;const cx=W/2,cy=170,u=Math.min(80,(W-80)/5);
+    ctx.fillStyle='#cfd8dc';ctx.fillRect(cx-2.6*u,cy-14,5.2*u,28);ctx.fillRect(cx-14,0,28,H);
+    Object.entries(spots).forEach(([k,[dx,dy]])=>{if(dy){const y=cy-40-dy*55;EM(ctx,q.map[k][0],cx+46,y,30);mtxt(ctx,q.map[k][1],cx+46,y+28,'#37474f','11px system-ui','center')}else{const x=cx+dx*u;EM(ctx,q.map[k][0],x,cy-46,30);mtxt(ctx,q.map[k][1],x,cy-20,'#37474f','11px system-ui','center')}});
+    EM(ctx,'🧒',cx,H-22,30);arrow(ctx,cx,H-42,cx,H-66,'#e65100','',3)};
+  S.btn('say',()=>q&&SAY(q.text));S.btn('nx',nq);setTimeout(nq,30);
+};
+/* ===== PEN-SIMS-END ===== */
 
 
 window.mountSims=root=>{root.querySelectorAll('.sim[data-sim]:not([data-on])').forEach(el=>{el.dataset.on=1;const f=SIMS[el.dataset.sim];if(f){try{f(el)}catch(e){el.textContent='แล็บนี้โหลดไม่สำเร็จ: '+e.message}}else el.textContent='ไม่พบแล็บชื่อ '+el.dataset.sim})};

@@ -1,0 +1,575 @@
+{
+"id": "pen-p3-exam",
+"title": "แนวข้อสอบภาษาอังกฤษ ป.3",
+"intro": "ข้อสอบปรนัย 4 ตัวเลือก 40 ข้อ ครอบคลุมทุกบทของภาษาอังกฤษ ป.3 มีเฉลยและคำอธิบาย",
+"chs": [
+"Days of the Week · วันในสัปดาห์",
+"My House · บ้านของฉัน",
+"Jobs · อาชีพ",
+"Weather · สภาพอากาศ",
+"Daily Routine & Time · กิจวัตรและเวลา",
+"I Can · ความสามารถ"
+],
+"q": [
+{
+"ch": 1,
+"t": "วันหลัง Tuesday คือ",
+"c": [
+"Wednesday",
+"Thursday",
+"Friday",
+"Monday"
+],
+"a": 0,
+"s": [
+"อ.→พ."
+]
+},
+{
+"ch": 1,
+"t": "I play football ___ Saturday.",
+"c": [
+"on",
+"in",
+"at",
+"to"
+],
+"a": 0,
+"s": [
+"on + วัน"
+]
+},
+{
+"ch": 1,
+"t": "สัปดาห์มีกี่วัน",
+"c": [
+"ten",
+"six",
+"five",
+"seven"
+],
+"a": 3,
+"s": [
+"7 วัน"
+]
+},
+{
+"ch": 1,
+"t": "weekend คือ",
+"c": [
+"Monday to Friday",
+"Monday and Friday",
+"Friday only",
+"Saturday and Sunday"
+],
+"a": 3,
+"s": [
+"เสาร์–อาทิตย์"
+]
+},
+{
+"ch": 1,
+"t": "ข้อใดเขียนถูก",
+"c": [
+"FriDay",
+"friday",
+"Friday",
+"fryday"
+],
+"a": 2,
+"s": [
+"ตัวพิมพ์ใหญ่"
+]
+},
+{
+"ch": 1,
+"t": "วันนี้วันจันทร์ อีก 2 วันคือ",
+"c": [
+"Wednesday",
+"Tuesday",
+"Thursday",
+"Sunday"
+],
+"a": 0,
+"s": [
+"จ.→พ."
+]
+},
+{
+"ch": 1,
+"t": "ถามว่าวันนี้วันอะไร",
+"c": [
+"What time is it?",
+"What day is it today?",
+"What date is it?",
+"How is the weather?"
+],
+"a": 1,
+"s": [
+"คำถาม"
+]
+},
+{
+"ch": 2,
+"t": "kitchen แปลว่าอะไร",
+"c": [
+"ห้องครัว",
+"ห้องนอน",
+"ห้องน้ำ",
+"ห้องนั่งเล่น"
+],
+"a": 0,
+"s": [
+"คำศัพท์"
+]
+},
+{
+"ch": 2,
+"t": "The cat is ___ the table. (ใต้)",
+"c": [
+"in",
+"on",
+"under",
+"next to"
+],
+"a": 2,
+"s": [
+"ใต้"
+]
+},
+{
+"ch": 2,
+"t": "The book is ___ the bag. (ใน)",
+"c": [
+"behind",
+"in",
+"under",
+"on"
+],
+"a": 1,
+"s": [
+"ใน"
+]
+},
+{
+"ch": 2,
+"t": "on ตรงข้ามกับ",
+"c": [
+"next to",
+"under",
+"near",
+"in"
+],
+"a": 1,
+"s": [
+"บน ↔ ใต้"
+]
+},
+{
+"ch": 2,
+"t": "ถามว่าแมวอยู่ที่ไหน",
+"c": [
+"Who is the cat?",
+"How is the cat?",
+"Where is the cat?",
+"What is the cat?"
+],
+"a": 2,
+"s": [
+"Where"
+]
+},
+{
+"ch": 2,
+"t": "The shoes ___ under the bed.",
+"c": [
+"am",
+"is",
+"are",
+"be"
+],
+"a": 2,
+"s": [
+"พหูพจน์"
+]
+},
+{
+"ch": 2,
+"t": "นอนหลับที่ห้อง",
+"c": [
+"bedroom",
+"kitchen",
+"garage",
+"bathroom"
+],
+"a": 0,
+"s": [
+"ห้องนอน"
+]
+},
+{
+"ch": 3,
+"t": "ใครรักษาคนป่วย",
+"c": [
+"farmer",
+"doctor",
+"cook",
+"pilot"
+],
+"a": 1,
+"s": [
+"หมอ"
+]
+},
+{
+"ch": 3,
+"t": "She is ___ nurse.",
+"c": [
+"a",
+"an",
+"the a",
+"two"
+],
+"a": 0,
+"s": [
+"พยัญชนะใช้ a"
+]
+},
+{
+"ch": 3,
+"t": "ถามอาชีพ (ผู้หญิง)",
+"c": [
+"Where does she do?",
+"What does she do?",
+"What is she doing?",
+"Who is she?"
+],
+"a": 1,
+"s": [
+"ถามอาชีพ"
+]
+},
+{
+"ch": 3,
+"t": "farmer ทำงานที่ไหน",
+"c": [
+"farm",
+"school",
+"hospital",
+"bank"
+],
+"a": 0,
+"s": [
+"ฟาร์ม/นา"
+]
+},
+{
+"ch": 3,
+"t": "I want to ___ a teacher.",
+"c": [
+"am",
+"being",
+"is",
+"be"
+],
+"a": 3,
+"s": [
+"want to be"
+]
+},
+{
+"ch": 3,
+"t": "He is ___ engineer.",
+"c": [
+"the a",
+"two",
+"a",
+"an"
+],
+"a": 3,
+"s": [
+"สระใช้ an"
+]
+},
+{
+"ch": 3,
+"t": "ใครดับเพลิง",
+"c": [
+"pilot",
+"firefighter",
+"teacher",
+"police officer"
+],
+"a": 1,
+"s": [
+"นักดับเพลิง"
+]
+},
+{
+"ch": 4,
+"t": "rainy แปลว่าอะไร",
+"c": [
+"ลมแรง",
+"หนาว",
+"แดดจ้า",
+"ฝนตก"
+],
+"a": 3,
+"s": [
+"อากาศ"
+]
+},
+{
+"ch": 4,
+"t": "ฝนตกควรเอาอะไรไป",
+"c": [
+"a kite",
+"a fan",
+"an umbrella",
+"sunglasses"
+],
+"a": 2,
+"s": [
+"ร่ม"
+]
+},
+{
+"ch": 4,
+"t": "hot ตรงข้ามกับ",
+"c": [
+"windy",
+"rainy",
+"cold",
+"sunny"
+],
+"a": 2,
+"s": [
+"ร้อน ↔ หนาว"
+]
+},
+{
+"ch": 4,
+"t": "ถามสภาพอากาศ",
+"c": [
+"How is the weather today?",
+"Who is the weather?",
+"What is the weather?",
+"Where is the weather?"
+],
+"a": 0,
+"s": [
+"How is the weather"
+]
+},
+{
+"ch": 4,
+"t": "อากาศเหมาะเล่นว่าว",
+"c": [
+"windy",
+"stormy",
+"rainy",
+"snowy"
+],
+"a": 0,
+"s": [
+"ต้องมีลม"
+]
+},
+{
+"ch": 4,
+"t": "ประเทศไทยไม่ค่อยมี",
+"c": [
+"rain",
+"snow",
+"sun",
+"wind"
+],
+"a": 1,
+"s": [
+"หิมะ"
+]
+},
+{
+"ch": 5,
+"t": "9:00 ภาษาอังกฤษคือ",
+"c": [
+"nine o'clock",
+"ten o'clock",
+"nine thirty",
+"half past nine"
+],
+"a": 0,
+"s": [
+"เต็มชั่วโมง"
+]
+},
+{
+"ch": 5,
+"t": "half past two คือเวลาใด",
+"c": [
+"3:30",
+"2:30",
+"2:00",
+"1:30"
+],
+"a": 1,
+"s": [
+"ครึ่งชั่วโมง"
+]
+},
+{
+"ch": 5,
+"t": "I get up ___ six o'clock.",
+"c": [
+"at",
+"on",
+"to",
+"in"
+],
+"a": 0,
+"s": [
+"at + เวลา"
+]
+},
+{
+"ch": 5,
+"t": "อาหารเช้าภาษาอังกฤษคือ",
+"c": [
+"snack",
+"breakfast",
+"dinner",
+"lunch"
+],
+"a": 1,
+"s": [
+"มื้อเช้า"
+]
+},
+{
+"ch": 5,
+"t": "go to bed แปลว่า",
+"c": [
+"ตื่นนอน",
+"ไปโรงเรียน",
+"เข้านอน",
+"อาบน้ำ"
+],
+"a": 2,
+"s": [
+"กิจวัตร"
+]
+},
+{
+"ch": 5,
+"t": "ถามเวลาพูดว่า",
+"c": [
+"Where is it?",
+"How old is it?",
+"What time is it?",
+"What day is it?"
+],
+"a": 2,
+"s": [
+"ถามเวลา"
+]
+},
+{
+"ch": 5,
+"t": "กิจวัตรใดทำก่อน",
+"c": [
+"do homework",
+"go to school",
+"eat breakfast",
+"get up"
+],
+"a": 3,
+"s": [
+"ตื่นนอนก่อน"
+]
+},
+{
+"ch": 6,
+"t": "A fish can ___.",
+"c": [
+"fly",
+"run",
+"swim",
+"climb"
+],
+"a": 2,
+"s": [
+"ปลาว่ายน้ำ"
+]
+},
+{
+"ch": 6,
+"t": "Can you fly? ตอบว่า",
+"c": [
+"No, I can't.",
+"No, I am not.",
+"No, I don't.",
+"Yes, I can."
+],
+"a": 0,
+"s": [
+"คนบินไม่ได้"
+]
+},
+{
+"ch": 6,
+"t": "ข้อใดถูก",
+"c": [
+"He can swims.",
+"He can swim.",
+"He can swimming.",
+"He cans swim."
+],
+"a": 1,
+"s": [
+"can + V1"
+]
+},
+{
+"ch": 6,
+"t": "can't ย่อมาจาก",
+"c": [
+"cannot",
+"can no",
+"can it",
+"can not to"
+],
+"a": 0,
+"s": [
+"รูปย่อ"
+]
+},
+{
+"ch": 6,
+"t": "Can she cook? (ได้)",
+"c": [
+"Yes, she does.",
+"Yes, she can.",
+"Yes, she is.",
+"Yes, she cans."
+],
+"a": 1,
+"s": [
+"ตอบสั้น"
+]
+},
+{
+"ch": 6,
+"t": "สัตว์ใดปีนต้นไม้เก่ง",
+"c": [
+"cow",
+"fish",
+"monkey",
+"duck"
+],
+"a": 2,
+"s": [
+"ลิง"
+]
+}
+]
+}

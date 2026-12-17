@@ -1,0 +1,575 @@
+{
+"id": "pen-p6-exam",
+"title": "แนวข้อสอบภาษาอังกฤษ ป.6",
+"intro": "ข้อสอบปรนัย 4 ตัวเลือก 40 ข้อ ครอบคลุมทุกบทของภาษาอังกฤษ ป.6 มีเฉลยและคำอธิบาย",
+"chs": [
+"Health · สุขภาพและการเจ็บป่วย",
+"Future Plans · will และ be going to",
+"The Best · การเปรียบเทียบขั้นสูงสุด",
+"Travel & Transportation · การเดินทาง",
+"Thai Festivals & Culture · เทศกาลและวัฒนธรรมไทย",
+"Reading & Writing · อ่านจับใจความและเขียน"
+],
+"q": [
+{
+"ch": 1,
+"t": "headache แปลว่า",
+"c": [
+"ปวดฟัน",
+"ปวดท้อง",
+"เจ็บคอ",
+"ปวดหัว"
+],
+"a": 3,
+"s": [
+"คำศัพท์"
+]
+},
+{
+"ch": 1,
+"t": "ปวดฟันควรไปหา",
+"c": [
+"a farmer",
+"a teacher",
+"a dentist",
+"a pilot"
+],
+"a": 2,
+"s": [
+"หมอฟัน"
+]
+},
+{
+"ch": 1,
+"t": "You should ___ a rest.",
+"c": [
+"takes",
+"to take",
+"taking",
+"take"
+],
+"a": 3,
+"s": [
+"should + V1"
+]
+},
+{
+"ch": 1,
+"t": "She ___ a fever.",
+"c": [
+"has",
+"is",
+"have",
+"having"
+],
+"a": 0,
+"s": [
+"she + has"
+]
+},
+{
+"ch": 1,
+"t": "ถามอาการ",
+"c": [
+"What's this?",
+"What's the time?",
+"What's the matter?",
+"What's your name?"
+],
+"a": 2,
+"s": [
+"ถามอาการ"
+]
+},
+{
+"ch": 1,
+"t": "ปวดท้องไม่ควร",
+"c": [
+"lie down",
+"drink water",
+"eat spicy food",
+"take medicine"
+],
+"a": 2,
+"s": [
+"shouldn't"
+]
+},
+{
+"ch": 1,
+"t": "แสดงความเห็นใจ",
+"c": [
+"Happy birthday!",
+"Good luck!",
+"Congratulations!",
+"I'm sorry to hear that."
+],
+"a": 3,
+"s": [
+"เห็นใจ"
+]
+},
+{
+"ch": 2,
+"t": "I will ___ you.",
+"c": [
+"help",
+"helps",
+"helped",
+"helping"
+],
+"a": 0,
+"s": [
+"will + V1"
+]
+},
+{
+"ch": 2,
+"t": "I ___ going to visit Grandma.",
+"c": [
+"is",
+"will",
+"am",
+"are"
+],
+"a": 2,
+"s": [
+"I + am"
+]
+},
+{
+"ch": 2,
+"t": "won't ย่อมาจาก",
+"c": [
+"was not",
+"want not",
+"will not",
+"would not"
+],
+"a": 2,
+"s": [
+"รูปย่อ"
+]
+},
+{
+"ch": 2,
+"t": "เมฆดำมาก : It ___ rain.",
+"c": [
+"will be",
+"are going to",
+"is going to",
+"going to"
+],
+"a": 2,
+"s": [
+"เห็นหลักฐาน"
+]
+},
+{
+"ch": 2,
+"t": "โทรศัพท์ดัง : I ___ answer it.",
+"c": [
+"am going",
+"was",
+"going to",
+"will"
+],
+"a": 3,
+"s": [
+"ตัดสินใจทันที"
+]
+},
+{
+"ch": 2,
+"t": "tomorrow แปลว่า",
+"c": [
+"วันนี้",
+"พรุ่งนี้",
+"เมื่อวาน",
+"เมื่อคืน"
+],
+"a": 1,
+"s": [
+"คำศัพท์"
+]
+},
+{
+"ch": 2,
+"t": "She will ___ a doctor.",
+"c": [
+"being",
+"is",
+"been",
+"be"
+],
+"a": 3,
+"s": [
+"will be"
+]
+},
+{
+"ch": 3,
+"t": "tall ขั้นสูงสุด",
+"c": [
+"the tallest",
+"tallest the",
+"the most tall",
+"the taller"
+],
+"a": 0,
+"s": [
+"the + est"
+]
+},
+{
+"ch": 3,
+"t": "good ขั้นสูงสุด",
+"c": [
+"the goodest",
+"the better",
+"the best",
+"the most good"
+],
+"a": 2,
+"s": [
+"รูปพิเศษ"
+]
+},
+{
+"ch": 3,
+"t": "expensive ขั้นสูงสุด",
+"c": [
+"the expensivest",
+"the most expensive",
+"most expensive the",
+"the more expensive"
+],
+"a": 1,
+"s": [
+"คำยาว"
+]
+},
+{
+"ch": 3,
+"t": "สัตว์ที่ใหญ่ที่สุดในโลก",
+"c": [
+"the elephant",
+"the blue whale",
+"the giraffe",
+"the shark"
+],
+"a": 1,
+"s": [
+"วาฬสีน้ำเงิน"
+]
+},
+{
+"ch": 3,
+"t": "Of the three bags, this one is ___.",
+"c": [
+"cheap",
+"cheaper",
+"the cheapest",
+"more cheap"
+],
+"a": 2,
+"s": [
+"3 สิ่งใช้ขั้นสูงสุด"
+]
+},
+{
+"ch": 3,
+"t": "hot ขั้นสูงสุด",
+"c": [
+"the hottest",
+"the most hot",
+"the hotest",
+"the hotter"
+],
+"a": 0,
+"s": [
+"เพิ่ม t"
+]
+},
+{
+"ch": 3,
+"t": "ข้อใดถูก",
+"c": [
+"She is the most tall girl.",
+"She is the tallest girl in the class.",
+"She is the taller girl of all.",
+"She is tallest girl in the class."
+],
+"a": 1,
+"s": [
+"ต้องมี the"
+]
+},
+{
+"ch": 4,
+"t": "I go to school ___ bus.",
+"c": [
+"in",
+"with",
+"on",
+"by"
+],
+"a": 3,
+"s": [
+"by + ยานพาหนะ"
+]
+},
+{
+"ch": 4,
+"t": "เดินไปโรงเรียน",
+"c": [
+"on foot",
+"by walk",
+"by foot",
+"in foot"
+],
+"a": 0,
+"s": [
+"on foot"
+]
+},
+{
+"ch": 4,
+"t": "ถามว่าใช้เวลานานเท่าไร",
+"c": [
+"How much is it?",
+"How long does it take?",
+"How far is it?",
+"How many does it take?"
+],
+"a": 1,
+"s": [
+"How long"
+]
+},
+{
+"ch": 4,
+"t": "airport แปลว่า",
+"c": [
+"ท่าเรือ",
+"ป้ายรถเมล์",
+"สนามบิน",
+"สถานีรถไฟ"
+],
+"a": 2,
+"s": [
+"คำศัพท์"
+]
+},
+{
+"ch": 4,
+"t": "It ___ 20 minutes.",
+"c": [
+"is take",
+"take",
+"takes",
+"taking"
+],
+"a": 2,
+"s": [
+"it + s"
+]
+},
+{
+"ch": 4,
+"t": "ยานพาหนะที่เร็วที่สุด",
+"c": [
+"boat",
+"bike",
+"plane",
+"bus"
+],
+"a": 2,
+"s": [
+"เครื่องบิน"
+]
+},
+{
+"ch": 4,
+"t": "ซื้อตั๋วพูดว่า",
+"c": [
+"I want two Chiang Mai.",
+"Two tickets to Chiang Mai, please.",
+"Give two ticket Chiang Mai.",
+"Two ticket for go Chiang Mai."
+],
+"a": 1,
+"s": [
+"ซื้อตั๋ว"
+]
+},
+{
+"ch": 5,
+"t": "สงกรานต์อยู่เดือน",
+"c": [
+"April",
+"January",
+"November",
+"December"
+],
+"a": 0,
+"s": [
+"เมษายน"
+]
+},
+{
+"ch": 5,
+"t": "People ___ krathongs on the river.",
+"c": [
+"floating",
+"is float",
+"float",
+"floats"
+],
+"a": 2,
+"s": [
+"people พหูพจน์"
+]
+},
+{
+"ch": 5,
+"t": "make merit แปลว่า",
+"c": [
+"ทำอาหาร",
+"ทำการบ้าน",
+"ทำบุญ",
+"ทำความสะอาด"
+],
+"a": 2,
+"s": [
+"คำศัพท์"
+]
+},
+{
+"ch": 5,
+"t": "อวยพรวันคริสต์มาส",
+"c": [
+"Merry Christmas!",
+"Happy Christmas birthday!",
+"Good Christmas!",
+"Nice Christmas!"
+],
+"a": 0,
+"s": [
+"คำอวยพร"
+]
+},
+{
+"ch": 5,
+"t": "อวยพรก่อนสอบ",
+"c": [
+"Happy New Year!",
+"Get well soon!",
+"Congratulations!",
+"Good luck!"
+],
+"a": 3,
+"s": [
+"โชคดี"
+]
+},
+{
+"ch": 5,
+"t": "festival แปลว่า",
+"c": [
+"วันหยุด",
+"ประเพณี",
+"งานเลี้ยง",
+"เทศกาล"
+],
+"a": 3,
+"s": [
+"คำศัพท์"
+]
+},
+{
+"ch": 6,
+"t": "Where ถามเกี่ยวกับ",
+"c": [
+"เวลา",
+"สถานที่",
+"บุคคล",
+"เหตุผล"
+],
+"a": 1,
+"s": [
+"Wh-"
+]
+},
+{
+"ch": 6,
+"t": "Why ถามเกี่ยวกับ",
+"c": [
+"จำนวน",
+"เวลา",
+"สถานที่",
+"เหตุผล"
+],
+"a": 3,
+"s": [
+"Wh-"
+]
+},
+{
+"ch": 6,
+"t": "It was raining, ___ we stayed home.",
+"c": [
+"so",
+"because",
+"or",
+"but"
+],
+"a": 0,
+"s": [
+"ผลลัพธ์"
+]
+},
+{
+"ch": 6,
+"t": "I was late ___ I woke up late.",
+"c": [
+"so",
+"but",
+"and",
+"because"
+],
+"a": 3,
+"s": [
+"เหตุผล"
+]
+},
+{
+"ch": 6,
+"t": "She was tired, ___ she was happy.",
+"c": [
+"but",
+"or",
+"so",
+"because"
+],
+"a": 0,
+"s": [
+"ขัดแย้ง"
+]
+},
+{
+"ch": 6,
+"t": "ถามเวลาที่ไปสวนสัตว์",
+"c": [
+"How did you go?",
+"When did you go to the zoo?",
+"Where did you go?",
+"Who went to the zoo?"
+],
+"a": 1,
+"s": [
+"When"
+]
+}
+]
+}
