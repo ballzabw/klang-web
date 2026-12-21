@@ -359,7 +359,7 @@ a.chip:hover{border-color:var(--c)}span.chip{color:var(--mute)}
 <script src="config.js"></script>
 <header class="top"><div class="in" id="bar"><a class="brand" href="#">คลังความรู้</a></div></header>
 <main class="page" id="main">กำลังโหลด…</main>
-<footer class="sitefoot"><a href="#support">💛 ให้กำลังใจผู้จัดทำ</a><span>·</span><a href="#feedback">💬 ส่งความคิดเห็น</a><span>·</span><span class="mut">คลังความรู้ ม.1–ม.6 · ใช้ฟรี</span></footer>
+<footer class="sitefoot"><a href="#support">💛 ให้กำลังใจผู้จัดทำ</a><span>·</span><a href="#feedback">💬 ส่งความคิดเห็น</a><span>·</span><span class="mut">คลังความรู้ ป.1–ม.6 · ใช้ฟรี</span></footer>
 <script>
 {
 /* ---------- โหลดไลบรารีแบบไม่บล็อกหน้าเว็บ ----------
@@ -762,7 +762,7 @@ function support(toForm){
   <div class="bx" id="fb"><h3>💬 ส่งความคิดเห็น</h3>
     ${FF?`<p class="foot" style="margin:0 0 8px">ชม ติ แจ้งข้อผิดพลาด หรือขอเนื้อหาเพิ่ม กรอกในแบบฟอร์มด้านล่างได้เลย ไม่ต้องใส่ชื่อ</p><iframe class="gform" src="${esc(formUrl(FF.typeChat,'support',true))}" title="แบบฟอร์มความคิดเห็น" loading="lazy">กำลังโหลด…</iframe><p class="foot" style="margin:8px 0 0">แบบฟอร์มไม่ขึ้น? <a href="${esc(formUrl(FF.typeChat,'support'))}" target="_blank" rel="noopener">เปิดในหน้าใหม่</a></p>`:'<p class="foot">ยังไม่ได้ตั้งค่าแบบฟอร์ม</p>'}</div></div>`;
   main.onclick=async e=>{
-    if(e.target.closest('#share')){const u=location.origin+location.pathname,st=main.querySelector('#sharest');try{if(navigator.share){await navigator.share({title:'คลังความรู้ ม.1–ม.6',text:'เว็บเรียนคณิต–วิทย์ ม.1–ม.6 ฟรี',url:u})}else{await navigator.clipboard.writeText(u);st.textContent='คัดลอกลิงก์แล้ว นำไปวางแชร์ได้เลย'}}catch(err){}return}
+    if(e.target.closest('#share')){const u=location.origin+location.pathname,st=main.querySelector('#sharest');try{if(navigator.share){await navigator.share({title:'คลังความรู้ ป.1–ม.6',text:'เว็บเรียนฟรี ป.1–ม.6 ครบทุกวิชาหลัก',url:u})}else{await navigator.clipboard.writeText(u);st.textContent='คัดลอกลิงก์แล้ว นำไปวางแชร์ได้เลย'}}catch(err){}return}
 };
   if(toForm)setTimeout(()=>main.querySelector('#fb')?.scrollIntoView({behavior:'smooth',block:'start'}),50);
 }
