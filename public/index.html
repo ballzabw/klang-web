@@ -353,6 +353,43 @@ a.chip:hover{border-color:var(--c)}span.chip{color:var(--mute)}
 .pgr dl{margin:0;padding:0 18px 16px;display:grid;grid-template-columns:72px 1fr;gap:8px 14px}.pgr dt{font-weight:600}.pgr dd{margin:0;color:var(--mute)}
 .ptests,.ptips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:12px}.ptips{grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr))}.ptests>div,.ptips>div{padding:16px 18px;border-radius:16px;background:var(--panel)}.ptests i{display:block;font-style:normal;font-size:12.5px;color:var(--c);margin-top:6px;font-weight:600}
 .emptyg{display:flex;gap:18px;align-items:center;padding:24px;border-radius:20px;background:var(--cbg)}.emptyg img{width:88px;flex:none}
+
+/* ค้นหาบทเรียน */
+.sx{position:relative;margin:calc(-1*clamp(4px,2.4vw,30px)) 0 20px;z-index:4}
+.sxbox{display:flex;align-items:center;gap:10px;background:var(--bg);border:1.5px solid var(--line);border-radius:18px;padding:0 8px 0 18px;min-height:58px;box-shadow:0 2px 10px light-dark(rgba(22,33,42,.06),rgba(0,0,0,.3));transition:border-color .15s,box-shadow .15s}
+.sxbox:focus-within{border-color:var(--c);box-shadow:0 4px 18px light-dark(rgba(11,93,122,.16),rgba(0,0,0,.45))}
+.sxbox svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--mute);stroke-width:2.3;stroke-linecap:round}
+.sxbox:focus-within svg{stroke:var(--c)}
+.sxbox input{flex:1;border:0;outline:0;background:transparent;color:var(--ink);font:inherit;font-size:17px;padding:14px 0}
+.sxbox input::placeholder{color:var(--mute)}.sxbox input::-webkit-search-cancel-button{display:none}
+.sxbox kbd{font:12px/1 "IBM Plex Sans Thai",sans-serif;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:5px 8px}
+.sxclr{border:0;background:var(--panel);color:var(--mute);border-radius:12px;min-width:42px;min-height:42px;font-size:20px;line-height:1}
+.sxbox [hidden]{display:none}
+.sxp{position:absolute;left:0;right:0;top:calc(100% + 8px);background:var(--bg);border:1px solid var(--line);border-radius:18px;box-shadow:0 14px 40px light-dark(rgba(22,33,42,.16),rgba(0,0,0,.55));max-height:min(70vh,560px);overflow:auto;padding:10px}
+.sxp[hidden]{display:none}
+.sxh{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:4px 6px 8px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.sxh .n{font-size:14px;color:var(--mute);margin-right:auto}.sxh .n b{color:var(--ink)}
+.sxp .seg{display:inline-flex;background:var(--panel);border-radius:10px;padding:3px}
+.sxp .seg button{border:0;background:transparent;color:var(--mute);border-radius:8px;padding:4px 11px;font-size:13.5px;min-height:32px}
+.sxp .seg button[aria-pressed=true]{background:var(--bg);color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.sxp .why{display:flex;flex-wrap:wrap;gap:6px;padding:4px 6px 6px}
+.sxp .why span{font-size:13px;background:var(--cbg);color:var(--c);border-radius:7px;padding:2px 9px}
+.sxp .why span.f{background:var(--hotbg);color:var(--hot)}
+.sxl{list-style:none;margin:0;padding:0}
+.sxl a{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:center;padding:9px 8px;border-radius:12px;text-decoration:none;color:var(--ink)}
+.sxl a:hover,.sxl a.on{background:var(--panel)}
+.sxl .ic{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;color:#fff;font:700 13px Anuphan,sans-serif}
+.sxl .tt{display:block;font-family:Anuphan,"IBM Plex Sans Thai",sans-serif;font-weight:600;font-size:16px;line-height:1.35}
+.sxl .mt{display:block;font-size:13px;color:var(--mute);line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sxl .mt i{font-style:normal;color:var(--c)}
+.sxp mark{background:light-dark(#fff1b8,#5a4a0a);color:inherit;border-radius:3px;padding:0 1px}
+.sxe{padding:8px 6px 6px}.sxe p{margin:0 0 10px;font-size:14px;color:var(--mute)}
+.sxp .chips{display:flex;flex-wrap:wrap;gap:8px}
+.sxp .chips button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:5px 13px;font-size:14px;min-height:36px}
+.sxp .chips button:hover{border-color:var(--c);color:var(--c)}
+.sxe .rep{display:inline-block;margin-top:12px;background:var(--c);color:var(--bg);border-radius:10px;padding:8px 14px;font-size:14px;text-decoration:none}
+.sxf{font-size:12.5px;color:var(--mute);padding:8px 8px 2px;border-top:1px solid var(--line);margin-top:6px}
+@media(max-width:600px){.sxbox kbd{display:none}.sxl .mt{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}}
 </style>
 </head>
 <body>
@@ -548,12 +585,13 @@ function home(){
   topbar(null);setColor(null);
   const p=STAGE==='p';
   const stBtn=(k,name,sub,svg)=>`<button class="stage" data-stage="${k}" aria-pressed="${STAGE===k}" style="--sc:${STG[k].c}">${svg}<span><b>${name}</b><span>${sub}</span></span></button>`;
-  main.innerHTML=`<div class="welcome"><img src="img/robot.svg" alt="ควาร์ก หุ่นยนต์ประจำคลังความรู้"><div><b>${p?'สวัสดีน้อง ๆ! ฉันชื่อควาร์ก':'สวัสดี! ฉันชื่อควาร์ก'}</b>${p?'เลือกวิชา แล้วแตะชั้นที่เรียนอยู่ได้เลย เรียนไปเล่นไป สนุกได้ทุกบท':'เลือกวิชาที่อยากเรียนได้เลย ทุกบทมีเนื้อหา แล็บให้ลองเล่น และโจทย์ 20 ข้อตั้งแต่ง่ายจนถึงท้าทาย'}</div></div>
+  main.innerHTML=`${SX.html()}<div class="welcome"><img src="img/robot.svg" alt="ควาร์ก หุ่นยนต์ประจำคลังความรู้"><div><b>${p?'สวัสดีน้อง ๆ! ฉันชื่อควาร์ก':'สวัสดี! ฉันชื่อควาร์ก'}</b>${p?'เลือกวิชา แล้วแตะชั้นที่เรียนอยู่ได้เลย เรียนไปเล่นไป สนุกได้ทุกบท':'เลือกวิชาที่อยากเรียนได้เลย ทุกบทมีเนื้อหา แล็บให้ลองเล่น และโจทย์ 20 ข้อตั้งแต่ง่ายจนถึงท้าทาย'}</div></div>
   <h2 class="stq">เรียนอยู่ระดับไหน?</h2>
   <div class="stages" role="group" aria-label="เลือกระดับชั้น">${stBtn('p','ประถม','ป.1 – ป.6',SVG_STAR)}${stBtn('m','มัธยม','ม.1 – ม.6',SVG_CAP)}</div>
   <p class="stnote" style="margin-bottom:22px">เว็บจะจำระดับที่เลือกไว้ เปิดครั้งหน้าไม่ต้องเลือกใหม่</p>
   ${p?`<a class="parentbox" style="margin:0 0 24px" href="#parents">${SVG_FAM}<span style="flex:1 1 300px"><b style="display:block">มุมผู้ปกครอง</b><span class="meta">วิธีใช้เว็บนี้กับลูก และวิธีช่วยสอนที่บ้าน</span></span><span style="color:var(--c);font-weight:600">เปิดอ่าน →</span></a>`:''}
   ${p?homeP():homeM()}${mockSec(STAGE)}`;
+  SX.init();
   main.querySelectorAll('[data-stage]').forEach(b=>b.onclick=()=>{STAGE=b.dataset.stage;try{localStorage.setItem('klang-stage',STAGE)}catch(e){}KLANG.ev&&KLANG.ev('stage:'+STAGE);home()});
   if((CAT.mocks||[]).length)needMock().then(()=>main.querySelectorAll('[data-best]').forEach(el=>{const b=MOCK.best(el.dataset.best);if(b)el.textContent=`ทำแล้ว ${b.n} รอบ · ดีที่สุด ${b.best}% · ล่าสุด ${b.last}%`})).catch(()=>{});
 }
@@ -602,7 +640,7 @@ async function chapter(x){
   const nav=`<div class="next">${prev?`<a href="#${esc(prev.id)}">← ${esc(prev.title)}</a>`:'<span></span>'}${next?`<a href="#${esc(next.id)}">${esc(next.title)} →</a>`:`<a href="#${esc(gid(l))}">กลับรายชื่อบท</a>`}</div>`;
   if(!c.ready){main.innerHTML=`<div class="hero"><div class="crumb">${crumb}</div><h1>${esc(c.title)}</h1></div><div class="empty"><b>บทนี้กำลังจัดทำ</b><p class="foot" style="margin:6px 0 0">สำหรับทีม: สร้างไฟล์ <code>content/${esc(c.id)}.md</code> แล้วแก้ <code>"ready": true</code> ใน catalog.json</p></div>${nav}`;return}
   main.innerHTML='กำลังโหลดบทเรียน…';
-  try{const src=await getText(`content/${c.id}.md`);await LIBS;if(location.hash.slice(1)!==c.id)return;main.innerHTML=renderDoc(src,c.id,crumb)+nav;if((s.refs||[]).length)main.querySelector('.hero h1')?.insertAdjacentHTML('afterend',`<a class="refbtn" href="#ref-${esc(s.id)}">📚 ข้อมูลอ้างอิง${esc(s.name)}</a>`);renderProblems();needSims(main)}
+  try{const src=await getText(`content/${c.id}.md`);await LIBS;if(location.hash.slice(1)!==c.id)return;main.innerHTML=renderDoc(src,c.id,crumb)+nav;if((s.refs||[]).length)main.querySelector('.hero h1')?.insertAdjacentHTML('afterend',`<a class="refbtn" href="#ref-${esc(s.id)}">📚 ข้อมูลอ้างอิง${esc(s.name)}</a>`);renderProblems();needSims(main);if(SX.pend){const el=document.getElementById(SX.pend);SX.pend=null;if(el)requestAnimationFrame(()=>el.scrollIntoView())}}
   catch(e){main.innerHTML=`<div class="empty"><b>เปิดบทนี้ไม่ได้</b><p class="foot">หาไฟล์ content/${esc(c.id)}.md ไม่เจอ</p></div>`}
 }
 async function guide(){
@@ -767,6 +805,84 @@ function support(toForm){
   if(toForm)setTimeout(()=>main.querySelector('#fb')?.scrollIntoView({behavior:'smooth',block:'start'}),50);
 }
 window.addEventListener('hashchange',route);
+/* ---------- ค้นหาบทเรียน (ดัชนี search.json สร้างด้วย prim/mkindex.py) ---------- */
+const SX=(()=>{
+  const norm=s=>String(s).toLowerCase().replace(/[\u0E47-\u0E4C]/g,'').replace(/[\s.\-·,:()/'"!?’]+/g,'');
+  const bg=s=>{const o=new Set();for(let i=0;i<s.length-1;i++)o.add(s.slice(i,i+2));return o};
+  const seg=typeof Intl!=='undefined'&&Intl.Segmenter?new Intl.Segmenter('th',{granularity:'word'}):null;
+  const words=q=>seg?[...seg.segment(q)].filter(x=>x.isWordLike).map(x=>x.segment):q.split(/\s+/);
+  const sim=(t,set)=>{if(t.length<3)return 0;const b=bg(t);let h=0;for(const x of b)if(set.has(x))h++;return h/b.size};
+  const STOP=new Set(['ทำไม','ได้','อย่างไร','ยังไง','คือ','อะไร','เรื่อง','บท','วิธี','การ','ที่','ของ','และ','กับ','ใน','ไหม','หรือ','เป็น','มี','ให้','จะ']);
+  const LOOK={math:['#1f4e9c','คณ'],sci:['#a34f0c','วท'],phy:['#0b5d7a','ฟส'],chem:['#743b96','คม'],bio:['#2d7a39','ชว'],en:['#b0234f','En'],th:['#0f6b5f','ไท'],cs:['#4a4fb0','คอม'],mock:['#8a5a00','สอบ']};
+  const GRP={pmath:'math',math:'math',psci:'sci',sci:'sci',phy:'phy',chem:'chem',bio:'bio',pth:'th',pen:'en',en:'en',pcs:'cs',mock:'mock'};
+  const EX=['เปอร์เซ็นต์','หาค่า x','พีทาโกรัส','photosynthesis','past tense','หลอดไฟ','ราชาศัพท์','สูตรคูณ'];
+  const FW={t:10,a:7,h:5,v:4,sum:3,m:2};
+  let D=[],SYN=[],loading=null,val='',flt='all',sel=-1,items=[],q,pn,box;
+  const S={pend:null};
+  function load(){if(!loading)loading=fetch('search.json?v='+((CAT&&CAT.v&&CAT.v.search)||'')).then(r=>r.json()).then(j=>{SYN=j.syn;D=j.docs.map(d=>{const n={t:norm(d.t),a:norm((d.a||[]).join('|')),h:norm(d.h.join('|')),v:norm(d.v.join('|')),sum:norm(d.sum),m:norm(d.s+d.lv+d.k)};return{...d,sg:GRP[d.sid]||d.sid,n,b:{t:bg(n.t),h:bg(n.h),a:bg(n.a)}}});if(pn&&!pn.hidden)render()}).catch(()=>{loading=null;if(pn)pn.innerHTML='<div class="sxe"><p>โหลดข้อมูลค้นหาไม่สำเร็จ ลองใหม่อีกครั้ง</p></div>'});return loading}
+  function expand(v){
+    const nq=norm(v),ws=words(v).map(norm).filter(w=>w.length>1&&!STOP.has(w));
+    const terms=new Map(),add=(t,w)=>{t=norm(t);if(t&&(terms.get(t)||0)<w)terms.set(t,w)};
+    add(v,1);const hits=[];
+    for(const g of SYN){const m=[];let fz=null;
+      for(const t of g){const n=norm(t);if(n.length<2)continue;
+        if(nq===n||(n.length>=3&&nq.includes(n))||(nq.length>=3&&n.includes(nq)&&nq.length/n.length>.5))m.push(n);
+        else if(!fz&&n.length>=4&&nq.length>=4&&Math.abs(n.length-nq.length)<=3){const s=Math.min(sim(nq,bg(n)),sim(n,bg(nq)));if(s>=.6)fz=t}}
+      if(m.length){const cov=new Set();m.forEach(n=>{const i=nq.indexOf(n);if(i>=0)for(let k=i;k<i+n.length;k++)cov.add(k);else for(let k=0;k<nq.length;k++)cov.add(k)});hits.push({g,m,cov:cov.size,ex:m.includes(nq)})}
+      else if(fz)hits.push({g,m:[],fz,cov:0})}
+    const direct=D.some(d=>d.n.t.includes(nq)||d.n.a.includes(nq));
+    const ex=hits.filter(h=>h.m.length);let keep=ex.length?ex:direct?[]:hits.filter(h=>h.fz);
+    if(ex.length){const mx=Math.max(...ex.map(h=>h.cov));keep=ex.filter(h=>h.ex||h.cov>=mx||!ex.some(o=>o!==h&&o.cov>h.cov&&h.m.every(n=>o.m.some(x=>x.includes(n)||nq.indexOf(x)<=nq.indexOf(n)&&nq.indexOf(n)+n.length<=nq.indexOf(x)+x.length))))}
+    ws.forEach(w=>add(w,keep.length?.3:.7));
+    const via=[],fzl=[];
+    for(const h of keep){h.g.forEach(t=>add(t,h.m.includes(norm(t))||norm(t)===norm(h.fz||'')?.95:.75));if(h.fz)fzl.push(h.fz);else if(norm(h.g[0])!==nq)via.push(h.g[0])}
+    if(!fzl.length&&nq.length>=4){let best=null,bs=.62;for(const d of D){const s=Math.min(sim(nq,bg(d.n.t)),1);if(s>bs&&d.n.t.length<=nq.length+6){bs=s;best=d.t}}if(best&&!D.some(d=>d.n.t.includes(nq)||d.n.a.includes(nq)))add(best,.9)}
+    return{terms,via:[...new Set(via)],fz:fzl}}
+  function score(d,terms,nq){let s=0,best=null,bs=0;
+    for(const[t,w]of terms)for(const f in FW){const fv=d.n[f];if(!fv)continue;let g=0;
+      if(fv.includes(t))g=FW[f]*w*Math.min(1,.4+t.length/8);
+      else if(t.length>=4&&d.b[f]){const r=sim(t,d.b[f]);if(r>=.72)g=FW[f]*w*.55*r}
+      if(g){s+=g;if(f==='h'&&g>bs){bs=g;best=t}}}
+    if(d.n.t===nq)s+=20;return[s,best]}
+  function hl(text,v,via){const ks=[v,...words(v),...via].filter(k=>k&&k.trim().length>1).sort((a,b)=>b.length-a.length);let out=esc(text);
+    for(const k of ks){const r=new RegExp(esc(k).replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');out=out.replace(r,m=>'<mark>'+m+'</mark>')}
+    return out.replace(/<mark>(<mark>)+/g,'<mark>').replace(/(<\/mark>)+<\/mark>/g,'</mark>')}
+  function show(o){if(!pn)return;pn.hidden=!o;q.setAttribute('aria-expanded',String(o))}
+  function render(){if(!pn)return;
+    const v=val.trim();box.querySelector('.sxclr').hidden=!v;box.querySelector('kbd').hidden=!!v;
+    if(!v){items=[];pn.innerHTML=`<div class="sxe"><p>พิมพ์ชื่อเรื่อง คำที่เคยได้ยิน หรือภาษาอังกฤษก็ได้ พิมพ์ผิดนิดหน่อยก็ยังหาเจอ · ลองกด</p><div class="chips">${EX.map(x=>`<button type="button" data-q="${esc(x)}">${esc(x)}</button>`).join('')}</div></div>`;return}
+    if(!D.length){pn.innerHTML='<div class="sxe"><p>กำลังโหลด…</p></div>';load();return}
+    const nq=norm(v),{terms,via,fz}=expand(v);
+    let r=D.filter(d=>flt==='all'||d.st===flt).map(d=>{let[s,h]=score(d,terms,nq);if(flt==='all'&&d.st===STAGE)s*=1.15;return{d,s,h}}).filter(x=>x.s>=4).sort((a,b)=>b.s-a.s);
+    if(r.length){const cut=Math.max(4,r[0].s*.35);r=r.filter(x=>x.s>=cut)}
+    const head=`<div class="sxh"><span class="n">${r.length?`พบ <b>${r.length}</b> รายการ`:'ไม่พบผลลัพธ์'}</span><span class="seg" role="group" aria-label="ระดับ">${[['all','ทั้งหมด'],['p','ประถม'],['m','มัธยม']].map(([k,t])=>`<button type="button" data-f="${k}" aria-pressed="${flt===k}">${t}</button>`).join('')}</span></div>`+((via.length||fz.length)?`<div class="why">${via.map(x=>`<span>รวมคำเหมือนของ “${esc(x)}”</span>`).join('')}${fz.map(x=>`<span class="f">คุณหมายถึง “${esc(x)}” ใช่ไหม</span>`).join('')}</div>`:'');
+    if(!r.length){items=[];
+      const sug=SYN.flat().map(t=>[t,sim(nq,bg(norm(t)))]).filter(x=>x[1]>.3).sort((a,b)=>b[1]-a[1]).slice(0,5).map(x=>x[0]);
+      const fu=window.KLANG&&KLANG.formUrl?KLANG.formUrl((CFG.feedbackForm||{}).typeChat,'ค้นหาไม่เจอ: '+v.slice(0,80)):'#feedback';
+      pn.innerHTML=head+`<div class="sxe"><p>ยังหา “${esc(v)}” ไม่เจอ ลองคำใกล้เคียง${flt!=='all'?' หรือกด “ทั้งหมด”':''}</p><div class="chips">${(sug.length?sug:['เศษส่วน','ไฟฟ้า','Past Simple','วรรณยุกต์']).map(x=>`<button type="button" data-q="${esc(x)}">${esc(x)}</button>`).join('')}</div><a class="rep" href="${esc(fu)}" target="_blank" rel="noopener" data-miss>แจ้งว่าหาไม่เจอ</a></div>`;return}
+    items=r.slice(0,12);if(sel>=items.length)sel=items.length-1;
+    pn.innerHTML=head+`<ul class="sxl" role="listbox">${items.map(({d,h},i)=>{const L=LOOK[d.sg]||['#555','?'];
+      let mt=esc(d.k)+' · '+esc(d.s)+(d.lv?' '+esc(d.lv):'');const hi=h?d.h.findIndex(x=>norm(x).includes(h)):-1;
+      mt+=hi>=0?' · หัวข้อ <i>'+hl(d.h[hi],v,via)+'</i>':(d.sum?' · '+hl(d.sum,v,via):'');
+      return`<li><a href="#${esc(d.id)}" role="option" class="${i===sel?'on':''}"${hi>=0?` data-sec="${esc(d.id)}-s${hi+1}"`:''}><span class="ic" style="background:${L[0]}">${L[1]}</span><span><span class="tt">${hl(d.t,v,via)}</span><span class="mt">${mt}</span></span></a></li>`}).join('')}</ul>`+(r.length>12?`<div class="sxf">แสดง 12 อันดับแรกจาก ${r.length} รายการ · พิมพ์ให้เจาะจงขึ้นเพื่อกรองผล</div>`:'<div class="sxf">↑ ↓ เลือก · Enter เปิด · Esc ปิด</div>')}
+  let tm;
+  S.html=()=>`<div class="sx" id="sx"><form class="sxbox" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input id="sxq" type="search" autocomplete="off" enterkeyhint="search" placeholder="ค้นหาบทเรียน เช่น ร้อยละ, พีทาโกรัส, past tense" aria-label="ค้นหาบทเรียน" aria-controls="sxp" aria-expanded="false" value="${esc(val)}"><kbd>/</kbd><button type="button" class="sxclr" aria-label="ล้างคำค้น" hidden>×</button></form><div class="sxp" id="sxp" hidden></div></div>`;
+  S.init=()=>{box=document.getElementById('sx');if(!box)return;q=box.querySelector('input');pn=box.querySelector('.sxp');
+    q.addEventListener('input',()=>{val=q.value;sel=-1;clearTimeout(tm);tm=setTimeout(()=>{render();show(true)},110)});
+    q.addEventListener('focus',()=>{load();render();show(true)});
+    q.addEventListener('keydown',e=>{if(e.key==='Escape'){show(false);q.blur();return}
+      if((e.key==='ArrowDown'||e.key==='ArrowUp')&&items.length){e.preventDefault();sel=(sel+(e.key==='ArrowDown'?1:-1)+items.length)%items.length;render();pn.querySelector('a.on')?.scrollIntoView({block:'nearest'})}});
+    box.querySelector('form').addEventListener('submit',e=>{e.preventDefault();const a=pn.querySelectorAll('.sxl a')[Math.max(sel,0)];if(a)a.click()});
+    box.querySelector('.sxclr').addEventListener('click',()=>{val='';q.value='';render();q.focus()});
+    pn.addEventListener('mousedown',e=>{if(e.target.closest('button'))e.preventDefault()});
+    pn.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;
+      if(b.dataset.q){val=q.value=b.dataset.q;sel=-1;render()}else if(b.dataset.f){flt=b.dataset.f;sel=-1;render()}
+      else if(b.hasAttribute('data-miss')){KLANG.ev&&KLANG.ev('search-miss')}
+      else if(b.tagName==='A'){S.pend=b.dataset.sec||null;KLANG.ev&&KLANG.ev('search')}});
+    if(val){q.blur()}};
+  document.addEventListener('click',e=>{if(pn&&!pn.hidden&&box&&!box.contains(e.target))show(false)});
+  document.addEventListener('keydown',e=>{if(e.key==='/'&&q&&document.body.contains(q)&&!/input|textarea|select/i.test(document.activeElement.tagName)){e.preventDefault();q.focus();q.select()}});
+  return S})();
 getText('catalog.json').then(t=>{CAT=JSON.parse(t);window.CATV=CAT.v||{};route()}).catch(()=>{main.innerHTML='<div class="empty"><b>โหลดสารบัญไม่ได้</b><p class="foot">ไฟล์ catalog.json หายไป หรือเปิดไฟล์ตรงจากเครื่อง (ต้องเปิดผ่านเว็บ เช่น Cloudflare)</p></div>'});
 }
 </script>
