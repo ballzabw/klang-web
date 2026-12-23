@@ -263,7 +263,7 @@ mark.h0{--hl:light-dark(#fff17699,#a1620766)}mark.h1{--hl:light-dark(#86efac99,#
 /* สนับสนุน ความคิดเห็น */
 .top .links a.heart{color:light-dark(#9a6a00,#f5c451);font-weight:600;text-decoration:none}
 .sitefoot{max-width:980px;margin:28px auto 0;padding:18px 18px 28px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 10px;justify-content:center;font-size:14px;color:var(--mute)}
-.sitefoot a{color:var(--ink);text-decoration:none}.sitefoot a:hover{text-decoration:underline}.sitefoot .mut{color:var(--mute)}.sitefoot .disc{flex-basis:100%;margin:4px 0 0;text-align:center;font-size:12.5px;line-height:1.6;color:var(--mute)}.sitefoot .disc a{text-decoration:underline}
+.sitefoot a{color:var(--ink);text-decoration:none}.sitefoot a:hover{text-decoration:underline}.sitefoot .mut{color:var(--mute)}.pvsum{display:grid;gap:8px;margin:0 0 18px}.pvsum div{display:flex;gap:10px;align-items:center;background:var(--cbg);border-radius:14px;padding:10px 14px;font-weight:600}.pvsum span{font-size:20px}.pvs{border-top:1px solid var(--line);padding:16px 0 4px}.pvs h2{font-size:19px;margin:0 0 6px}.pvs p{margin:0 0 8px}.pvs ul{margin:0 0 8px;padding-left:22px}.pvclr{font-size:14.5px;font-weight:600;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:99px;padding:7px 16px;margin:4px 0 8px}.pvst{font-size:14px;color:var(--mute)}.pvmail{font-weight:600}.sitefoot .disc{flex-basis:100%;margin:4px 0 0;text-align:center;font-size:12.5px;line-height:1.6;color:var(--mute)}.sitefoot .disc a{text-decoration:underline}
 .thx{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;border:1px dashed var(--line);border-radius:14px;padding:12px 16px;margin:0 0 16px;font-size:15px;background:var(--bg)}
 .thx>div{flex:1 1 220px}.thx a{font:inherit;font-size:14px;font-weight:600;padding:7px 14px;border-radius:99px;border:1px solid var(--line);color:var(--ink);text-decoration:none;background:var(--panel);white-space:nowrap}
 .rptb{font-size:13px;color:var(--mute);padding:4px 0;text-decoration:underline;display:inline-block}
@@ -397,7 +397,7 @@ a.chip:hover{border-color:var(--c)}span.chip{color:var(--mute)}
 <script src="config.js"></script>
 <header class="top"><div class="in" id="bar"><a class="brand" href="#">คลังความรู้</a></div></header>
 <main class="page" id="main">กำลังโหลด…</main>
-<footer class="sitefoot"><a href="#support">💛 ให้กำลังใจผู้จัดทำ</a><span>·</span><a href="#feedback">💬 ส่งความคิดเห็น</a><span>·</span><span class="mut">คลังความรู้ ป.1–ม.6 · ใช้ฟรี</span><p class="disc">เนื้อหาและข้อสอบจัดทำขึ้นเพื่อการศึกษา อาจมีข้อผิดพลาดได้ หากพบ <a href="#feedback">แจ้งเราได้ที่นี่</a> · ควรใช้ควบคู่กับหนังสือเรียนและคำแนะนำของครู</p></footer>
+<footer class="sitefoot"><a href="#support">💛 ให้กำลังใจผู้จัดทำ</a><span>·</span><a href="#feedback">💬 ส่งความคิดเห็น</a><span>·</span><a href="#privacy">🔒 ความเป็นส่วนตัว</a><span class="mut" style="flex-basis:100%;text-align:center">คลังความรู้ ป.1–ม.6 · ใช้ฟรี</span><p class="disc">เนื้อหาและข้อสอบจัดทำขึ้นเพื่อการศึกษา อาจมีข้อผิดพลาดได้ หากพบ <a href="#feedback">แจ้งเราได้ที่นี่</a> · ควรใช้ควบคู่กับหนังสือเรียนและคำแนะนำของครู</p></footer>
 <script>
 {
 /* ---------- โหลดไลบรารีแบบไม่บล็อกหน้าเว็บ ----------
@@ -727,10 +727,32 @@ function parents(){
   <section class="psec" id="pg-tips"><h2>เทคนิคช่วยสอนที่บ้าน</h2><div class="ptips">${tips.map(([t,d])=>`<div><b>${t}</b><span>${d}</span></div>`).join('')}</div></section>
   <div class="parentbox" style="margin-top:28px"><span style="flex:1 1 300px"><b style="display:block">อยากให้เพิ่มอะไรสำหรับผู้ปกครอง?</b><span class="meta">บอกเราได้ ทีมงานอ่านทุกข้อความ</span></span><a href="#feedback" style="font-weight:600">ส่งความคิดเห็น →</a></div>`;
 }
+function privacy(){
+  topbar('','หน้าแรก');setColor(null);const em=String((CFG.creator||{}).email||'').trim();
+  const sum=[['🙅','ไม่ต้องสมัคร ไม่ต้องล็อกอิน'],['📵','ไม่เก็บชื่อ เบอร์โทร หรืออีเมลของนักเรียน'],['🚫','ไม่มีโฆษณา ไม่ติดตาม ไม่ขายข้อมูล']];
+  main.innerHTML=`<div class="band"><span class="ic" style="font-size:26px">🔒</span><div><h1 class="title">ความเป็นส่วนตัว</h1><p class="lead">เว็บนี้เก็บข้อมูลของคุณให้น้อยที่สุด อ่านจบได้ในหนึ่งนาที</p></div></div>
+  <p class="foot" style="margin:-4px 0 14px">ปรับปรุงล่าสุด 23 ธันวาคม 2569</p>
+  <div class="pvsum">${sum.map(([i,t])=>`<div><span>${i}</span>${t}</div>`).join('')}</div>
+  <section class="pvs"><h2>ข้อมูลที่อยู่ในเครื่องของคุณ</h2><p>เพื่อให้เปิดครั้งหน้าแล้วเรียนต่อได้ เว็บจะจำสิ่งเหล่านี้ไว้<b>ในเบราว์เซอร์ของเครื่องที่ใช้อยู่</b>เท่านั้น ไม่ได้ส่งมาที่เรา</p>
+   <ul><li>ระดับชั้นที่เลือก (ประถม / มัธยม)</li><li>บทที่อ่านจบแล้ว</li><li>คำตอบและคะแนนข้อสอบ</li></ul>
+   <p class="foot">ถ้าใช้เครื่องร่วมกับคนอื่น หรืออยากเริ่มใหม่ กดปุ่มนี้ หรือล้างประวัติเบราว์เซอร์ก็ได้</p>
+   <button type="button" class="pvclr" id="pvclr">🧹 ล้างข้อมูลของเว็บในเครื่องนี้</button> <span class="pvst" id="pvst"></span></section>
+  <section class="pvs"><h2>เมื่อคุณส่งความคิดเห็น</h2><p>แบบฟอร์มความคิดเห็นและแจ้งข้อผิดพลาดใช้ <b>Google Forms</b> เราได้รับเฉพาะข้อความที่คุณพิมพ์ และหน้าที่คุณกดแจ้งมา เพื่อนำไปแก้และเพิ่มเนื้อหาเท่านั้น</p>
+   <p><b>ไม่ต้องใส่ชื่อจริง ที่อยู่ เบอร์โทร หรือชื่อโรงเรียน</b> ถ้าอยากให้ตอบกลับ ค่อยทิ้งช่องทางติดต่อไว้เอง</p></section>
+  <section class="pvs"><h2>บริการภายนอกที่เว็บใช้</h2><ul><li><b>Cloudflare</b> ให้บริการเครื่องที่เปิดเว็บนี้</li><li><b>Google Fonts</b> ให้บริการแบบอักษร</li><li><b>cdnjs</b> ให้บริการตัวแสดงสูตรคณิตและวิทยาศาสตร์</li></ul>
+   <p class="foot">บริการเหล่านี้อาจเห็นข้อมูลทางเทคนิค เช่น หมายเลข IP และชนิดเบราว์เซอร์ ตามการทำงานปกติของอินเทอร์เน็ต ส่วนลิงก์ไป LINE, Instagram, TikTok หรือแอปธนาคาร จะพาออกไปยังบริการนั้น ซึ่งมีนโยบายของเขาเอง</p></section>
+  <section class="pvs"><h2>สำหรับเด็กและผู้ปกครอง</h2><p>เว็บนี้ไม่มีแชท ไม่มีพื้นที่ให้โพสต์ และไม่ให้ใครติดต่อเด็กผ่านเว็บ หากลูกเคยส่งข้อความที่มีข้อมูลส่วนตัวมาในแบบฟอร์ม ผู้ปกครองขอให้เราลบได้ทุกเมื่อ</p></section>
+  <section class="pvs"><h2>ติดต่อหรือขอให้ลบข้อมูล</h2>${em&&em!=='-'?`<p>ส่งอีเมลมาที่ <a class="pvmail" href="mailto:${esc(em)}">${esc(em)}</a></p>`:`<p><a href="#feedback">ส่งข้อความผ่านแบบฟอร์ม</a></p>`}
+   <p class="foot">ถ้าวันหนึ่งเว็บเปลี่ยนวิธีเก็บข้อมูล เราจะแก้หน้านี้และวันที่ด้านบนก่อนเสมอ</p></section>`;
+  const b=document.getElementById('pvclr'),st=document.getElementById('pvst');let arm=0;
+  b.onclick=()=>{if(!arm){arm=1;b.textContent='กดอีกครั้งเพื่อยืนยัน';st.textContent='ข้อมูลความคืบหน้าทั้งหมดในเครื่องนี้จะหายไป';st.style.color='';return}
+    try{Object.keys(localStorage).filter(k=>k.startsWith('klang-')).forEach(k=>localStorage.removeItem(k))}catch(e){}
+    arm=0;b.textContent='🧹 ล้างข้อมูลของเว็บในเครื่องนี้';st.textContent='✓ ล้างเรียบร้อยแล้ว';st.style.color='var(--ok)'};
+}
 function route(){
   if(!CAT)return;const h=location.hash.slice(1);main.onclick=null;filter=0;current=null;window.scrollTo(0,0);main.style.removeProperty('--c');main.style.removeProperty('--cbg');TRK.view(h);
   if(h==='support')return support(false);if(h==='feedback')return support(true);
-  if(h==='guide')return guide();if(h==='parents')return parents();if(h==='preview')return preview();
+  if(h==='guide')return guide();if(h==='privacy')return privacy();if(h==='parents')return parents();if(h==='preview')return preview();
   if(h.startsWith('mock-')){const m=(CAT.mocks||[]).find(x=>'mock-'+x.id===h&&!x.soon);if(m)return mockPage(m)}
   if(h.startsWith('ref-')){for(const x of CAT.subjects){if(h==='ref-'+x.id&&(x.refs||[]).length)return refList(x);for(const r of x.refs||[])if(h===`ref-${x.id}-${r.id}`)return refItem(x,r)}}
   const [hs,hb]=h.split('/');const s=CAT.subjects.find(x=>x.id===hs);if(s)return subject(s,(hb==='lo'||hb==='hi')&&isSplit(s)?hb:'');
@@ -752,7 +774,8 @@ function burst(el){const r=el.getBoundingClientRect(),cols=['#f97316','#14b8a6',
 /* ---------- สถิติการใช้งาน (ไม่เก็บข้อมูลส่วนตัว นับเฉพาะหน้าและเวลา) ---------- */
 const CFG=window.KLANG_CONFIG||{};
 if(CFG.cfBeacon){const sc=document.createElement('script');sc.defer=true;sc.src='https://static.cloudflareinsights.com/beacon.min.js';sc.dataset.cfBeacon=JSON.stringify({token:CFG.cfBeacon});document.head.appendChild(sc)}
-const TRK=(()=>{const on=CFG.track!==false&&/^https?:$/.test(location.protocol);let sid='';try{sid=localStorage.getItem('klang-sid')||'';if(!/^[a-z0-9]{6,32}$/.test(sid)){sid=(Math.random().toString(36).slice(2,10)+Date.now().toString(36)).replace(/[^a-z0-9]/g,'');localStorage.setItem('klang-sid',sid)}}catch(e){sid='t'+Math.random().toString(36).slice(2,12)}
+const TRK=(()=>{const on=CFG.track!==false&&/^https?:$/.test(location.protocol);let sid='';if(on)try{sid=localStorage.getItem('klang-sid')||'';if(!/^[a-z0-9]{6,32}$/.test(sid)){sid=(Math.random().toString(36).slice(2,10)+Date.now().toString(36)).replace(/[^a-z0-9]/g,'');localStorage.setItem('klang-sid',sid)}}catch(e){sid='t'+Math.random().toString(36).slice(2,12)}
+  if(!on)try{localStorage.removeItem('klang-sid')}catch(e){}
   let cur=null,t0=0,acc=0;
   const send=o=>{if(!on)return;try{const d=JSON.stringify(Object.assign({sid},o));if(navigator.sendBeacon&&navigator.sendBeacon('/api/t',new Blob([d],{type:'application/json'})))return;fetch('/api/t',{method:'POST',body:d,keepalive:true,headers:{'content-type':'application/json'}}).catch(()=>{})}catch(e){}};
   const flush=()=>{if(t0){acc+=Date.now()-t0;t0=0}const s=Math.round(acc/1000);acc=0;if(cur&&s>=2)send({k:'t',p:cur,s:Math.min(s,1800)})};
