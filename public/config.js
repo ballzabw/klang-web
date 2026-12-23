@@ -19,12 +19,12 @@ window.KLANG_CONFIG = {
   // ข้อมูลผู้จัดทำ : ช่องที่ยังไม่มีให้ใส่ '-' (จะแสดงเป็น - และกดไม่ได้) พอมีแล้วค่อยแก้เป็นชื่อบัญชีหรือลิงก์
   creator: {
     name: 'ทีมคลังความรู้ (บอล)',
-    about: 'ทำขึ้นเพื่อให้นักเรียนทุกคนได้เรียนคณิต–วิทย์ฟรี ไม่ต้องสมัคร',
+    about: 'ทำขึ้นเพื่อให้นักเรียนทุกคนได้เรียนฟรีทุกวิชา ตั้งแต่ ป.1–ม.6 ไม่ต้องสมัคร',
     facebook: '-',        // ลิงก์ Facebook Page เช่น 'https://facebook.com/xxxx'
     line: '-',            // LINE OA เช่น '@xxxx' หรือลิงก์ https://lin.ee/xxxx
     instagram: 'pz_markshop',
     tiktok: 'pz_markshop',          // ชื่อบัญชี TikTok ไม่ต้องใส่ @
-    email: 'Sorn_wora@kkumail.com'
+    email: 'ping_1404@hotmail.com'
   },
   // เก็บสถิติไปที่ Worker (ต้องมีระบบหลังบ้าน) : ตอนนี้ปิดไว้
   track: false

@@ -54,7 +54,7 @@ M.page=(main,def,bank,X)=>{
   const{md,esc}=X,inl=t=>md(t).replace(/^\s*<p>|<\/p>\s*$/g,'');const TP=bank.topics,tpk=Object.keys(TP);const T=M.T[def.id]||[];
   const hash=location.hash;const alive=()=>location.hash===hash;clearInterval(TICK);
   let st=load(def.id);
-  const head=sub=>`<div class="band"><span class="ic mk-ic">⏱</span><div><div class="crumb"><a href="#">หน้าแรก</a> › ${def.stage==='p'?'ฝึกสอบ':'ฝึกสอบเข้า'}</div><h1 class="title">${esc(def.title)}</h1><p class="lead">${sub||esc(def.desc||'')}</p></div></div>`;
+  const head=sub=>`<div class="band"><span class="ic mk-ic">⏱</span><div><div class="crumb"><a href="#">หน้าแรก</a> › ${def.stage==='p'?'ฝึกสอบ':'ฝึกสอบเข้า'}</div><h1 class="title">${esc(def.title)}</h1><p class="lead">${sub||esc(def.desc||'')}</p></div></div><p class="mkdisc">ข้อสอบแต่งขึ้นใหม่เพื่อฝึกซ้อม ไม่ใช่ข้อสอบจริง และไม่เกี่ยวข้องกับหน่วยงานที่จัดสอบ</p>`;
   /* ---- ตั้งค่า ---- */
   function setup(){
     if(st.cur&&st.cur.end>Date.now()&&!st.cur.done)return quiz();

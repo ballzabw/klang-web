@@ -27,7 +27,7 @@ summary: การอ่านเรื่องสั้นและประ�
 
 > **A Day at the Zoo**
 >
-> Last Saturday, Nida went to Dusit Zoo with her family. They went there by car. First, they saw the elephants. Nida fed them bananas. Then, they watched a seal show. It was very funny. At noon, they ate lunch under a big tree. Nida was tired, but she was very happy. She wants to go to the zoo again next year.
+> Last Saturday, Nida went to the Knowledge Zoo (สวนสัตว์ความรู้) with her family. They went there by car. First, they saw the elephants. Nida fed them bananas. Then, they watched a seal show. It was very funny. At noon, they ate lunch under a big tree. Nida was tired, but she was very happy. She wants to go to the zoo again next year.
 
 :::explain
 **หาใจความสำคัญ** : ถามตัวเองว่า เรื่องนี้เกี่ยวกับ ==ใคร== ทำ==อะไร== ==ที่ไหน== ==เมื่อไร== → Nida and her family visited the zoo last Saturday and had a happy day.
