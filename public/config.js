@@ -21,7 +21,7 @@ window.KLANG_CONFIG = {
     name: 'ทีมคลังความรู้ (บอล)',
     about: 'ทำขึ้นเพื่อให้นักเรียนทุกคนได้เรียนฟรีทุกวิชา ตั้งแต่ ป.1–ม.6 ไม่ต้องสมัคร',
     facebook: '-',        // ลิงก์ Facebook Page เช่น 'https://facebook.com/xxxx'
-    line: '-',            // LINE OA เช่น '@xxxx' หรือลิงก์ https://lin.ee/xxxx
+    line: 'pingmaster',   // LINE ID ส่วนตัว (ไม่มี @) · LINE OA ใส่ '@xxxx' · หรือลิงก์ https://lin.ee/xxxx
     instagram: 'pz_markshop',
     tiktok: 'pz_markshop',          // ชื่อบัญชี TikTok ไม่ต้องใส่ @
     email: 'ping_1404@hotmail.com'

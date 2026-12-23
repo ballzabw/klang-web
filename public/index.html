@@ -777,11 +777,11 @@ function creatorCard(){const C=CFG.creator;if(!C)return'';const v=x=>{const t=St
   const fb=v(C.facebook),ln=v(C.line),ig=v(C.instagram).replace(/^@/,''),tt=v(C.tiktok).replace(/^@/,''),em=v(C.email);
   const L=[
     ['facebook','Facebook Page',fb&&fb.replace(/^https?:\/\/(www\.)?/,''),fb&&(/^https?:/.test(fb)?fb:'https://facebook.com/'+fb),'#1877f2'],
-    ['line','LINE',ln,ln&&(/^https?:/.test(ln)?ln:'https://line.me/R/ti/p/'+encodeURIComponent(ln.startsWith('@')?ln:'@'+ln)),'#06c755'],
+    ['line','LINE',ln&&'Add Line',ln&&(/^https?:/.test(ln)?ln:ln.startsWith('@')?'https://line.me/R/ti/p/'+encodeURIComponent(ln):'https://line.me/ti/p/~'+encodeURIComponent(ln)),'#06c755'],
     ['instagram','Instagram',ig&&'@'+ig,ig&&'https://instagram.com/'+encodeURIComponent(ig),'#e1306c'],
     ['tiktok','TikTok',tt&&'@'+tt,tt&&'https://www.tiktok.com/@'+encodeURIComponent(tt),'currentColor'],
     ['email','อีเมล',em,em&&'mailto:'+em,'#0b5d7a']];
-  const row=([k,lab,show,href,col])=>{const inner=`<span class="wi" style="color:${col}">${SVGI[k]}</span><span class="wt"><b>${lab}</b><span>${show?esc(show):'-'}</span></span>`;
+  const row=([k,lab,show,href,col])=>{const inner=`<span class="wi" style="color:${col}">${SVGI[k]}</span><span class="wt"><b>${lab}</b><span${k==='line'&&show?' style="color:#06c755;font-weight:700"':''}>${show?esc(show):'-'}</span></span>`;
     return`<li>${show?`<a href="${esc(href)}" ${k==='email'?'':'target="_blank" rel="noopener"'}>${inner}</a>`:`<div class="off">${inner}</div>`}</li>`};
   return`<div class="bx who2"><h3>👋 ผู้จัดทำ</h3>${v(C.name)?`<div class="wn">${esc(v(C.name))}</div>`:''}${v(C.about)?`<div class="mission"><div class="mk">🎯 เป้าหมายของเรา</div><p>📚 ${esc(v(C.about))}</p><div class="mt"><span>✅ ฟรีทุกบท</span><span>✅ ไม่ต้องสมัคร</span><span>✅ ไม่มีโฆษณา</span></div></div>`:''}<ul class="wl">${L.map(row).join('')}</ul></div>`}
 /* ---------- หน้าสนับสนุนและความคิดเห็น ---------- */
